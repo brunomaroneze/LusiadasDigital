@@ -523,6 +523,7 @@ Canto 2, estrofe 104, verso 7;real;Pois que de ti tais obras reçebemos,;Pois qu
 Canto 2, estrofe 104, verso 8;real;Te pague o que nos outros não podemos.;Te pague o que nos outros nam podemos.
 Canto 2, assinatura (VEsq075);erro;E 4;E 4
 Canto 2, estrofe 105, verso 4;real;"Refugio achamos bom, fido, &amp; jocundo:";"Refugio achamos bom, fido &amp; jocundo:"
+Canto 2, estrofe 105, verso 7;erro;"Onde quer que eu viuer, com fama &amp; gloria,";"Onde quer que eu viuer, com fama &amp; gloria"
 Canto 2, estrofe 106, verso 1;real;Isto dizendo, os barcos vão remando,;Isto dizendo, os barcos vam remando,
 Canto 2, estrofe 106, verso 3;real;"Vão as naos, hũa &amp; hũa rodeando,";"Vam as naos, hũa &amp; hũa rodeando,"
 Canto 2, estrofe 106, verso 7;real;E as trombetas canoras lhe tangião,;E as trombetas canoras lhe tangiam,
@@ -540,6 +541,15 @@ Canto 2, estrofe 110, verso 8;real;"O Vento dorme, o Mar &amp; as ondas jazem.";
 Canto 2, reclamo (VEsq077);real;E não;E nam
 Canto 2, estrofe 111, verso 1;erro;E não menos co tempo se pareçe,;E não menos co tempo se pareçe,
 Canto 2, estrofe 111, verso 3;erro;Que quem ha, que por fama não conheçe;Que quem ha, que por fama nam conhece
+Canto 2, estrofe 111, verso 5;real;Não tanto desuiado resplandeçe,;Nam tanto desuiado resplandece,
+Canto 2, estrofe 111, verso 7;real;Que os Melindanos tem tam rudo peito,;Que os Milindanos tem tam rudo peito,
+Canto 2, estrofe 111, verso 8;real;Que não estimem muito hum grande feito.;Que nam estimem muito hum grande feito.
+Canto 2, estrofe 112, verso 1;real;Cometerão soberbos os Gigantes,;Cometeram soberbos os Gigantes,
+Canto 2, estrofe 112, verso 4;real;"O Reino de Plutão horrendo &amp; escuro,";"O reino de Plutam horrendo &amp; escuro,"
+Canto 2, estrofe 112, verso 6;real;"Não menos he trabalho illustre, &amp; duro,";"Não menos he trabalho illustre, &amp; duro"
+Canto 2, estrofe 112, verso 8;real;Que outrem cometa a furia de Nereo.;Que outrem cometa a furia de Nereo:
+Canto 2, estrofe 113, verso 2;real;Do sutil Tesifonio fabricado,;Do sotil Tesifonio fabricado,
+Canto 2, estrofe 113, verso 7;real;Mais razão ha que queira eterna gloria;Mais razam ha que queira eterna gloria
 Canto 3, estrofe 1, verso 6;real;De quem Orpheo pariste, o linda Dama:;De quem Orpheo pariste, o linda dama:
 Canto 3, estrofe 1, verso 7;real;Nunca por Daphne, Clicie, ou Leucothôe;Nunca por Daphne, Clicie, ou Leucothòe
 Canto 3, estrofe 1, verso 8;real;Te negue o Amor diuido, como soe.;Te negue o Amar diuido como sôe.
@@ -622,6 +632,7 @@ Canto 4, estrofe 6, verso 1;real;Podẽse por em longo esquecimento,;Podense por
 Canto 4, estrofe 6, verso 4;erro;Syla, quando o contrario lhe fogio:;Syla, quando o contrario lhe fogio:
 Canto 4, estrofe 6, verso 5;erro;Por isso Lianor, que o sentimento;Por isso Lianor, que o sentimento
 Canto 4, estrofe 6, verso 7;erro;Faz contra Lusitania vir Castella,;Faz contra Lusitania vir Castella,
+Canto 4, estrofe 7, verso 2;real;Co Castelhano està, que o Reino pede,;Co Castelhano está, que o Reino pede,
 Canto 5, estrofe 1, verso 1;erro;EStas sentenças tais<lb/> o velho honrado;EStas sentenças tais<lb/> o velho honrado
 Canto 5, estrofe 1, verso 2;erro;"Vociferando estaua, quando a-<lb break=""no""/>brimos";"Vociferando estaua, quando a-<lb break=""no""/>brimos"
 Canto 5, estrofe 2, verso 1;real;Entruaa neste tempo o eterno lume,;Entraua neste tempo o eterno lume,
@@ -694,7 +705,6 @@ Canto 6, estrofe 10, verso 5;real;E vê primeiro em cores variadas;E vè primeir
 Canto 6, estrofe 10, verso 6;erro;Do velho Chaos a tão confusa face,;Do velho Caos a tam confusa face,
 Canto 6, estrofe 11, verso 3;erro;Daqui as cousas viuas sempre anima,;Daqui as cousas viuas sempre anima,
 Canto 6, estrofe 11, verso 5;erro;Logo a pos elle leue se sublima;Logo apos elle leue se sublima
-Canto 6, estrofe 11, verso 6;erro;O inuisibil Ar, que mais asinha;O invisibil ar, que mais asinha
 Canto 6, estrofe 11, verso 8;real;Algum deixa no mundo estar vazio;Algum deixa no mundo estar vazio:
 Canto 6, cabeço (VEsq201);real;CANTO SEXTO.;CANTO QVINTO.
 Canto 6, estrofe 28, verso 3;erro;Que com castigo ygoal vos não vingueis,;Que com castigo ygoal vos não vingueis,

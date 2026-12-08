@@ -823,6 +823,13 @@ Vulcano, per onde o nosso poeta em o C, 1, est. 22 diz </note>
           <graphic url="https://www.wikidata.org/wiki/Q1019#/media/File:Satellite_image_of_Madagascar_in_September_2003.jpg"/>
         </note>
       </place>
+      <place xml:id="imperio_portugues_oriente" sameAs="https://www.wikidata.org/wiki/Q200464">
+        <placeName>Império Português do Oriente</placeName>
+        <note type="editorial">Não há informação em Peixoto (1924).</note>
+        <note type="imagem">
+          <graphic url="https://upload.wikimedia.org/wikipedia/commons/f/f4/PortugueseColonialEmpire02.png"/>
+        </note>
+      </place>
     </listPlace>
   </standOff>
 </TEI>

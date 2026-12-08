@@ -12,6 +12,13 @@ As ocorrências em `LusiadasModernizado.xml` usam, por exemplo,
 `ref="autoridades.xml#jupiter"` para apontar para a ficha com
 `xml:id="jupiter"`. As edições direita e esquerda não usam esse catálogo.
 
+O "Texto interativo" do site (`/interativo/<canto>/`) é gerado desses dois
+arquivos: cada entidade com ficha vira um destaque que mostra a ficha ao
+passar o mouse, e os lugares com coordenadas aparecem no mapa. Uma marcação
+ou ficha nova aparece no site sem editar HTML. As marcações do Canto I vieram
+do protótipo em `prototipos/edicao-modernizada/`, importadas por
+`importar_marcacoes_prototipo.py`.
+
 - Para ampliar uma ficha, acrescente uma nota, imagem ou coordenada à entrada
   correspondente e preserve seu `xml:id`.
 - Para uma entidade nova, crie uma entrada em `listPerson` ou `listPlace` com

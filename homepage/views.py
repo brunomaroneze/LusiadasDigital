@@ -1,12 +1,13 @@
 from django.shortcuts import render
 from django.db.models import Max
-from django.http import FileResponse, Http404, JsonResponse
+from django.http import Http404, JsonResponse
 from django.conf import settings
 from lxml import etree
 import os
 from .models import Canto, PaginaImagem, PaginaTexto
 from .utils.tei import tei_para_html, tei_para_html_comparado, pretextual_para_html
 from .utils.indice_estrofes import construir_indice_estrofes
+from .utils.interativo import canto_interativo
 
 def homepage(request):
     return render(request, "homepage.html")
@@ -17,14 +18,27 @@ def sobre(request):
 def autor(request):
     return render(request, "autor.html")
 
-def canto_interativo(request):
-    caminho = settings.BASE_DIR / "prototipos" / "edicao-modernizada" / "index.html"
+def texto_interativo(request, canto=1):
+    """Canto da edição modernizada com as entidades destacadas: ao passar o
+    mouse, um painel mostra a ficha de autoridades.xml; os lugares aparecem
+    no mapa."""
+    if not 1 <= canto <= 10:
+        raise Http404("Canto inexistente.")
     try:
-        arquivo = caminho.open("rb")
-    except FileNotFoundError as erro:
-        raise Http404("Protótipo do Canto I indisponível.") from erro
-
-    return FileResponse(arquivo, content_type="text/html; charset=utf-8")
+        dados, fichas = canto_interativo(canto)
+    except (OSError, etree.XMLSyntaxError) as erro:
+        raise Http404("Texto interativo indisponível.") from erro
+    if dados is None:
+        raise Http404("Canto inexistente.")
+    return render(request, "poema/interativo.html", {
+        "canto": canto,
+        "titulo": dados["titulo"],
+        "html_canto": dados["html"],
+        "fichas": fichas,
+        "cantos": range(1, 11),
+        "canto_anterior": canto - 1 if canto > 1 else None,
+        "canto_seguinte": canto + 1 if canto < 10 else None,
+    })
 
 def pretextuais(request):
     """

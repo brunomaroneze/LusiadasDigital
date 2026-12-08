@@ -1,0 +1,49 @@
+{% load static roman %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titulo }} · Texto interativo · Os Lusíadas</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="{% static 'css/interativo.css' %}">
+</head>
+<body>
+<header>
+    <a class="voltar" href="{% url 'homepage' %}">← Início</a>
+    <h1>Os Lusíadas</h1>
+    <p>Edição Semântica Interativa - Baseada em Afrânio Peixoto</p>
+    <nav class="cantos" aria-label="Cantos">
+        {% for n in cantos %}
+        <a href="{% url 'texto_interativo' n %}"{% if n == canto %} aria-current="page"{% endif %}>{{ n|romano }}</a>
+        {% endfor %}
+    </nav>
+</header>
+
+<div id="mapa-container">
+    <button id="btn-mapa" type="button">⤢ Expandir Mapa</button>
+    <div id="mapa"></div>
+</div>
+
+<main id="texto-poema">
+    <h2 class="titulo-canto">{{ titulo }}</h2>
+    {{ html_canto|safe }}
+
+    <nav class="anterior-seguinte" aria-label="Canto anterior e seguinte">
+        {% if canto_anterior %}<a href="{% url 'texto_interativo' canto_anterior %}">← Canto {{ canto_anterior|romano }}</a>{% else %}<span></span>{% endif %}
+        {% if canto_seguinte %}<a href="{% url 'texto_interativo' canto_seguinte %}">Canto {{ canto_seguinte|romano }} →</a>{% endif %}
+    </nav>
+</main>
+
+<div id="painel" role="tooltip">
+    <img id="modal-img" src="" alt="">
+    <h2 id="modal-titulo"></h2>
+    <p id="modal-desc"></p>
+    <hr>
+    <a id="modal-link" href="" target="_blank" rel="noopener">🔗 Ver no Wikidata</a>
+</div>
+
+{{ fichas|json_script:"autoridades" }}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'js/interativo.js' %}"></script>
+</body>
+</html>

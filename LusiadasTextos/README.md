@@ -4,6 +4,7 @@ Esta pasta reúne os arquivos do projeto Lusíadas Digital.
 Versão 0.1.0 - Primeiro teste para exibição.
 
 Versão 0.1.1 - Inclusão das imagens das páginas.
+
 ## Autoridades da edição modernizada
 
 `autoridades.xml` reúne as fichas de pessoas, personagens mitológicos e lugares.

@@ -8,6 +8,8 @@ urlpatterns = [
     path("autor/", views.autor, name="autor"),
     path("pretextuais/", views.pretextuais, name="pretextuais"),
     path("canto/<int:canto>/index/", views.canto_index, name="canto_index"),
+    path("interativo/", views.texto_interativo, name="texto_interativo_inicio"),
+    path("interativo/<int:canto>/", views.texto_interativo, name="texto_interativo"),
 
     # DEBUG — índice estrofe→página, ainda não usado por nenhuma página
     # (rota temporária de verificação, ver views.indice_estrofes_view)

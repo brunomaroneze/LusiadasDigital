@@ -401,3 +401,92 @@ class PaginacaoRealTests(TestCase):
         r = self.client.get(reverse("leitura", args=[2, "original_a", "esq"]) + "?p=1&dir=imagem_a")
         self.assertContains(r, "facsimile/img/E002.jpg")
         self.assertContains(r, 'data-estrofe="3"')
+
+
+class TextoInterativoTests(TestCase):
+    """Texto interativo, gerado de LusiadasModernizado.xml e autoridades.xml."""
+
+    FICHAS = {"jesus_cristo": {}, "david": {}}
+
+    def verso(self, conteudo):
+        from lxml import etree
+        from .utils.interativo import _verso_html
+        el = etree.fromstring(f'<l xmlns="http://www.tei-c.org/ns/1.0">{conteudo}</l>')
+        usadas = set()
+        return _verso_html(el, self.FICHAS, usadas), usadas
+
+    def test_entidade_vira_destaque_com_a_ficha(self):
+        html, usadas = self.verso(
+            '<w>O</w> <rs type="person" ref="autoridades.xml#jesus_cristo"><w>Filho</w> <w>de</w> '
+            '<persName type="hist" ref="autoridades.xml#david"><w>David</w></persName></rs><pc>,</pc>')
+        self.assertEqual(
+            html,
+            'O <span class="entidade person" data-id="jesus_cristo" tabindex="0">Filho de '
+            '<span class="entidade hist" data-id="david" tabindex="0">David</span></span>,')
+        self.assertEqual(usadas, {"jesus_cristo", "david"})
+
+    def test_entidade_sem_ficha_nao_abre_painel(self):
+        html, usadas = self.verso('<persName type="hist"><w>Afonsos</w></persName>')
+        self.assertEqual(html, '<span class="entidade hist sem-ficha">Afonsos</span>')
+        self.assertEqual(usadas, set())
+
+    def test_texto_e_escapado(self):
+        html, _ = self.verso('<w>A&amp;B</w> <w>&lt;i&gt;</w>')
+        self.assertEqual(html, "A&amp;B &lt;i&gt;")
+
+    def test_coordenadas_aceitam_virgula(self):
+        from .utils.interativo import _coordenadas
+        self.assertEqual(_coordenadas("-20.0, 47.0 "), (-20.0, 47.0))
+        self.assertEqual(_coordenadas("39.0 -9.0"), (39.0, -9.0))
+        self.assertEqual(_coordenadas(""), (None, None))
+
+    def test_todos_os_cantos_abrem_com_destaques(self):
+        for canto in range(1, 11):
+            r = self.client.get(reverse("texto_interativo", args=[canto]))
+            self.assertEqual(r.status_code, 200, canto)
+            self.assertContains(r, 'class="entidade', msg_prefix=f"canto {canto}")
+            self.assertContains(r, 'id="autoridades"')
+
+    def test_canto_i_tem_as_marcacoes_do_prototipo(self):
+        r = self.client.get(reverse("texto_interativo", args=[1]))
+        self.assertContains(r, "Canto Primeiro")
+        self.assertContains(r, 'data-id="jupiter" tabindex="0">Padre</span>')
+        self.assertIn("jupiter", r.context["fichas"])
+
+    def test_inicio_leva_ao_canto_i(self):
+        r = self.client.get(reverse("texto_interativo_inicio"))
+        self.assertEqual(r.context["canto"], 1)
+
+    def test_canto_inexistente(self):
+        self.assertEqual(self.client.get("/interativo/11/").status_code, 404)
+
+    def test_pagina_inicial_tem_o_link(self):
+        r = self.client.get(reverse("homepage"))
+        self.assertContains(r, f'href="{reverse("texto_interativo", args=[1])}" class="nav-item">Texto interativo</a>')
+
+    def test_pagina_usa_o_layout_do_site(self):
+        r = self.client.get(reverse("texto_interativo", args=[2]))
+        self.assertContains(r, 'class="nav-fixa"')
+        self.assertContains(r, 'class="menu-cantos"')
+        self.assertContains(r, f'href="{reverse("texto_interativo", args=[2])}" aria-current="page">II</a>')
+        self.assertContains(r, '<div class="estrofe" id="estrofe-1" data-estrofe="1"><div class="verso">')
+
+    def test_barra_do_site_tem_o_link(self):
+        link = f'<a href="{reverse("texto_interativo", args=[1])}" class="nav-interativo">texto interativo</a>'
+        for url in (reverse("canto_index", args=[1]), reverse("texto_interativo", args=[3])):
+            self.assertContains(self.client.get(url), link, msg_prefix=url)
+
+    def test_menu_lateral_sem_elementos_pretextuais(self):
+        r = self.client.get(reverse("texto_interativo", args=[1]))
+        self.assertNotContains(r, "Elementos pré-textuais")
+        self.assertContains(self.client.get(reverse("canto_index", args=[1])), "Elementos pré-textuais")
+
+    def test_indice_para_a_barra_de_estrofes(self):
+        r = self.client.get(reverse("texto_interativo", args=[4]))
+        indice = r.context["indice_cantos"]
+        self.assertEqual([c["numero"] for c in indice], list(range(1, 11)))
+        self.assertEqual(indice[0]["titulo"], "Canto Primeiro")
+        self.assertEqual(indice[0]["estrofes"], 106)
+        self.assertContains(r, 'id="indice-interativo"')
+        canto_iv = r.content.decode().count('<div class="estrofe" id="estrofe-')
+        self.assertEqual(indice[3]["estrofes"], canto_iv)

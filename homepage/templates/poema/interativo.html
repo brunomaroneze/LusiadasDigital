@@ -1,0 +1,55 @@
+{% load static roman %}
+{% include 'blocos/head.html' with titulo='Texto interativo' css_extra='css/interativo.css' %}
+<body class="lusiadas">
+{% include 'blocos/nav.html' %}
+<div class="layout layout-interativo">
+
+  <!-- MENU LATERAL: CANTOS (versão interativa) -->
+  <nav class="menu-cantos" aria-label="Cantos do poema">
+    <ul>
+      {% for n in cantos %}
+        <li><a href="{% url 'texto_interativo' n %}"{% if n == canto %} aria-current="page"{% endif %}>{{ n|romano }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <main class="texto-interativo" id="texto-poema">
+    <h1>{{ titulo }}</h1>
+    <p class="instrucao">
+      Passe o mouse sobre os nomes destacados para ver a ficha de cada
+      <span class="legenda hist">pessoa</span>,
+      <span class="legenda myth">figura mitológica</span> ou
+      <span class="legenda real">lugar</span>. Clique num lugar para vê-lo no mapa.
+    </p>
+
+    {{ html_canto|safe }}
+
+    <nav class="anterior-seguinte" aria-label="Canto anterior e seguinte">
+      {% if canto_anterior %}<a href="{% url 'texto_interativo' canto_anterior %}">← Canto {{ canto_anterior|romano }}</a>{% else %}<span></span>{% endif %}
+      {% if canto_seguinte %}<a href="{% url 'texto_interativo' canto_seguinte %}">Canto {{ canto_seguinte|romano }} →</a>{% endif %}
+    </nav>
+  </main>
+
+  <aside class="coluna-mapa" aria-label="Mapa dos lugares do canto">
+    <div id="mapa-container">
+      <button id="btn-mapa" type="button">⤢ Expandir mapa</button>
+      <div id="mapa"></div>
+    </div>
+  </aside>
+</div>
+
+<div id="painel" role="tooltip">
+  <img id="modal-img" src="" alt="">
+  <h2 id="modal-titulo"></h2>
+  <p id="modal-desc"></p>
+  <a id="modal-link" href="" target="_blank" rel="noopener">Ver no Wikidata ↗</a>
+</div>
+
+{{ fichas|json_script:"autoridades" }}
+{# cantos e nº de estrofes para a barra "selecionar estrofe" (barra-estrofes.js) #}
+{{ indice_cantos|json_script:"indice-interativo" }}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'js/interativo.js' %}"></script>
+{% include 'blocos/footer.html' %}
+</body>
+</html>

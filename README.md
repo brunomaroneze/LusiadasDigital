@@ -116,3 +116,5 @@ Mais detalhes em [TAREFAS.md](TAREFAS.md) e em
 O banco local `db.sqlite3` e os arquivos `.env` e `.env.prod` são ignorados pelo Git. Portanto, o banco e os segredos não acompanham o push. Na VPS, configure um `.env` próprio com `DEBUG=False`, uma chave secreta exclusiva, os hosts permitidos e as origens CSRF necessárias; não publique esse arquivo.
 
 Em produção, use um servidor WSGI apropriado, configure HTTPS e a entrega dos arquivos estáticos e de mídia, execute as migrations e `collectstatic` e mantenha backups do banco e da mídia. O servidor de desenvolvimento `runserver` não deve ser usado em produção.
+
+Na VPS, o site se atualiza sozinho, em até 10 minutos, quando a branch `main` muda e os testes do GitHub passam. O processo e a instalação estão descritos em [deploy/README.md](deploy/README.md).

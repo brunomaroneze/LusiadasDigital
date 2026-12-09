@@ -1,0 +1,110 @@
+#!/bin/bash
+# Atualiza o site do Lusíadas Digital quando há algo novo na branch main.
+#
+# Executado pelo systemd (lusiadas-atualizar.timer), como o usuário dono do
+# site. Só publica um commit cujos testes do GitHub (verificar.yml) passaram.
+# Antes de mexer em qualquer coisa, faz backup do banco; se algum passo falhar,
+# volta o código e o banco ao que estavam e o site segue na versão anterior.
+# O reinício do gunicorn é feito pelo systemd, como root, ao ver o arquivo
+# "reiniciar" (ver lusiadas-atualizar.service).
+set -euo pipefail
+
+APP=/srv/lusiadas/app
+BACKUPS=/srv/lusiadas/data/backups-automaticos
+REPO_GITHUB=brunomaroneze/LusiadasDigital
+RAMO=main
+MANTER_BACKUPS=10
+PY="$APP/.venv/bin/python"
+export PYTHONUTF8=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+
+cd "$APP"
+git fetch --quiet origin "$RAMO"
+NOVO=$(git rev-parse FETCH_HEAD)
+ATUAL=$(git rev-parse HEAD)
+[ "$NOVO" = "$ATUAL" ] && exit 0
+
+# Só segue se a atualização for um avanço simples (sem commits feitos no
+# servidor) e se ninguém tiver editado arquivos versionados no servidor.
+if ! git merge-base --is-ancestor "$ATUAL" "$NOVO"; then
+  echo "A main não contém o commit publicado ($ATUAL): atualize à mão." >&2
+  exit 1
+fi
+if ! git diff --quiet || ! git diff --cached --quiet; then
+  echo "Há arquivos versionados alterados em $APP: atualize à mão." >&2
+  git status --short >&2
+  exit 1
+fi
+
+# Testes do GitHub: espera terminarem; não publica se algum falhou.
+SITUACAO=$("$PY" -I - "$REPO_GITHUB" "$NOVO" <<'PY'
+import json, sys, urllib.request
+repo, sha = sys.argv[1], sys.argv[2]
+pedido = urllib.request.Request(
+    f"https://api.github.com/repos/{repo}/commits/{sha}/check-runs",
+    headers={"Accept": "application/vnd.github+json", "User-Agent": "lusiadas-atualizar"})
+with urllib.request.urlopen(pedido, timeout=30) as r:
+    execucoes = json.load(r)["check_runs"]
+if not execucoes or any(e["status"] != "completed" for e in execucoes):
+    print("pendente")
+elif all(e["conclusion"] in ("success", "skipped", "neutral") for e in execucoes):
+    print("ok")
+else:
+    print("falhou")
+PY
+)
+case "$SITUACAO" in
+  pendente) echo "Testes de ${NOVO:0:7} ainda não terminaram; tento na próxima rodada."; exit 0 ;;
+  falhou)   echo "Testes de ${NOVO:0:7} falharam no GitHub; não publico." >&2; exit 1 ;;
+esac
+
+# Backup do banco (cópia consistente mesmo com o site no ar).
+mkdir -p "$BACKUPS"
+BACKUP="$BACKUPS/db-$(date +%Y%m%d-%H%M%S)-${ATUAL:0:7}.sqlite3"
+"$PY" -I -c 'import sqlite3, sys; sqlite3.connect(sys.argv[1]).backup(sqlite3.connect(sys.argv[2]))' \
+  "$APP/db.sqlite3" "$BACKUP"
+
+voltar() {
+  echo "Falhou; voltando para ${ATUAL:0:7}." >&2
+  git reset --quiet --hard "$ATUAL"
+  cp "$BACKUP" "$APP/db.sqlite3"
+  "$PY" manage.py collectstatic --noinput >/dev/null 2>&1 || true
+}
+trap voltar ERR
+
+MUDOU=$(git diff --name-only "$ATUAL" "$NOVO")
+git merge --quiet --ff-only "$NOVO"
+
+if grep -qx 'requirements.txt' <<<"$MUDOU"; then
+  "$PY" -m pip install --quiet -r requirements.txt
+fi
+"$PY" manage.py migrate --noinput
+"$PY" manage.py collectstatic --noinput >/dev/null
+
+# Textos alterados: leva-os ao banco e põe as filas de revisão em dia (os
+# comandos preservam as decisões já tomadas e encerram as já incorporadas).
+if grep -q '^LusiadasTextos/' <<<"$MUDOU"; then
+  "$PY" manage.py importar_tudo
+  "$PY" manage.py carregar_diferencas
+  "$PY" manage.py carregar_dicionario
+fi
+
+# Conferência antes de reiniciar: as páginas principais abrem com o código novo.
+"$PY" manage.py shell -v 0 -c '
+from django.conf import settings
+from django.test import Client
+from django.urls import NoReverseMatch, reverse
+enderecos = ["/", "/canto/1/"]
+try:  # texto interativo, a partir da versão 0.2.0
+    enderecos += [reverse("texto_interativo", args=[n]) for n in (1, 10)]
+except NoReverseMatch:
+    pass
+c = Client(headers={"host": settings.ALLOWED_HOSTS[0]})
+for e in enderecos:
+    r = c.get(e, secure=True)
+    assert r.status_code == 200, f"{e}: {r.status_code}"
+'
+
+trap - ERR
+touch "$APP/reiniciar"
+ls -1t "$BACKUPS"/db-*.sqlite3 | tail -n +$((MANTER_BACKUPS + 1)) | xargs -r rm -f
+echo "Publicado: ${NOVO:0:7} ($(git log -1 --format=%s))"

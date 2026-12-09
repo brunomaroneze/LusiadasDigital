@@ -1,6 +1,6 @@
 # Lusíadas Digital
 
-**Versão 0.1.0**
+**Versão 0.2.0**
 
 O Lusíadas Digital é uma plataforma de leitura e estudo de *Os Lusíadas*, de Luís de Camões. O projeto desenvolve uma interface digital para a edição filológica da obra, aproximando textos, imagens e recursos de comparação.
 
@@ -10,6 +10,7 @@ O Lusíadas Digital é uma plataforma de leitura e estudo de *Os Lusíadas*, de 
 - Exibição das versões modernizada, original A e original B, além de espaços para imagens das duas edições.
 - Comparação entre versões textuais, com opção de realçar diferenças.
 - Navegação por canto, página e estrofe.
+- Texto interativo: a edição modernizada com pessoas, figuras mitológicas e lugares destacados, fichas de autoridades e mapa dos lugares de cada canto.
 - Visualização dos elementos pré-textuais da edição de 1572.
 - Administração de cantos, páginas de texto TEI-XML e imagens pelo Django Admin.
 - Importação de textos TEI-XML para o banco de dados, com relatório de integridade.
@@ -76,6 +77,19 @@ python manage.py importar_tudo --so-relatorio
 ```
 
 O relatório aponta erros e avisos de integridade; sua apresentação não impede automaticamente a importação. Na importação, o comando atualiza ou cria páginas e remove páginas das versões importadas que deixaram de existir nos XMLs, respeitando o filtro `--cantos` quando informado. Ele também remove cantos sem textos nem imagens. **Faça backup do banco antes de importar sobre dados existentes.** As opções estão documentadas em [importar_tudo.py](homepage/management/commands/importar_tudo.py).
+
+## Texto interativo (`/interativo/`)
+
+O texto interativo apresenta cada canto da edição modernizada com as entidades nomeadas destacadas: pessoas, figuras mitológicas e lugares, inclusive perífrases como "Padre" para Júpiter. Ao passar o mouse sobre um nome, ou ao focá-lo pelo teclado, um painel mostra a ficha com nome, descrição do *Dicionário* de Afrânio Peixoto e Pedro A. Pinto, imagem e link para o Wikidata. Os lugares com coordenadas aparecem num mapa ao lado do texto, e clicar num lugar o localiza no mapa. A barra "selecionar estrofes", aberta pelo menu superior, leva a qualquer estrofe de qualquer canto. O link "Texto interativo" fica na página inicial e no menu superior.
+
+A página é gerada a cada acesso a partir de dois arquivos de `LusiadasTextos/`, sem passar pelo banco:
+
+- `LusiadasModernizado.xml`: o texto e as marcações (`persName`, `placeName` e `rs`, com `ref="autoridades.xml#id"`);
+- `autoridades.xml`: as fichas de pessoas e lugares.
+
+Por isso, não é preciso rodar `importar_tudo` para que uma marcação ou ficha nova apareça: basta atualizar o XML. Um nome marcado sem ficha correspondente aparece com sublinhado pontilhado e não abre painel. Como marcar entidades e criar fichas está explicado em [LusiadasTextos/README.md](LusiadasTextos/README.md).
+
+O texto interativo nasceu do protótipo do Canto I de Adriane Queiroz, mantido em `prototipos/edicao-modernizada/`. As marcações revisadas à mão no protótipo foram importadas para o XML por `LusiadasTextos/importar_marcacoes_prototipo.py`. Nos demais cantos, as marcações são as automáticas e ainda precisam de revisão.
 
 ## Área de revisão (`/revisao/`)
 

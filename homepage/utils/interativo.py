@@ -103,22 +103,30 @@ def ler_cantos(caminho, fichas):
                              for l in lg.iterfind(TEI + "l"))
             blocos.append(f'<div class="estrofe" id="estrofe-{n}" data-estrofe="{n}">{versos}</div>')
         titulo = _texto(div.find(TEI + "head")) or f"Canto {ORDINAIS[numero - 1]}"
-        cantos[numero] = {"titulo": titulo, "html": "".join(blocos), "ids": sorted(usadas)}
+        cantos[numero] = {"titulo": titulo, "html": "".join(blocos), "ids": sorted(usadas),
+                          "estrofes": len(blocos)}
     return cantos
 
 
 @lru_cache(maxsize=2)
 def _carregar(caminho_poema, mtime_poema, caminho_catalogo, mtime_catalogo):
     fichas = ler_autoridades(caminho_catalogo)
-    return ler_cantos(caminho_poema, fichas), fichas
+    cantos = ler_cantos(caminho_poema, fichas)
+    # lista usada pela barra "selecionar estrofe" (barra-estrofes.js)
+    indice = [{"numero": n, "titulo": c["titulo"], "estrofes": c["estrofes"]}
+              for n, c in sorted(cantos.items())]
+    return cantos, fichas, indice
 
 
 def canto_interativo(numero):
-    """(canto, fichas usadas nele) ou (None, {}) se o canto não existir."""
+    """(canto, fichas usadas nele, índice dos cantos) ou (None, {}, índice)
+    se o canto não existir. O índice lista número, título e número de
+    estrofes de cada canto."""
     poema = _caminho("LusiadasModernizado.xml")
     catalogo = _caminho("autoridades.xml")
-    cantos, fichas = _carregar(poema, os.path.getmtime(poema), catalogo, os.path.getmtime(catalogo))
+    cantos, fichas, indice = _carregar(poema, os.path.getmtime(poema),
+                                       catalogo, os.path.getmtime(catalogo))
     canto = cantos.get(numero)
     if canto is None:
-        return None, {}
-    return canto, {i: fichas[i] for i in canto["ids"]}
+        return None, {}, indice
+    return canto, {i: fichas[i] for i in canto["ids"]}, indice

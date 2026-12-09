@@ -472,6 +472,21 @@ class TextoInterativoTests(TestCase):
         self.assertContains(r, '<div class="estrofe" id="estrofe-1" data-estrofe="1"><div class="verso">')
 
     def test_barra_do_site_tem_o_link(self):
-        link = f'<a href="{reverse("texto_interativo", args=[1])}">texto interativo</a>'
+        link = f'<a href="{reverse("texto_interativo", args=[1])}" class="nav-interativo">texto interativo</a>'
         for url in (reverse("canto_index", args=[1]), reverse("texto_interativo", args=[3])):
             self.assertContains(self.client.get(url), link, msg_prefix=url)
+
+    def test_menu_lateral_sem_elementos_pretextuais(self):
+        r = self.client.get(reverse("texto_interativo", args=[1]))
+        self.assertNotContains(r, "Elementos pré-textuais")
+        self.assertContains(self.client.get(reverse("canto_index", args=[1])), "Elementos pré-textuais")
+
+    def test_indice_para_a_barra_de_estrofes(self):
+        r = self.client.get(reverse("texto_interativo", args=[4]))
+        indice = r.context["indice_cantos"]
+        self.assertEqual([c["numero"] for c in indice], list(range(1, 11)))
+        self.assertEqual(indice[0]["titulo"], "Canto Primeiro")
+        self.assertEqual(indice[0]["estrofes"], 106)
+        self.assertContains(r, 'id="indice-interativo"')
+        canto_iv = r.content.decode().count('<div class="estrofe" id="estrofe-')
+        self.assertEqual(indice[3]["estrofes"], canto_iv)

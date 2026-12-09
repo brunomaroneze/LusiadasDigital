@@ -7,7 +7,6 @@
   <!-- MENU LATERAL: CANTOS (versão interativa) -->
   <nav class="menu-cantos" aria-label="Cantos do poema">
     <ul>
-      <li><a href="{% url 'pretextuais' %}" class="item-pretextuais">Elementos pré-textuais</a></li>
       {% for n in cantos %}
         <li><a href="{% url 'texto_interativo' n %}"{% if n == canto %} aria-current="page"{% endif %}>{{ n|romano }}</a></li>
       {% endfor %}
@@ -47,6 +46,8 @@
 </div>
 
 {{ fichas|json_script:"autoridades" }}
+{# cantos e nº de estrofes para a barra "selecionar estrofe" (barra-estrofes.js) #}
+{{ indice_cantos|json_script:"indice-interativo" }}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="{% static 'js/interativo.js' %}"></script>
 {% include 'blocos/footer.html' %}

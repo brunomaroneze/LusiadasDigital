@@ -84,6 +84,14 @@
   font-weight: 700;
 }
 
+/* Aqui o menu não tem "Elementos pré-textuais": o primeiro item é o canto I,
+   sem o separador que style.css põe depois daquele item. */
+.lusiadas .layout-interativo .menu-cantos li:first-child {
+  margin-bottom: 18px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 /* ---------- Entidades destacadas ---------- */
 .lusiadas .entidade {
   cursor: pointer;
@@ -197,6 +205,11 @@
 @media (max-width: 900px) {
   .lusiadas .layout-interativo {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lusiadas .layout-interativo .menu-cantos li:first-child {
+    flex-basis: auto;
+    margin: 0;
   }
 
   .lusiadas .texto-interativo,

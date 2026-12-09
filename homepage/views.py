@@ -25,7 +25,7 @@ def texto_interativo(request, canto=1):
     if not 1 <= canto <= 10:
         raise Http404("Canto inexistente.")
     try:
-        dados, fichas = canto_interativo(canto)
+        dados, fichas, indice = canto_interativo(canto)
     except (OSError, etree.XMLSyntaxError) as erro:
         raise Http404("Texto interativo indisponível.") from erro
     if dados is None:
@@ -35,6 +35,7 @@ def texto_interativo(request, canto=1):
         "titulo": dados["titulo"],
         "html_canto": dados["html"],
         "fichas": fichas,
+        "indice_cantos": indice,
         "cantos": range(1, 11),
         "canto_anterior": canto - 1 if canto > 1 else None,
         "canto_seguinte": canto + 1 if canto < 10 else None,

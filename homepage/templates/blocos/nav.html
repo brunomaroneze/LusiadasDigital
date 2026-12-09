@@ -20,6 +20,11 @@
     <div class="menu-direita">
       <ul class="links-nav" id="links-nav">
         <li><a href="{% url 'homepage' %}">homepage</a></li>
+        {% comment %}
+          Sem a classe nav-item: barra-estrofes.js usa o primeiro .nav-item (o de "cantos").
+          nav-interativo é o link que abre a barra no texto interativo.
+        {% endcomment %}
+        <li><a href="{% url 'texto_interativo' 1 %}" class="nav-interativo">texto interativo</a></li>
         <li><a href="{% url 'canto_index' 1 %}" class="nav-item">cantos</a></li>
         <li><a href="{% url 'autor' %}">autor</a></li>
         <li><a href="{% url 'sobre' %}">projeto</a></li>

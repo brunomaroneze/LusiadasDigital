@@ -25,12 +25,18 @@ o commit publicado. Nesses casos, resolva à mão.
 
 ## Instalação (uma vez, com sudo)
 
-Depois que esta pasta estiver em `/srv/lusiadas/app` (via `git pull`):
+Depois que esta pasta estiver na `main`. Não faça `git pull` antes: os
+arquivos são lidos direto da `main` do GitHub, e é a primeira execução do
+script que publica o código novo, com `collectstatic` e importação.
 
 ```sh
-cd /srv/lusiadas/app/deploy
-sudo install -m 755 lusiadas-atualizar /usr/local/bin/
-sudo install -m 644 lusiadas-atualizar.service lusiadas-atualizar.timer /etc/systemd/system/
+cd /srv/lusiadas/app
+git fetch origin main
+for f in lusiadas-atualizar lusiadas-atualizar.service lusiadas-atualizar.timer; do
+  git show "FETCH_HEAD:deploy/$f" > "/tmp/$f"
+done
+sudo install -m 755 /tmp/lusiadas-atualizar /usr/local/bin/
+sudo install -m 644 /tmp/lusiadas-atualizar.service /tmp/lusiadas-atualizar.timer /etc/systemd/system/
 sudo install -d -o bruno -g bruno /srv/lusiadas/data/backups-automaticos
 sudo systemctl daemon-reload
 
@@ -42,7 +48,8 @@ journalctl -u lusiadas-atualizar -n 50 --no-pager
 sudo systemctl enable --now lusiadas-atualizar.timer
 ```
 
-Se o script mudar no repositório, repita o `install` dele.
+Se o script mudar no repositório, depois de publicado, reinstale-o a partir
+do site: `sudo install -m 755 /srv/lusiadas/app/deploy/lusiadas-atualizar /usr/local/bin/`.
 
 ## Uso
 

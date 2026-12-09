@@ -12,7 +12,11 @@
 
     // ---- Mapa ---------------------------------------------------------
     const map = L.map('mapa').setView([15, 20], 2);
+    // O OpenStreetMap recusa tiles sem o cabeçalho Referer ("Access blocked",
+    // 403), e a política do site (SECURE_REFERRER_POLICY = "same-origin") não
+    // o envia a outros domínios. Aqui os tiles mandam só a origem do site.
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        referrerPolicy: 'strict-origin-when-cross-origin',
         maxZoom: 19,
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
@@ -31,14 +35,20 @@
         if (!d || d.tipo !== 'lugar' || !markers[id]) return;
         map.flyTo([d.lat, d.lon], 5, { animate: true, duration: 1.5 });
         map.once('moveend', () => markers[id].openPopup());
-        document.getElementById('mapa-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Na tela larga o mapa acompanha o texto; só rola quando ele está
+        // fora da vista (tela estreita, em que fica acima do texto).
+        const container = document.getElementById('mapa-container');
+        const r = container.getBoundingClientRect();
+        if (r.bottom < 80 || r.top > window.innerHeight) {
+            container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
     }
 
     const btnMapa = document.getElementById('btn-mapa');
     btnMapa.addEventListener('click', () => {
         const m = document.getElementById('mapa');
         m.classList.toggle('expandido');
-        btnMapa.textContent = m.classList.contains('expandido') ? '⤡ Minimizar' : '⤢ Expandir Mapa';
+        btnMapa.textContent = m.classList.contains('expandido') ? '⤡ Minimizar' : '⤢ Expandir mapa';
         setTimeout(() => map.invalidateSize(), 500);
     });
 

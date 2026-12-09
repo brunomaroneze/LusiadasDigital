@@ -463,3 +463,15 @@ class TextoInterativoTests(TestCase):
     def test_pagina_inicial_tem_o_link(self):
         r = self.client.get(reverse("homepage"))
         self.assertContains(r, f'href="{reverse("texto_interativo", args=[1])}" class="nav-item">Texto interativo</a>')
+
+    def test_pagina_usa_o_layout_do_site(self):
+        r = self.client.get(reverse("texto_interativo", args=[2]))
+        self.assertContains(r, 'class="nav-fixa"')
+        self.assertContains(r, 'class="menu-cantos"')
+        self.assertContains(r, f'href="{reverse("texto_interativo", args=[2])}" aria-current="page">II</a>')
+        self.assertContains(r, '<div class="estrofe" id="estrofe-1" data-estrofe="1"><div class="verso">')
+
+    def test_barra_do_site_tem_o_link(self):
+        link = f'<a href="{reverse("texto_interativo", args=[1])}">texto interativo</a>'
+        for url in (reverse("canto_index", args=[1]), reverse("texto_interativo", args=[3])):
+            self.assertContains(self.client.get(url), link, msg_prefix=url)

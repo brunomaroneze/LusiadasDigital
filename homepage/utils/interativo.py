@@ -95,11 +95,13 @@ def ler_cantos(caminho, fichas):
         numero = int(div.get("n"))
         usadas = set()
         blocos = []
+        # mesma marcação da tela de leitura (utils/tei.py), para herdar o
+        # estilo do site: número da estrofe na margem e dos versos de 5 em 5
         for lg in div.iterfind(TEI + "lg"):
-            versos = "".join(f'<span class="verso">{_verso_html(l, fichas, usadas)}</span>'
+            n = escape(lg.get("n") or "")
+            versos = "".join(f'<div class="verso">{_verso_html(l, fichas, usadas)}</div>'
                              for l in lg.iterfind(TEI + "l"))
-            blocos.append(f'<div class="estrofe" id="estrofe-{escape(lg.get("n") or "")}">'
-                          f'<span class="num-estrofe">{escape(lg.get("n") or "")}</span>{versos}</div>')
+            blocos.append(f'<div class="estrofe" id="estrofe-{n}" data-estrofe="{n}">{versos}</div>')
         titulo = _texto(div.find(TEI + "head")) or f"Canto {ORDINAIS[numero - 1]}"
         cantos[numero] = {"titulo": titulo, "html": "".join(blocos), "ids": sorted(usadas)}
     return cantos

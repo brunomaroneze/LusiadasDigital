@@ -1,0 +1,19 @@
+[Unit]
+Description=Atualiza o site do Lusiadas Digital
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=bruno
+Group=bruno
+Environment=HOME=/srv/lusiadas
+ExecStart=/usr/local/bin/lusiadas-atualizar
+# Como root (+): reinicia o site só se o script publicou uma versão nova.
+ExecStartPost=+/bin/sh -c 'if [ -e /srv/lusiadas/app/reiniciar ]; then rm -f /srv/lusiadas/app/reiniciar; systemctl restart lusiadas.service; fi'
+TimeoutStartSec=20min
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/srv/lusiadas/app /srv/lusiadas/data

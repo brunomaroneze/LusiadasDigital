@@ -1,0 +1,238 @@
+/* Texto interativo (/interativo/<canto>/).
+   Usa o layout e a tipografia da tela de leitura (style.css): este arquivo
+   só acrescenta o mapa, os destaques das entidades e o painel da ficha. */
+@import url("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
+
+/* ---------- Layout: menu | texto | mapa ---------- */
+.lusiadas .layout-interativo {
+  grid-template-columns: 60px minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.lusiadas .texto-interativo {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  min-width: 0;
+}
+
+.lusiadas .coluna-mapa {
+  grid-column: 3;
+  grid-row: 1 / span 3;
+  align-self: stretch;
+}
+
+/* o mapa acompanha a leitura, logo abaixo da barra fixa (72px) */
+.lusiadas #mapa-container {
+  position: sticky;
+  top: calc(72px + var(--espaco-md));
+}
+
+.lusiadas #mapa {
+  position: relative;
+  z-index: 1; /* mantém as camadas do Leaflet abaixo da barra fixa */
+  height: min(70vh, 620px);
+  width: 100%;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 6px;
+  background: #aad3df;
+}
+
+.lusiadas #mapa.expandido {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  z-index: 9999;
+  border: 0;
+  border-radius: 0;
+}
+
+.lusiadas #btn-mapa {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10000;
+  padding: 6px 12px;
+  font-family: var(--fonte-corpo);
+  font-size: 0.8125rem;
+  color: var(--cor-tinta);
+  background: #fff;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+/* com o mapa em tela cheia, o botão acompanha o canto da tela */
+.lusiadas #mapa-container:has(#mapa.expandido) #btn-mapa {
+  position: fixed;
+}
+
+/* ---------- Título, instrução e menu ---------- */
+.lusiadas .texto-interativo h1 {
+  text-align: center;
+}
+
+.lusiadas .instrucao {
+  font-family: var(--fonte-corpo);
+  font-size: 0.875rem;
+  color: var(--cor-tinta-suave);
+  text-align: center;
+  margin-bottom: var(--espaco-lg);
+}
+
+.lusiadas .menu-cantos a[aria-current="page"] {
+  color: var(--cor-acento-ui);
+  font-weight: 700;
+}
+
+/* Aqui o menu não tem "Elementos pré-textuais": o primeiro item é o canto I,
+   sem o separador que style.css põe depois daquele item. */
+.lusiadas .layout-interativo .menu-cantos li:first-child {
+  margin-bottom: 18px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* ---------- Entidades destacadas ---------- */
+.lusiadas .entidade {
+  cursor: pointer;
+  border-bottom: 1.5px solid currentColor;
+  border-bottom-color: color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 2px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.lusiadas .entidade:hover,
+.lusiadas .entidade:focus-visible {
+  background-color: var(--cor-realce);
+  border-bottom-color: currentColor;
+  outline: none;
+}
+
+.lusiadas .entidade.hist,
+.lusiadas .entidade.person,
+.lusiadas .legenda.hist { color: var(--cor-acento-ui); }
+.lusiadas .entidade.myth,
+.lusiadas .legenda.myth { color: #8b3a4f; }
+.lusiadas .entidade.real,
+.lusiadas .entidade.place,
+.lusiadas .legenda.real { color: #3f6b3a; }
+
+.lusiadas .legenda { font-weight: 700; }
+
+/* nome marcado no XML, mas ainda sem ficha no catálogo */
+.lusiadas .entidade.sem-ficha {
+  cursor: default;
+  border-bottom-style: dotted;
+}
+
+.lusiadas .entidade.sem-ficha:hover {
+  background: none;
+}
+
+/* ---------- Canto anterior / seguinte ---------- */
+.lusiadas .anterior-seguinte {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--espaco-xl);
+  padding-top: var(--espaco-md);
+  border-top: 1px solid var(--cor-borda);
+  font-family: var(--fonte-corpo);
+}
+
+.lusiadas .anterior-seguinte a {
+  color: var(--cor-acento-ui);
+  text-decoration: none;
+}
+
+.lusiadas .anterior-seguinte a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Painel da ficha (ao passar o mouse) ---------- */
+#painel {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  max-height: min(75vh, 520px);
+  overflow-y: auto;
+  padding: var(--espaco-sm);
+  background: #fff;
+  color: var(--cor-tinta);
+  border: 1px solid var(--cor-borda-forte);
+  border-top: 3px solid var(--cor-acento-ui);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  z-index: 20001;
+}
+
+#painel img {
+  display: none;
+  max-width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  margin: 0 auto var(--espaco-xs);
+  border-radius: 4px;
+}
+
+#painel h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  margin: 4px 0 8px;
+}
+
+#painel p {
+  font-family: var(--fonte-leitura);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  margin: 0 0 var(--espaco-xs);
+}
+
+#painel a {
+  font-family: var(--fonte-corpo);
+  font-size: 0.8125rem;
+  color: var(--cor-accent);
+  text-decoration: none;
+}
+
+#painel a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Telas estreitas: tudo numa coluna, mapa antes do texto ---------- */
+@media (max-width: 900px) {
+  .lusiadas .layout-interativo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lusiadas .layout-interativo .menu-cantos li:first-child {
+    flex-basis: auto;
+    margin: 0;
+  }
+
+  .lusiadas .texto-interativo,
+  .lusiadas .coluna-mapa {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .lusiadas .coluna-mapa {
+    order: -1;
+    margin-bottom: var(--espaco-lg);
+  }
+
+  .lusiadas .menu-cantos {
+    order: -2;
+  }
+
+  .lusiadas #mapa-container {
+    position: relative;
+    top: 0;
+  }
+
+  .lusiadas #mapa {
+    height: 320px;
+  }
+}

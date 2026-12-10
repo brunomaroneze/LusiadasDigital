@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ titulo|default:"Revisão" }} · Os Lusíadas</title>
+  <link href="{% static 'css/variables.css' %}" rel="stylesheet">
+  <link href="{% static 'css/revisao.css' %}?v=2026-12-05" rel="stylesheet">
+</head>
+<body>
+<header class="topo">
+  <nav class="secoes"><a href="{% url 'revisao:painel' %}"{% if request.resolver_match.url_name in "painel proxima revisar" %} aria-current="page"{% endif %}><strong>Transcrições</strong></a>
+  <a href="{% url 'revisao:dicionario' %}"{% if request.resolver_match.url_name in "dicionario dicionario_proxima tarefa" %} aria-current="page"{% endif %}><strong>Dicionário</strong></a></nav>
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'revisao:sair' %}">{% csrf_token %}
+    <span>{{ user.get_full_name|default:user.username }}</span> <button class="discreto">Sair</button>
+  </form>
+  {% endif %}
+</header>
+<main>
+  {% for m in messages %}<p class="aviso" role="status">{{ m }}</p>{% endfor %}
+  {% block conteudo %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

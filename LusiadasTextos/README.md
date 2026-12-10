@@ -7,6 +7,8 @@ Versão 0.1.1 - Inclusão das imagens das páginas.
 
 Versão 0.2.0 - Texto interativo, com as entidades nomeadas e as fichas de autoridades.
 
+Versão 0.3.0 - Traduções: texto traduzido, fac-símile da edição e original português lado a lado (pasta `traducoes/`).
+
 ## Autoridades da edição modernizada
 
 `autoridades.xml` reúne as fichas de pessoas, personagens mitológicos e lugares.

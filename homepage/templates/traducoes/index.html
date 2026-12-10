@@ -1,0 +1,43 @@
+{% load static %}
+{% include 'blocos/head.html' with titulo='Traduções' css_extra='css/traducoes.css' %}
+<body class="pagina-traducoes">
+{% include 'blocos/nav.html' %}
+
+{% include 'blocos/header.html' with etiqueta='Os Lusíadas em outras línguas' titulo='Traduções' subtitulo='Traduções em domínio público, lidas ao lado do fac-símile da edição e do original português.' %}
+
+<main class="container-traducoes">
+  {% if total %}
+    {% for lingua, lista in linguas %}
+    <section class="grupo-lingua" aria-labelledby="lingua-{{ forloop.counter }}">
+      <h2 class="grupo-lingua__titulo" id="lingua-{{ forloop.counter }}">{{ lingua|capfirst }}</h2>
+      <ul class="lista-traducoes">
+        {% for t in lista %}
+        <li>
+          <a class="cartao-traducao" href="{% url 'traducao_inicio' t.slug %}" lang="{{ t.codigo_lingua }}">
+            <span class="cartao-traducao__titulo">{{ t.titulo }}</span>
+            <span class="cartao-traducao__dados" lang="pt-br">
+              {% if t.tradutores %}Tradução de {{ t.tradutores|join:" e " }}.{% endif %}
+              {{ t.local }}{% if t.editora %}: {{ t.editora }}{% endif %}{% if t.data %}, {{ t.data }}{% endif %}.
+              {% if t.forma %}Em {{ t.forma }}.{% endif %}
+            </span>
+            {% if t.aviso %}<span class="cartao-traducao__situacao" lang="pt-br">{{ t.aviso }}</span>{% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  {% else %}
+    <p class="sem-traducoes">Nenhuma tradução disponível ainda.</p>
+  {% endif %}
+
+  <p class="nota-traducoes">
+    Só entram aqui traduções em domínio público. Os fac-símiles vêm do
+    <a href="https://archive.org/" rel="noopener">Internet Archive</a>, e as
+    transcrições são feitas pelo projeto a partir deles.
+  </p>
+</main>
+
+{% include 'blocos/footer.html' %}
+</body>
+</html>

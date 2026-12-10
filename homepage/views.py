@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.db.models import Max
 from django.http import Http404, JsonResponse
 from django.conf import settings
@@ -8,6 +8,7 @@ from .models import Canto, PaginaImagem, PaginaTexto
 from .utils.tei import tei_para_html, tei_para_html_comparado, pretextual_para_html
 from .utils.indice_estrofes import construir_indice_estrofes
 from .utils.interativo import canto_interativo
+from .utils import traducoes as trad
 
 def homepage(request):
     return render(request, "homepage.html")
@@ -40,6 +41,58 @@ def texto_interativo(request, canto=1):
         "canto_anterior": canto - 1 if canto > 1 else None,
         "canto_seguinte": canto + 1 if canto < 10 else None,
     })
+
+def traducoes(request):
+    """Lista das traduções disponíveis, agrupadas por língua. Com ?t=<slug>
+    (a caixa de escolha, sem JavaScript), abre aquela tradução."""
+    escolhida = request.GET.get("t", "")
+    if escolhida and trad.ler_traducao(escolhida)[0] is not None:
+        return redirect("traducao_inicio", slug=escolhida)
+    lista = trad.listar_traducoes()
+    linguas = {}
+    for t in lista:
+        linguas.setdefault(t["lingua"] or "outra língua", []).append(t)
+    return render(request, "traducoes/index.html", {
+        "linguas": sorted(linguas.items()),
+        "total": len(lista),
+    })
+
+
+def traducao(request, slug, canto=None):
+    """Um canto de uma tradução: o texto traduzido, o fac-símile da edição e,
+    ao lado de cada estrofe, o original português (edição modernizada)."""
+    meta, cantos = trad.ler_traducao(slug)
+    if meta is None:
+        raise Http404("Tradução inexistente.")
+    if canto is None:
+        canto = min(cantos) if cantos else 1
+    if not 1 <= canto <= 10:
+        raise Http404("Canto inexistente.")
+    dados = cantos.get(canto) or {"titulo": "", "argumento": "", "blocos": []}
+    pares = trad.pares_do_canto(cantos, canto)
+    # folha inicial do fac-símile: a do primeiro bloco do canto
+    primeira = next((p["bloco"]["facs"] for p in pares if p["bloco"]["facs"]), "")
+    total_pt = len(trad.estrofes_portuguesas(canto))
+    return render(request, "traducoes/traducao.html", {
+        "traducao": meta,
+        "traducoes": trad.listar_traducoes(),
+        "canto": canto,
+        # (número, estrofes traduzidas) de cada canto, para o menu lateral
+        "lista_cantos": [(n, meta["cantos"].get(n, 0)) for n in range(1, 11)],
+        "titulo_canto": dados["titulo"],
+        "argumento": dados["argumento"],
+        "pares": pares,
+        "estrofes_traduzidas": meta["cantos"].get(canto, 0),
+        "estrofes_original": total_pt,
+        "folha_inicial": primeira,
+        "imagem_inicial": trad.url_imagem(meta["ia"], primeira, meta["slug"]),
+        "fonte_inicial": trad.url_fonte(meta["ia"], primeira, meta["url_fonte"]),
+        # todas as páginas do fac-símile, para as setas ‹ › (traducoes.js)
+        "paginas_facsimile": meta["paginas"],
+        "canto_anterior": canto - 1 if canto > 1 else None,
+        "canto_seguinte": canto + 1 if canto < 10 else None,
+    })
+
 
 def pretextuais(request):
     """

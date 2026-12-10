@@ -1,0 +1,151 @@
+# Traduções d'Os Lusíadas
+
+Esta pasta reúne as traduções em domínio público que o site exibe em
+`/traducoes/`. Cada tradução é um arquivo TEI, e o nome do arquivo, sem
+`.xml`, é o identificador usado na URL. Por exemplo, `frances1841.xml` aparece
+em `/traducoes/frances1841/1/`. Como no texto interativo, a página é gerada a
+partir do arquivo, sem passar pelo banco: basta acrescentar ou corrigir um XML.
+
+A página mostra três colunas: a tradução, o fac-símile da página em que está a
+estrofe lida e, ao lado de cada estrofe, a estrofe correspondente da edição
+modernizada (`LusiadasModernizado.xml`), em letra menor.
+
+## Situação
+
+| Arquivo | Tradução | Fac-símile | Texto |
+|---|---|---|---|
+| `espanhol1580.xml` | Benito Caldera, Alcalá de Henares, 1580 (verso) | Internet Archive `loslusiadasdeluy00came` | manual: I.54-56 |
+| `espanhol1591.xml` | Henrique Garcés, Madri, 1591 (verso) | PDF da BNP, via [BLPL/UFSC](https://literaturabrasileira.ufsc.br/documentos?id=244863) | manual: I.1-41 |
+| `frances1841.xml` | Ortaire Fournier e Desaules, Paris, 1841 (prosa) | Internet Archive `bub_gb_IbykLJCYNT0C` | OCR automático, não revisado: 1.056 de 1.102 estrofes |
+
+Fontes avaliadas, ainda sem arquivo:
+
+- **Italiano** (anônimo, "N. N. Piemontese", Turim, 1772, em oitava rima):
+  Internet Archive `TO0E049985`. O OCR é razoável (o *s* longo sai como *f*),
+  mas os parágrafos do OCR não coincidem com as estrofes. A separação terá de
+  usar a posição das linhas na página.
+- **Latim** (Tomé de Faria, Lisboa, 1622): `lusiadumlibridec00cam`. O item
+  `camonivs-ludovicus-lusiadum-libri-decem` é uma cópia das mesmas imagens, do
+  mesmo exemplar da John Carter Brown Library, e não traz nada a mais. São
+  hexâmetros corridos, numerados de 10 em 10, sem divisão em estrofes. O
+  pareamento será por trechos (`n="1-2"`) e precisa ser feito à mão.
+- **Francês, 1844** (Paris, Charpentier; tradutor a confirmar na folha de rosto): `bub_gb_P5MUAAAAQAAJ`.
+  É prosa, com um parágrafo por estrofe, sem numeração. O OCR é bom; a
+  numeração pode seguir a ordem dos parágrafos, conferida pela contagem de
+  cada canto.
+
+## Formato do TEI
+
+```xml
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>…</title>
+        <respStmt><resp>tradução</resp><persName>Nome do tradutor</persName></respStmt>
+      </titleStmt>
+      …
+      <sourceDesc><bibl>
+        <title>…</title><pubPlace>…</pubPlace><publisher>…</publisher><date>1841</date>
+        <idno type="archive.org">identificador-do-item</idno>   <!-- ou: -->
+        <ref target="https://…">página da fonte do PDF</ref>
+      </bibl></sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <langUsage><language ident="fr">francês</language></langUsage>
+      <textClass><keywords scheme="#forma"><term>prosa</term></keywords></textClass>
+    </profileDesc>
+    <revisionDesc status="ocr"/>   <!-- ocr | draft | published -->
+  </teiHeader>
+  <text xml:lang="fr"><body>
+    <div type="canto" n="1">
+      <pb n="1" facs="n75"/>
+      <head>CHANT PREMIER</head>
+      <argument><p>…</p></argument>
+      <p n="1">Je chante… l'uni<pb n="2" facs="n76" break="no"/>vers…</p>
+      <lg n="2"><l>…</l><l>…</l></lg>
+      <lg n="3-4">…</lg>
+    </div>
+  </body></text>
+</TEI>
+```
+
+- **Pareamento:** o `@n` de cada `lg` ou `p` é o número da estrofe do original
+  português. Pode ser uma estrofe (`"5"`) ou um intervalo (`"5-7"`), para
+  traduções que não seguem a divisão em estrofes. Blocos sem `@n` válido não
+  aparecem.
+- **Páginas:** `pb/@n` é a página impressa, e `pb/@facs` diz onde está a
+  imagem. Pode ser uma folha do item do Internet Archive (`n75`, a folha 75,
+  contada a partir de 0), uma URL completa ou um arquivo em
+  `media/traducoes/<identificador>/` (`p017.jpg`). Uma palavra partida na
+  virada da página leva `break="no"`.
+- **Situação:** `revisionDesc/@status` controla o aviso ao leitor.
+  `ocr` indica "transcrição automática, não revisada"; `draft`, "em revisão";
+  `published` não mostra aviso.
+
+## Scripts
+
+### `ocr_para_tei.py`: OCR do Internet Archive para TEI
+
+```sh
+python -I LusiadasTextos/traducoes/ocr_para_tei.py frances1841
+```
+
+O script baixa o `djvu.xml` do item para `fonte/` (fora do Git) e remove
+cabeçalhos, notas e "Digitized by Google". Depois separa cantos e estrofes e
+grava o TEI. No fim, mostra por canto as estrofes que faltaram e as
+reconhecidas só pela posição.
+
+Na edição francesa, os algarismos romanos das estrofes saem do OCR muito
+estropiados (`wii.` = XVII, `JOTS,` = XXIX). Por isso, o script recolhe todos
+os candidatos a início de estrofe do canto. Em seguida, escolhe a numeração que
+mais concorda com os algarismos legíveis (programação dinâmica), e um erro
+isolado não desloca o resto do canto. As estrofes que faltam ficaram coladas à
+anterior, com o número ilegível no meio do texto. Para corrigi-las, separe o
+`p` no TEI.
+
+Cada edição tem um perfil próprio no script (função com o nome do arquivo). O
+perfil indica as folhas do poema, os padrões de cabeçalho e a forma de achar
+as estrofes. Para uma edição nova, crie um perfil.
+
+**Atenção:** rodar o script de novo sobrescreve o XML. Quando a revisão
+começar, corrija o XML e deixe de rodar o perfil.
+
+### `pdf_para_imagens.py`: fac-símile em PDF
+
+```sh
+python -m pip install pymupdf      # só para este script
+python -I LusiadasTextos/traducoes/pdf_para_imagens.py espanhol1591 LusiadasTextos/traducoes/loslusiadasespanol1591.pdf
+```
+
+O script grava cada página em `media/traducoes/<identificador>/pNNN.jpg` (1000 px de
+largura), e `pNNN` é a página NNN do PDF. Também grava o OCR embutido no PDF em
+`fonte/<identificador>_ocr.json`. Os PDFs (`*.pdf` nesta pasta) e `media/` não vão
+para o Git. **No servidor, é preciso rodar o script, ou copiar a pasta
+`media/traducoes/`, para o fac-símile aparecer.**
+
+## OCR: o que refazer
+
+- **Francês 1841 e 1844:** o OCR do Internet Archive (ABBYY, tipografia do
+  século XIX) é bom o bastante para gerar o TEI automaticamente. Falta
+  revisar.
+- **Italiano 1772:** o OCR é aproveitável. Basta trocar *f* por *s* longo onde
+  couber; a revisão pode ser feita sobre o TEI gerado.
+- **Espanhol 1580 (Caldera):** o OCR do Internet Archive (Tesseract) é ruim.
+  Junta palavras ("losvaronesteñalados"), lê o *s* longo como *f* e mistura
+  lixo da página. As imagens, porém, são excelentes (400 ppi, tipo romano
+  limpo). Vale refazer o OCR no Transkribus com um modelo de impressos
+  antigos, e treinar um modelo próprio a partir de umas 20 a 30 páginas
+  corrigidas, se o resultado ainda não bastar. O mesmo modelo deve servir para
+  Garcés, de tipografia semelhante.
+- **Espanhol 1591 (Garcés):** o PDF já traz uma camada de OCR, de qualidade
+  parecida com a de Caldera. As imagens têm resolução menor (cerca de 950 ×
+  1270 px), o que também favorece o Transkribus.
+- **Latim 1622:** o OCR do Internet Archive é fraco (abreviaturas, ligaduras,
+  *s* longo). As imagens são boas. Vale usar o Transkribus.
+
+As traduções em verso de Caldera e Garcés têm três estrofes por página a
+partir do Canto I. Assim, depois do OCR, a numeração das estrofes e as
+quebras de página podem ser automáticas. Para pôr a revisão no site de
+revisões, o caminho mais simples é uma fila por página: a imagem e o texto
+lado a lado, como a fila das transcrições de 1572.

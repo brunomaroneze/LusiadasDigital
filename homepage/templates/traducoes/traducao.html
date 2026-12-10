@@ -1,0 +1,116 @@
+{% load static roman %}
+{% include 'blocos/head.html' with titulo=traducao.titulo css_extra='css/traducoes.css' %}
+<body class="lusiadas">
+{% include 'blocos/nav.html' %}
+<div class="layout layout-traducoes">
+
+  <!-- MENU LATERAL: CANTOS da tradução escolhida -->
+  <nav class="menu-cantos" aria-label="Cantos">
+    <ul>
+      {% for n, qtd in lista_cantos %}
+        <li><a href="{% url 'traducao' traducao.slug n %}"
+               {% if n == canto %}aria-current="page"{% endif %}
+               {% if not qtd %}class="canto-vazio" title="Ainda sem texto nesta tradução"{% endif %}>{{ n|romano }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <!-- ESCOLHA DA TRADUÇÃO -->
+  <form class="barra-traducao" method="get" action="{% url 'traducoes' %}" data-base="{% url 'traducoes' %}" data-canto="{{ canto }}">
+    <label for="escolha-traducao" class="barra-traducao__rotulo">Tradução</label>
+    <select id="escolha-traducao" name="t" class="barra-traducao__select">
+      {% regroup traducoes by lingua as por_lingua %}
+      {% for grupo in por_lingua %}
+        <optgroup label="{{ grupo.grouper|capfirst }}">
+          {% for t in grupo.list %}
+            <option value="{{ t.slug }}" data-cantos="{{ t.cantos|join:',' }}"{% if t.slug == traducao.slug %} selected{% endif %}>
+              {% if t.tradutores %}{{ t.tradutores|join:" e " }}{% else %}{{ t.titulo }}{% endif %}{% if t.data %} ({{ t.data }}){% endif %}
+            </option>
+          {% endfor %}
+        </optgroup>
+      {% endfor %}
+    </select>
+    <noscript><button type="submit" class="barra-traducao__ir">Abrir</button></noscript>
+    <a class="barra-traducao__todas" href="{% url 'traducoes' %}">Todas as traduções</a>
+  </form>
+
+  <!-- TEXTO: tradução e original, estrofe a estrofe -->
+  <main class="texto-traducao" lang="{{ traducao.codigo_lingua }}">
+    <header class="cabecalho-traducao" lang="pt-br">
+      <p class="cabecalho-traducao__obra">
+        <span lang="{{ traducao.codigo_lingua }}"><em>{{ traducao.titulo }}</em></span>
+        {% if traducao.tradutores %}· trad. {{ traducao.tradutores|join:" e " }}{% endif %}
+        · {{ traducao.local }}{% if traducao.data %}, {{ traducao.data }}{% endif %}
+      </p>
+      <h1>Canto {{ canto|romano }}</h1>
+      {% if titulo_canto %}<p class="cabecalho-traducao__titulo" lang="{{ traducao.codigo_lingua }}">{{ titulo_canto }}</p>{% endif %}
+      {% if traducao.aviso %}<p class="aviso-revisao">{{ traducao.aviso }}</p>{% endif %}
+      {% if pares %}
+      <p class="contagem-estrofes">{{ estrofes_traduzidas }} de {{ estrofes_original }} estrofes do original com texto nesta tradução.</p>
+      {% endif %}
+    </header>
+
+    {% if argumento %}
+      <p class="argumento">{{ argumento }}</p>
+    {% endif %}
+
+    {% if pares %}
+      <div class="cabecalho-colunas" lang="pt-br" aria-hidden="true">
+        <span>{{ traducao.lingua|capfirst }}</span>
+        <span>Original (edição modernizada)</span>
+      </div>
+
+      {% for par in pares %}
+      <section class="par" id="estrofe-{{ par.bloco.estrofes.0 }}" data-facs="{{ par.bloco.facs }}" data-pagina="{{ par.bloco.pagina }}"
+               aria-label="Estrofe {{ par.bloco.rotulo }}">
+        <div class="par__traducao estrofe" data-estrofe="{{ par.bloco.rotulo }}">
+          {{ par.bloco.html|safe }}
+        </div>
+        <div class="par__original" lang="pt-br">
+          {% for n, versos in par.portugues %}
+            <div class="original-estrofe">
+              {% if par.portugues|length > 1 %}<span class="original-estrofe__numero">{{ n }}</span>{% endif %}
+              {% for v in versos %}<div class="verso">{{ v }}</div>{% empty %}<div class="verso sem-original">Estrofe {{ n }} não encontrada no original.</div>{% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    {% else %}
+      <p class="canto-sem-texto" lang="pt-br">Este canto ainda não foi transcrito nesta tradução.</p>
+    {% endif %}
+
+    <nav class="anterior-seguinte" aria-label="Canto anterior e seguinte" lang="pt-br">
+      {% if canto_anterior %}<a href="{% url 'traducao' traducao.slug canto_anterior %}">← Canto {{ canto_anterior|romano }}</a>{% else %}<span></span>{% endif %}
+      {% if canto_seguinte %}<a href="{% url 'traducao' traducao.slug canto_seguinte %}">Canto {{ canto_seguinte|romano }} →</a>{% endif %}
+    </nav>
+  </main>
+
+  <!-- FAC-SÍMILE da página em que está a estrofe lida -->
+  <aside class="coluna-facsimile" aria-label="Fac-símile">
+    {% if imagem_inicial %}
+    <details class="facsimile" open data-fonte="{{ traducao.url_fonte }}">
+      <summary>Fac-símile</summary>
+      <figure class="facsimile__figura">
+        <div class="facsimile__moldura">
+          <img class="facsimile__img" src="{{ imagem_inicial }}" alt="Fac-símile da página" decoding="async" data-facs="{{ folha_inicial }}">
+        </div>
+        <figcaption class="facsimile__legenda">
+          <button type="button" class="facsimile__virar" data-passo="-1" aria-label="Página anterior">‹</button>
+          <span class="facsimile__pagina" aria-live="polite"></span>
+          <button type="button" class="facsimile__virar" data-passo="1" aria-label="Página seguinte">›</button>
+          {% if fonte_inicial %}<a class="facsimile__link" href="{{ fonte_inicial }}" target="_blank" rel="noopener">Ver na fonte ↗</a>{% endif %}
+        </figcaption>
+      </figure>
+    </details>
+    {% else %}
+      <p class="facsimile-indisponivel">Fac-símile não disponível para esta tradução.</p>
+    {% endif %}
+  </aside>
+</div>
+
+{{ paginas_facsimile|json_script:"paginas-facsimile" }}
+<script src="{% static 'js/traducoes.js' %}" defer></script>
+{% include 'blocos/footer.html' %}
+</body>
+</html>

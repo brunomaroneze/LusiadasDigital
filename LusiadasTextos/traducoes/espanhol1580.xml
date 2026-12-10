@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Los Lusiadas (espanhol, 1580)</title>
+        <author>Luís de Camões</author>
+        <respStmt>
+          <resp>tradução</resp>
+          <persName>Benito Caldera</persName>
+        </respStmt>
+        <respStmt>
+          <resp>transcrição</resp>
+          <name>Equipe Lusíadas Digital (branch LusiadasEspanhol1580)</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>Lusíadas Digital. Transcrição manual, em andamento: Canto I, estrofes 54-56.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title>Los Lusiadas de Luys de Camoes, traduzidos por Benito Caldera</title>
+          <pubPlace>Alcalá de Henares</pubPlace>
+          <publisher>Juan Gracián</publisher>
+          <date>1580</date>
+          <idno type="archive.org">loslusiadasdeluy00came</idno>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <p>Cada estrofe (lg) traz em @n o número da estrofe do original português. Cada pb traz em @facs a folha do item do Internet Archive ("n42").</p>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="es">espanhol</language>
+      </langUsage>
+      <textClass>
+        <keywords scheme="#forma">
+          <term>verso</term>
+        </keywords>
+      </textClass>
+    </profileDesc>
+    <revisionDesc status="draft">
+      <change>Estrofes I.54-56 da transcrição em LusiadasTextos/lusiadasespanhol.xml (branch LusiadasEspanhol1580).</change>
+    </revisionDesc>
+  </teiHeader>
+  <text xml:lang="es">
+    <body>
+      <div type="canto" n="1">
+        <head>CANTO PRIMERO DE LOS LVSIADAS</head>
+        <pb n="" facs="n42"/>
+        <lg type="estrofe" n="54">
+          <l>Esta pequeña Isla que habitamos</l>
+          <l>es en toda esta tierra cierta escala</l>
+          <l>de aquellos que las ondas nauegamos</l>
+          <l>de Quiloa, de Mombaça, y de Sofala,</l>
+          <l>Por ser tannecessaria procuramos</l>
+          <l>de habitalla, tambien por noser mala</l>
+          <l>y porque todo en fin os notifique</l>
+          <l>es la pequeña Ifla Moçambique.</l>
+        </lg>
+        <lg type="estrofe" n="55">
+          <l>Mas puesya de tan lexos nauegando</l>
+          <l>buscays el Indo y Daspe y tierra, ardiente</l>
+          <l>piloto aqui tendreys del qual vsando</l>
+          <l>corrays por estas ondas sabiamente:</l>
+          <l>Tambien sera acertado, que tomando</l>
+          <l>aqui refresco alguno, que el Regente</l>
+          <l>que esta tierra gouiernay manda, os vea</l>
+          <l>y delo necessario que os prouea.</l>
+        </lg>
+        <lg type="estrofe" n="56">
+          <l>Como esto dixo el Moro se tornaua</l>
+          <l>a sus bateles con su compañia</l>
+          <l>del capitan ygente se apartaua</l>
+          <l>con muestras de devida cortesia,</l>
+          <l>Apollo ya en las ondas encerraua</l>
+          <l>con carro de christal el claro dia</l>
+          <l>dando cargo a la hermana que alumbrasse</l>
+          <l>el ancho mundo enquanto el reposasse.</l>
+        </lg>
+      </div>
+    </body>
+  </text>
+</TEI>

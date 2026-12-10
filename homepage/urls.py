@@ -10,6 +10,9 @@ urlpatterns = [
     path("canto/<int:canto>/index/", views.canto_index, name="canto_index"),
     path("interativo/", views.texto_interativo, name="texto_interativo_inicio"),
     path("interativo/<int:canto>/", views.texto_interativo, name="texto_interativo"),
+    path("traducoes/", views.traducoes, name="traducoes"),
+    path("traducoes/<slug:slug>/", views.traducao, name="traducao_inicio"),
+    path("traducoes/<slug:slug>/<int:canto>/", views.traducao, name="traducao"),
 
     # DEBUG — índice estrofe→página, ainda não usado por nenhuma página
     # (rota temporária de verificação, ver views.indice_estrofes_view)

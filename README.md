@@ -11,6 +11,7 @@ O Lusíadas Digital é uma plataforma de leitura e estudo de *Os Lusíadas*, de 
 - Comparação entre versões textuais, com opção de realçar diferenças.
 - Navegação por canto, página e estrofe.
 - Texto interativo: a edição modernizada com pessoas, figuras mitológicas e lugares destacados, fichas de autoridades e mapa dos lugares de cada canto.
+- Traduções em domínio público, lidas ao lado do fac-símile da edição traduzida e do original português, estrofe a estrofe.
 - Visualização dos elementos pré-textuais da edição de 1572.
 - Administração de cantos, páginas de texto TEI-XML e imagens pelo Django Admin.
 - Importação de textos TEI-XML para o banco de dados, com relatório de integridade.
@@ -90,6 +91,22 @@ A página é gerada a cada acesso a partir de dois arquivos de `LusiadasTextos/`
 Por isso, não é preciso rodar `importar_tudo` para que uma marcação ou ficha nova apareça: basta atualizar o XML. Um nome marcado sem ficha correspondente aparece com sublinhado pontilhado e não abre painel. Como marcar entidades e criar fichas está explicado em [LusiadasTextos/README.md](LusiadasTextos/README.md).
 
 O texto interativo nasceu do protótipo do Canto I de Adriane Queiroz, mantido em `prototipos/edicao-modernizada/`. As marcações revisadas à mão no protótipo foram importadas para o XML por `LusiadasTextos/importar_marcacoes_prototipo.py`. Nos demais cantos, as marcações são as automáticas e ainda precisam de revisão.
+
+## Traduções (`/traducoes/`)
+
+A página de traduções exibe traduções d'*Os Lusíadas* em domínio público. Cada
+canto aparece em três colunas: o texto traduzido, o fac-símile da página em
+que está a estrofe lida e, ao lado de cada estrofe, a estrofe correspondente da
+edição modernizada, em letra menor. A caixa "Tradução", no alto, troca de
+tradução e mantém o canto. O link "Traduções" fica na página inicial e no menu
+superior.
+
+Como o texto interativo, a página é gerada dos arquivos TEI de
+`LusiadasTextos/traducoes/`, sem passar pelo banco. Os fac-símiles vêm do
+Internet Archive ou, quando só existem em PDF, de imagens extraídas para
+`media/traducoes/`, que precisam ser geradas também no servidor. O formato
+dos arquivos, os scripts de conversão do OCR e a situação de cada tradução
+estão em [LusiadasTextos/traducoes/README.md](LusiadasTextos/traducoes/README.md).
 
 ## Área de revisão (`/revisao/`)
 

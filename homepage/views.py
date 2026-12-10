@@ -94,6 +94,27 @@ def traducao(request, slug, canto=None):
     })
 
 
+def traducao_pretextuais(request, slug):
+    """Elementos pré-textuais de uma tradução (folha de rosto, licenças,
+    dedicatórias), com o fac-símile ao lado."""
+    meta, _ = trad.ler_traducao(slug)
+    if meta is None or not meta["pretextuais"]:
+        raise Http404("Elementos pré-textuais indisponíveis.")
+    primeira = next((s["facs"] for s in meta["pretextuais"] if s["facs"]), "")
+    return render(request, "traducoes/traducao.html", {
+        "traducao": meta,
+        "traducoes": trad.listar_traducoes(),
+        "pretextuais": meta["pretextuais"],
+        "canto": None,
+        "lista_cantos": [(n, meta["cantos"].get(n, 0)) for n in range(1, 11)],
+        "folha_inicial": primeira,
+        "imagem_inicial": trad.url_imagem(meta["ia"], primeira, meta["slug"]),
+        "fonte_inicial": trad.url_fonte(meta["ia"], primeira, meta["url_fonte"]),
+        "paginas_facsimile": meta["paginas"],
+        "canto_seguinte": 1,
+    })
+
+
 def pretextuais(request):
     """
     Mostra os elementos pré-textuais da edição de 1572 (folha de rosto,

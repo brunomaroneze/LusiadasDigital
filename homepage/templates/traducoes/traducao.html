@@ -7,6 +7,10 @@
   <!-- MENU LATERAL: CANTOS da tradução escolhida -->
   <nav class="menu-cantos" aria-label="Cantos">
     <ul>
+      {% if traducao.pretextuais %}
+        <li><a href="{% url 'traducao_pretextuais' traducao.slug %}" class="item-pretextuais"
+               {% if pretextuais %}aria-current="page"{% endif %}>Elementos pré-textuais</a></li>
+      {% endif %}
       {% for n, qtd in lista_cantos %}
         <li><a href="{% url 'traducao' traducao.slug n %}"
                {% if n == canto %}aria-current="page"{% endif %}
@@ -16,14 +20,14 @@
   </nav>
 
   <!-- ESCOLHA DA TRADUÇÃO -->
-  <form class="barra-traducao" method="get" action="{% url 'traducoes' %}" data-base="{% url 'traducoes' %}" data-canto="{{ canto }}">
+  <form class="barra-traducao" method="get" action="{% url 'traducoes' %}" data-base="{% url 'traducoes' %}" data-canto="{% if pretextuais %}pretextuais{% else %}{{ canto }}{% endif %}">
     <label for="escolha-traducao" class="barra-traducao__rotulo">Tradução</label>
     <select id="escolha-traducao" name="t" class="barra-traducao__select">
       {% regroup traducoes by lingua as por_lingua %}
       {% for grupo in por_lingua %}
         <optgroup label="{{ grupo.grouper|capfirst }}">
           {% for t in grupo.list %}
-            <option value="{{ t.slug }}" data-cantos="{{ t.cantos|join:',' }}"{% if t.slug == traducao.slug %} selected{% endif %}>
+            <option value="{{ t.slug }}" data-cantos="{{ t.cantos|join:',' }}"{% if t.pretextuais %} data-pretextuais="1"{% endif %}{% if t.slug == traducao.slug %} selected{% endif %}>
               {% if t.tradutores %}{{ t.tradutores|join:" e " }}{% else %}{{ t.titulo }}{% endif %}{% if t.data %} ({{ t.data }}){% endif %}
             </option>
           {% endfor %}
@@ -42,7 +46,7 @@
         {% if traducao.tradutores %}· trad. {{ traducao.tradutores|join:" e " }}{% endif %}
         · {{ traducao.local }}{% if traducao.data %}, {{ traducao.data }}{% endif %}
       </p>
-      <h1>Canto {{ canto|romano }}</h1>
+      <h1>{% if pretextuais %}Elementos pré-textuais{% else %}Canto {{ canto|romano }}{% endif %}</h1>
       {% if titulo_canto %}<p class="cabecalho-traducao__titulo" lang="{{ traducao.codigo_lingua }}">{{ titulo_canto }}</p>{% endif %}
       {% if traducao.aviso %}<p class="aviso-revisao">{{ traducao.aviso }}</p>{% endif %}
       {% if pares %}
@@ -54,7 +58,13 @@
       <p class="argumento">{{ argumento }}</p>
     {% endif %}
 
-    {% if pares %}
+    {% if pretextuais %}
+      {% for secao in pretextuais %}
+      <section class="par par--pretextual" data-facs="{{ secao.facs }}" data-pagina="{{ secao.pagina }}">
+        {{ secao.html|safe }}
+      </section>
+      {% endfor %}
+    {% elif pares %}
       <div class="cabecalho-colunas" lang="pt-br" aria-hidden="true">
         <span>{{ traducao.lingua|capfirst }}</span>
         <span>Original (edição modernizada)</span>
@@ -81,7 +91,9 @@
     {% endif %}
 
     <nav class="anterior-seguinte" aria-label="Canto anterior e seguinte" lang="pt-br">
-      {% if canto_anterior %}<a href="{% url 'traducao' traducao.slug canto_anterior %}">← Canto {{ canto_anterior|romano }}</a>{% else %}<span></span>{% endif %}
+      {% if canto_anterior %}<a href="{% url 'traducao' traducao.slug canto_anterior %}">← Canto {{ canto_anterior|romano }}</a>
+      {% elif canto == 1 and traducao.pretextuais %}<a href="{% url 'traducao_pretextuais' traducao.slug %}">← Elementos pré-textuais</a>
+      {% else %}<span></span>{% endif %}
       {% if canto_seguinte %}<a href="{% url 'traducao' traducao.slug canto_seguinte %}">Canto {{ canto_seguinte|romano }} →</a>{% endif %}
     </nav>
   </main>

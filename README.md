@@ -1,6 +1,6 @@
 # Lusíadas Digital
 
-**Versão 0.2.0**
+**Versão 0.3.0**
 
 O Lusíadas Digital é uma plataforma de leitura e estudo de *Os Lusíadas*, de Luís de Camões. O projeto desenvolve uma interface digital para a edição filológica da obra, aproximando textos, imagens e recursos de comparação.
 
@@ -94,12 +94,22 @@ O texto interativo nasceu do protótipo do Canto I de Adriane Queiroz, mantido e
 
 ## Traduções (`/traducoes/`)
 
-A página de traduções exibe traduções d'*Os Lusíadas* em domínio público. Cada
-canto aparece em três colunas: o texto traduzido, o fac-símile da página em
-que está a estrofe lida e, ao lado de cada estrofe, a estrofe correspondente da
-edição modernizada, em letra menor. A caixa "Tradução", no alto, troca de
-tradução e mantém o canto. O link "Traduções" fica na página inicial e no menu
-superior.
+*Novidade da versão 0.3.0.* A página de traduções exibe traduções d'*Os
+Lusíadas* em domínio público: por enquanto, as espanholas de Benito Caldera
+(1580) e Henrique Garcés (1591) e a francesa de Fournier e Desaules (1841).
+
+- Cada canto aparece em três colunas: o texto traduzido, o fac-símile da página
+  em que está a estrofe lida e, ao lado de cada estrofe, a estrofe
+  correspondente da edição modernizada, em letra menor.
+- O fac-símile acompanha a rolagem. As quebras de página no texto ("p. 12")
+  mostram a página correspondente, e as setas ‹ › folheiam o livro.
+- A caixa "Tradução", no alto, troca de tradução e mantém o canto.
+- O menu lateral lista os cantos (os ainda sem texto aparecem esmaecidos) e,
+  quando a tradução os tem transcritos, os elementos pré-textuais da edição
+  traduzida: folha de rosto, licenças e dedicatórias.
+- A página `/traducoes/` lista as traduções por língua, com a situação da
+  transcrição de cada uma (OCR não revisado ou em revisão).
+- O link "Traduções" fica na página inicial e no menu superior.
 
 Como o texto interativo, a página é gerada dos arquivos TEI de
 `LusiadasTextos/traducoes/`, sem passar pelo banco. Os fac-símiles vêm do
@@ -107,6 +117,8 @@ Internet Archive ou, quando só existem em PDF, de imagens extraídas para
 `media/traducoes/`, que precisam ser geradas também no servidor. O formato
 dos arquivos, os scripts de conversão do OCR e a situação de cada tradução
 estão em [LusiadasTextos/traducoes/README.md](LusiadasTextos/traducoes/README.md).
+Lá também está como incorporar as páginas transcritas no Transkribus
+(`transkribus_para_tei.py`).
 
 ## Área de revisão (`/revisao/`)
 

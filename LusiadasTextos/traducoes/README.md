@@ -14,8 +14,8 @@ modernizada (`LusiadasModernizado.xml`), em letra menor.
 
 | Arquivo | Tradução | Fac-símile | Texto |
 |---|---|---|---|
-| `espanhol1580.xml` | Benito Caldera, Alcalá de Henares, 1580 (verso) | Internet Archive `loslusiadasdeluy00came` | manual: I.54-56 |
-| `espanhol1591.xml` | Henrique Garcés, Madri, 1591 (verso) | PDF da BNP, via [BLPL/UFSC](https://literaturabrasileira.ufsc.br/documentos?id=244863) | manual: I.1-41 |
+| `espanhol1580.xml` | Benito Caldera, Alcalá de Henares, 1580 (verso) | Internet Archive `loslusiadasdeluy00came` | Transkribus, sem revisão completa: I.1-26 (com título e argumento); manual: I.54-56 |
+| `espanhol1591.xml` | Henrique Garcés, Madri, 1591 (verso) | PDF da BNP, via [BLPL/UFSC](https://literaturabrasileira.ufsc.br/documentos?id=244863) | manual: elementos pré-textuais e I.1-41 |
 | `frances1841.xml` | Ortaire Fournier e Desaules, Paris, 1841 (prosa) | Internet Archive `bub_gb_IbykLJCYNT0C` | OCR automático, não revisado: 1.056 de 1.102 estrofes |
 
 Fontes avaliadas, ainda sem arquivo:
@@ -57,7 +57,14 @@ Fontes avaliadas, ainda sem arquivo:
     </profileDesc>
     <revisionDesc status="ocr"/>   <!-- ocr | draft | published -->
   </teiHeader>
-  <text xml:lang="fr"><body>
+  <text xml:lang="fr">
+  <front>                          <!-- opcional: elementos pré-textuais -->
+    <pb facs="n5"/>
+    <titlePage>…</titlePage>
+    <pb facs="n6"/>
+    <div type="licencia"><head>…</head><p>…</p></div>
+  </front>
+  <body>
     <div type="canto" n="1">
       <pb n="1" facs="n75"/>
       <head>CHANT PREMIER</head>
@@ -79,6 +86,15 @@ Fontes avaliadas, ainda sem arquivo:
   contada a partir de 0), uma URL completa ou um arquivo em
   `media/traducoes/<identificador>/` (`p017.jpg`). Uma palavra partida na
   virada da página leva `break="no"`.
+- **Elementos pré-textuais:** se o `text` tem um `front`, o menu lateral
+  ganha o item "Elementos pré-textuais", acima do canto I. Cada filho do
+  `front` (`titlePage`, `div`) vira uma seção da página, e os `pb` entre eles
+  e dentro deles mudam o fac-símile. Na folha de rosto, `lb` quebra a linha,
+  como no impresso. `fw` (título corrente, assinatura, reclamo) e `note` não
+  aparecem.
+- **Linhas do impresso:** um `lb` vale um espaço; com `break="no"`, junta as
+  duas partes da palavra e tira o hífen. Isso vale para títulos, argumentos,
+  prosa e elementos pré-textuais.
 - **Situação:** `revisionDesc/@status` controla o aviso ao leitor.
   `ocr` indica "transcrição automática, não revisada"; `draft`, "em revisão";
   `published` não mostra aviso.
@@ -110,6 +126,35 @@ as estrofes. Para uma edição nova, crie um perfil.
 
 **Atenção:** rodar o script de novo sobrescreve o XML. Quando a revisão
 começar, corrija o XML e deixe de rodar o perfil.
+
+### `transkribus_para_tei.py`: páginas transcritas no Transkribus
+
+Para as traduções em verso (Caldera, Garcés, italiano). Exporte o texto do
+Transkribus e cole-o num `.txt`, uma página do impresso por bloco, com uma
+linha em branco entre as páginas, como em `espanhol1580.txt`.
+
+```sh
+python -I LusiadasTextos/traducoes/transkribus_para_tei.py \
+    espanhol1580 LusiadasTextos/traducoes/espanhol1580.txt \
+    --canto 1 --estrofe 1 --folha 24 --estrofes-na-abertura 2
+```
+
+- `--estrofe` é o número da primeira estrofe do trecho, e `--folha` é a folha do
+  Internet Archive da primeira página. As páginas seguintes recebem as folhas
+  seguintes.
+- Em cada página, o título corrente ("CANTO PRIMERO.") vira `fw type="header"`.
+  As linhas curtas do fim viram `fw type="sig"` (assinatura: "B 2") ou
+  `fw type="catch"` (reclamo: "Cessen"), e o resto são estrofes de 8 versos.
+- Na página de abertura do canto, o que vem antes de "ARGVMENTO" é o título
+  (`head`), e o que vem depois, até as estrofes, é o argumento. Informe quantas
+  estrofes há nessa página: 2 em Caldera.
+- O texto entra como está, linha a linha, com `lb` no título e no argumento.
+  Marque à mão as palavras partidas (`<lb break="no"/>`).
+- Rodar de novo com o mesmo trecho substitui essas estrofes e mantém as outras.
+  O título e o argumento já existentes também são mantidos, com as correções
+  feitas à mão. Assim, dá para colar mais páginas e rodar outra vez.
+- O relatório aponta as páginas cujo número de versos não é múltiplo de 8.
+  Isso costuma indicar uma linha partida ou juntada pelo Transkribus.
 
 ### `pdf_para_imagens.py`: fac-símile em PDF
 

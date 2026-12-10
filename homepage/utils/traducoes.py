@@ -47,6 +47,28 @@ def _texto(el):
     return " ".join("".join(el.itertext()).split()) if el is not None else ""
 
 
+def _texto_lb(el):
+    """Texto de um título ou argumento transcrito linha a linha: <lb/> vale
+    um espaço; <lb break="no"/> junta a palavra partida (e tira o hífen)."""
+    if el is None:
+        return ""
+
+    def juntar(e, partes):
+        partes.append(e.text or "")
+        for filho in e:
+            if filho.tag == f"{TEI}lb" and filho.get("break") == "no":
+                partes[-1] = partes[-1].rstrip().rstrip("-")
+            elif filho.tag == f"{TEI}lb":
+                partes.append(" ")
+            elif isinstance(filho.tag, str) and filho.tag not in (f"{TEI}note", f"{TEI}fw"):
+                juntar(filho, partes)
+            partes.append(filho.tail or "")
+
+    partes = []
+    juntar(el, partes)
+    return " ".join("".join(partes).split())
+
+
 def estrofes_do_bloco(n):
     """'5' -> [5]; '5-7' -> [5, 6, 7]; inválido -> []."""
     m = INTERVALO.match(n or "")
@@ -123,7 +145,7 @@ def ler_metadados(raiz, slug):
 
 
 # ---------------------------------------------------------------------------
-# Corpo
+# Páginas e blocos de texto
 # ---------------------------------------------------------------------------
 
 class _Paginas:
@@ -167,9 +189,11 @@ def _inline_html(el, paginas):
         elif filho.tag == f"{TEI}pb":
             junto = filho.get("break") == "no"
             partes.append(paginas.marcador(filho) if junto else f" {paginas.marcador(filho)} ")
+        elif filho.tag == f"{TEI}lb" and filho.get("break") == "no":
+            partes[-1] = partes[-1].rstrip().rstrip("-")
         elif filho.tag == f"{TEI}lb":
             partes.append(" ")
-        elif filho.tag == f"{TEI}note":
+        elif filho.tag in (f"{TEI}note", f"{TEI}fw"):
             pass
         else:
             partes.append(_inline_html(filho, paginas))
@@ -189,17 +213,93 @@ def _bloco_html(bloco, paginas):
     return f'<p class="prosa">{_inline_html(bloco, paginas)}</p>'
 
 
-def ler_cantos(raiz, ia, slug=""):
+# ---------------------------------------------------------------------------
+# Elementos pré-textuais (<front>)
+# ---------------------------------------------------------------------------
+
+# elemento TEI -> (elemento HTML, classe); as classes seguem pretextual.css
+HTML_PRETEXTUAL = {
+    "titlePage": ("div", "folha-rosto"), "docTitle": ("div", "doc-titulo"),
+    "docAuthor": ("div", "doc-autor"), "docImprint": ("div", "doc-impressao"),
+    "titlePart": ("div", "titulo-parte"), "byline": ("div", "doc-autor"),
+    "div": ("div", "documento-pretextual"), "head": ("h3", "documento-titulo"),
+    "p": ("p", ""), "lg": ("div", "estrofe-pretextual"), "l": ("div", "verso"),
+    "trailer": ("p", "documento-fecho"), "name": ("span", "nome-proprio"),
+    "persName": ("span", "nome-proprio"), "pubPlace": ("span", "local-publicacao"),
+    "date": ("span", "data-publicacao"), "title": ("em", ""),
+    "supplied": ("span", "suprido"),
+}
+
+
+def _pretextual_html(el, paginas, na_folha_de_rosto=False):
+    """HTML de um elemento do <front>. Na folha de rosto, <lb/> quebra a
+    linha, como no impresso; no resto, só separa palavras."""
+    nome = etree.QName(el).localname
+    na_folha_de_rosto = na_folha_de_rosto or nome == "titlePage"
+    partes = [escape(el.text or "")]
+    for filho in el:
+        if not isinstance(filho.tag, str):
+            partes.append(escape(filho.tail or ""))
+            continue
+        local = etree.QName(filho).localname
+        if local == "pb":
+            partes.append(f" {paginas.marcador(filho)} ")
+        elif local == "lb" and filho.get("break") == "no":
+            partes[-1] = partes[-1].rstrip().rstrip("-")
+        elif local == "lb":
+            partes.append("<br>" if na_folha_de_rosto else " ")
+        elif local in ("fw", "note") or (local == "div" and filho.get("type") == "canto"):
+            pass
+        else:
+            partes.append(_pretextual_html(filho, paginas, na_folha_de_rosto))
+        partes.append(escape(filho.tail or ""))
+    conteudo = re.sub(r"\s+", " ", "".join(partes)).strip()
+    tag, classe = HTML_PRETEXTUAL.get(nome, (None, ""))
+    if tag is None:
+        return conteudo
+    if nome == "div" and el.get("type"):
+        classe += f" documento-{re.sub(r'[^a-z0-9-]', '', el.get('type').lower())}"
+    atributo = f' class="{classe}"' if classe else ""
+    return f"<{tag}{atributo}>{conteudo}</{tag}>"
+
+
+def ler_pretextuais(raiz, paginas):
+    """Seções do <front>: [{"html", "facs", "pagina"}], na ordem.
+    Cada filho do <front> (folha de rosto, licenças, dedicatórias) é uma
+    seção; as quebras de página entre elas mudam a página do fac-símile."""
+    front = raiz.find(f"{TEI}text/{TEI}front")
+    secoes = []
+    if front is None:
+        return secoes
+    for filho in front:
+        if not isinstance(filho.tag, str):
+            continue
+        local = etree.QName(filho).localname
+        if local == "pb":
+            paginas.virar(filho)
+        elif local in ("fw", "note") or filho.get("type") == "canto":
+            continue
+        else:
+            facs, pagina = paginas.facs, paginas.n
+            html = _pretextual_html(filho, paginas)
+            if re.sub(r"<[^>]+>", "", html).strip():
+                secoes.append({"html": html, "facs": facs, "pagina": pagina})
+    return secoes
+
+
+# ---------------------------------------------------------------------------
+# Cantos
+# ---------------------------------------------------------------------------
+
+def ler_cantos(raiz, paginas):
     """número -> {"titulo", "argumento", "blocos": [...]}.
 
     Cada bloco: {"estrofes": [int], "rotulo": "5" ou "5–7", "html",
-    "facs": folha em que o bloco começa, "pagina": página impressa}.
-    Devolve (cantos, páginas do fac-símile na ordem)."""
+    "facs": folha em que o bloco começa, "pagina": página impressa}."""
     cantos = {}
-    paginas = _Paginas(ia, slug)
     corpo = raiz.find(f"{TEI}text/{TEI}body")
     if corpo is None:
-        return cantos, paginas.todas
+        return cantos
     for div in corpo.iter(f"{TEI}div"):
         if div.get("type") != "canto" or not (div.get("n") or "").isdigit():
             continue
@@ -211,7 +311,7 @@ def ler_cantos(raiz, ia, slug=""):
             if filho.tag == f"{TEI}pb":
                 paginas.virar(filho)
             elif filho.tag == f"{TEI}argument":
-                argumento = _texto(filho)
+                argumento = _texto_lb(filho)
             elif filho.tag in (f"{TEI}lg", f"{TEI}p"):
                 estrofes = estrofes_do_bloco(filho.get("n"))
                 if not estrofes:
@@ -228,9 +328,9 @@ def ler_cantos(raiz, ia, slug=""):
                           else f"{estrofes[0]}–{estrofes[-1]}")
                 blocos.append({"estrofes": estrofes, "rotulo": rotulo, "html": html,
                                "facs": facs, "pagina": pagina})
-        cantos[numero] = {"titulo": _texto(div.find(f"{TEI}head")),
+        cantos[numero] = {"titulo": _texto_lb(div.find(f"{TEI}head")),
                           "argumento": argumento, "blocos": blocos}
-    return cantos, paginas.todas
+    return cantos
 
 
 @lru_cache(maxsize=16)
@@ -240,7 +340,11 @@ def _carregar(caminho, mtime):
     texto = raiz.find(f"{TEI}text")
     if not meta["codigo_lingua"] and texto is not None:
         meta["codigo_lingua"] = texto.get(XML_LANG, "")
-    cantos, meta["paginas"] = ler_cantos(raiz, meta["ia"], meta["slug"])
+    # as páginas na ordem do livro: primeiro as do <front>, depois as dos cantos
+    paginas = _Paginas(meta["ia"], meta["slug"])
+    meta["pretextuais"] = ler_pretextuais(raiz, paginas)
+    cantos = ler_cantos(raiz, paginas)
+    meta["paginas"] = paginas.todas
     meta["cantos"] = {n: len({e for b in c["blocos"] for e in b["estrofes"]})
                       for n, c in sorted(cantos.items())}
     return meta, cantos

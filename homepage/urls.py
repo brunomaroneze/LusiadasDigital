@@ -13,6 +13,7 @@ urlpatterns = [
     path("traducoes/", views.traducoes, name="traducoes"),
     path("traducoes/<slug:slug>/", views.traducao, name="traducao_inicio"),
     path("traducoes/<slug:slug>/<int:canto>/", views.traducao, name="traducao"),
+    path("traducoes/<slug:slug>/pretextuais/", views.traducao_pretextuais, name="traducao_pretextuais"),
 
     # DEBUG — índice estrofe→página, ainda não usado por nenhuma página
     # (rota temporária de verificação, ver views.indice_estrofes_view)

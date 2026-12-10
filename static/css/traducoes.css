@@ -124,13 +124,20 @@
 }
 
 /* menu lateral: canto atual e cantos ainda sem texto */
-.lusiadas .layout.layout-traducoes .menu-cantos li:first-child {
+/* sem "Elementos pré-textuais", o primeiro item é o canto I, sem o
+   separador que style.css põe depois daquele item */
+.lusiadas .layout.layout-traducoes .menu-cantos li:first-child:not(:has(.item-pretextuais)) {
   margin-bottom: 18px;
   padding-bottom: 0;
   border-bottom: 0;
 }
 
 .lusiadas .menu-cantos a[aria-current="page"] {
+  color: var(--cor-acento-ui);
+  font-weight: 700;
+}
+
+.lusiadas .menu-cantos a.item-pretextuais[aria-current="page"] {
   color: var(--cor-acento-ui);
   font-weight: 700;
 }
@@ -340,6 +347,87 @@
   background: var(--cor-acento-ui);
   border-color: var(--cor-acento-ui);
   color: #fff;
+}
+
+/* ---------- Elementos pré-textuais da tradução ----------
+   Mesmas classes de pretextual.css (geradas por ler_pretextuais), num
+   tratamento próprio desta página: o texto na coluna, o fac-símile ao lado. */
+.lusiadas .par--pretextual {
+  display: block;
+  padding: 0;
+  margin-bottom: var(--espaco-lg);
+}
+
+.lusiadas .par--pretextual:hover {
+  background: none;
+  box-shadow: none;
+}
+
+.lusiadas .par--pretextual .folha-rosto {
+  text-align: center;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 8px;
+  padding: 2.5rem 1.5rem;
+  line-height: 1.7;
+}
+
+.lusiadas .par--pretextual .doc-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.75rem;
+}
+
+.lusiadas .par--pretextual .doc-autor {
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+
+.lusiadas .par--pretextual .doc-impressao,
+.lusiadas .par--pretextual .folha-rosto .documento-pretextual {
+  font-size: 0.9375rem;
+  color: var(--cor-tinta-suave);
+  /* dentro da folha de rosto, uma "div" é só parte do texto da capa */
+  border: 0;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  background: none;
+}
+
+.lusiadas .par--pretextual .documento-pretextual {
+  font-size: calc(15px * var(--escala-fonte, 1));
+  line-height: 1.85;
+}
+
+.lusiadas .par--pretextual .documento-pretextual p + p {
+  margin-top: 0.75em;
+}
+
+.lusiadas .par--pretextual .documento-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-align: center;
+  margin: 1.5rem 0 1rem;
+}
+
+.lusiadas .par--pretextual .estrofe-pretextual {
+  margin: 0 0 1em 2rem;
+}
+
+.lusiadas .par--pretextual .estrofe-pretextual .verso {
+  margin: 0;
+}
+
+.lusiadas .par--pretextual .estrofe-pretextual .verso::before {
+  content: none;
+}
+
+.lusiadas .par--pretextual .nome-proprio {
+  font-variant: small-caps;
 }
 
 .lusiadas .canto-sem-texto {

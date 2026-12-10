@@ -23,7 +23,10 @@
       var opcao = select.options[select.selectedIndex];
       var cantos = (opcao.getAttribute("data-cantos") || "").split(",").filter(Boolean);
       var canto = form.getAttribute("data-canto");
-      if (cantos.length && cantos.indexOf(canto) === -1) canto = cantos[0];
+      // nos elementos pré-textuais, abre os da outra tradução, se houver
+      var temPretextuais = opcao.getAttribute("data-pretextuais") === "1";
+      if (canto === "pretextuais" && !temPretextuais) canto = cantos[0] || "1";
+      if (canto !== "pretextuais" && cantos.length && cantos.indexOf(canto) === -1) canto = cantos[0];
       window.location.href = form.getAttribute("data-base") + encodeURIComponent(select.value) + "/" + canto + "/";
     });
     // sem JS, o formulário envia ?t=<slug> para /traducoes/, que redireciona

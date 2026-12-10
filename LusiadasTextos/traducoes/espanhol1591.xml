@@ -15,7 +15,7 @@
         </respStmt>
       </titleStmt>
       <publicationStmt>
-        <p>Lusíadas Digital. Transcrição manual, em andamento: Canto I, estrofes 1-41.</p>
+        <p>Lusíadas Digital. Transcrição manual, em andamento: elementos pré-textuais e Canto I, estrofes 1-41.</p>
       </publicationStmt>
       <sourceDesc>
         <bibl>
@@ -42,9 +42,234 @@
     </profileDesc>
     <revisionDesc status="draft">
       <change>Estrofes da transcrição da branch AmandaNogSan-patch-1; páginas do PDF localizadas pelo OCR embutido e conferidas pela regra de 3 estrofes por página.</change>
+      <change>Elementos pré-textuais (front) da branch AmandaNogSan-patch-1; páginas do PDF atribuídas em sequência a partir da folha de rosto (p. 5 do PDF).</change>
     </revisionDesc>
   </teiHeader>
   <text xml:lang="es">
+    <front>
+      <pb facs="p005.jpg"/>
+      <titlePage>
+        <docTitle>LOS LVSIADAS</docTitle>
+        <docAuthor>DE LVYS DE CAMOES,</docAuthor>
+        <docImprint>
+          <lb/>Traduzidos de Portugues en Castellano <lb/>por <name>Henrique Garces</name>.
+                                <div type="dedication">
+            <lb/>DIRIGIDOS A <name>PHILIPPO</name>
+            <lb/>Monarcha primero de las Españas, <lb/>y de las Indias. <lb/>EN <pubPlace>MADRID</pubPlace>. <lb/>Impresso
+                                    con licencia en casa de <name>Guillermo Drouy</name>
+            <lb/>impressor de libros. Año <date>1591</date>.
+                                </div>
+        </docImprint>
+      </titlePage>
+      <pb facs="p006.jpg"/>
+      <div type="taxation">
+        <p>
+                                YO <name>Miguel Ondarça Çauala</name> escriuano de Camara de su <lb/>Magestad delos
+                                q̄ en su Consejo residen, doy fe q̄ auiẽdo <lb/>se visto por los señores del vn libro
+                                intitulado <title>Los Lusiadas</title> de <lb/>
+          <name>Luys Camoes</name>, traduzido de
+                                Portugues en Castellano por En<lb/>rique Garces, que con su licencia hizo imprimir, tassaron
+                                a tres <lb/>marauedis cada pliego de los del dicho libro en papel. Y man-<lb break="no"/>daron 
+                                q̄ antes que se venda se imprima en la primera oja de <lb/>cada vno dellos este 
+                                testimonio y tassa. Y para que dello cõste <lb/>de mandamiento de los dichos señores 
+                                del Consejo de su Ma-<lb break="no"/>gestcd y de pedimiento del dicho <name>Enrique Garces</name> 
+                                di la pre-<lb break="no"/>sente fee. Que es fecha en <pubPlace>Madrid</pubPlace> a <date>cinco
+                                de Septiembre, de <lb/>mil y quinientos y nouenta y vn años</date>. <lb/>
+          <name>Miguel de
+                                Ondarça <lb/>Çauala</name>.
+                            </p>
+      </div>
+      <pb facs="p007.jpg"/>
+      <div type="CedulaReal">
+        <head>EL REY.</head>
+        <p>POR quanto por parte de vos Henrique <lb/>Garces, vezino de Lima en el Peru nos, <lb/>fue fecha relacion que vos auiades tradu-<lb break="no"/>zido de lengua Portuguesa en lengua Cas-<lb break="no"/>tesllana los Lusiades del Camoẽs, que eran muy vti-<lb break="no"/>les y prouechosos. Y nos suplicastes os mādassemos <lb/>dar licencia para le imprimir, y priuilegio por veyn-<lb break="no"/>te años, atento que era muy conueniente y necessa-<lb break="no"/>ria, y os hauia costado mucho trabaso: o que sobre <lb/>ello proueyessemos como la nuestra merced fuesse. <lb/>Lo qual visto por los del nuestro Consejo, como por <lb/>su mandado se hizieron las diligencias que la prema-<lb break="no"/>tica por nos fecha sobre la impression de los libros<lb/>dispone, fue acordado que deuiamos mandar dar es-<lb break="no"/>ta nuestra cedula para vos en la dicha razon: y nos <lb/>tuuimos lo por bien. Por la qual os damos licencia y <lb/>facultad, para que por tiempo de diez años prime-<lb break="no"/>ros siguientes, que corren y se cuentan desde el dia <lb/>de la data desta nuestra cedula podays imprimir el <lb/>dicho libro de los Lusiades de Camoẽs que de suso <lb/>se haze mencion por el original que en el nuestro <lb/>Consejo se vio, rubricado y firmado al cabo de Mi-<lb break="no"/>guel de Ondarça Cauala nuestro escriuano de cama-<lb break="no"/>ra de los que residon en el nuestro Consejo, con que <lb/>antes que se venda le traygays ante ellos, juntamen-<lb break="no"/>te con el dicho original, para que se vea si la dicha im-<lb break="no"/>presión esta conforme a el, y si no lo estuviere se corrija, y <lb/>se tasen los pliegos de el dicho libro, y se ponga en <lb/>la primera oja de cada vno dellos este testimonio y <lb/>tassa, y que no se pueda vender ni dar a persona al-<lb break="no"/>guna, hasta que primero se vea si la dicha im-<lb break="no"/>
+          <pb facs="p008.jpg"/>
+          <lb/>pression esta conforme a el, o traygays fe en publi-<lb break="no"/>ca forma en como por corrector nombrado por nue-<lb break="no"/>stro mãdado se vio y corrigio la dicha impressiō por <lb/>el original: Y mandamos al impressor q̃ imprimiere <lb/>el dicho libro no imprima el principio y primer <lb/>pliego, ni entregue mas de vn solo libro con el ori-<lb break="no"/>ginal al autor o persona a cuya costa le imprimiere, <lb/>ni otra alguna para efecto de la correccion y tassa, <lb/>hasta que primero el dicho libro estè corrigido y tas-<lb break="no"/>sado por los del nuestro Consejo. Y estando ansi y <lb/>no de otra manera pueda imprimir el dicho princi-<lb break="no"/>pio y primer pliego: en el qual siguidamente ponga <lb/>esta nuestra licencia, y priuilegio, y la aprobacion, <lb/>tassa, y erratas, so pena de caer è incurrir en las penas <lb/>contenidas en la dicha prematica y leyes de nuestros <lb/>Reynos. Y manda nos que durante el dicho tiem-<lb break="no"/>po persona alguna sin vuestra licencia no lo pueda <lb/>imprimir ni vender, so pena que el que lo imprimie-<lb break="no"/>re aya perdido y pierda todos y qualesquier libros, <lb/>moldes, y aparejos que de los dichos libros tuuiere, <lb/>y mas incurrã en pena de cinquenta mil marauedis <lb/>por cada vez q̄ lo cõtrario hiziere: la qual dicha pena <lb/>sea la tercia parte para la persona q̄ lo sentenciare, y <lb/>la otra tercia parte para la persona q̄ denunciare, y la <lb/>otra tercia parte para la nr̄a camara. Y mãdamos alos <lb/>del nuestro Cōsejo, Presidēte, y Oydores de las nr̄as <lb/>audiēcias, Alcaldes, Alguaziles dela nr̄a casa y corte, <lb/>y chan-<lb break="no"/>
+          <pb facs="p009.jpg"/>
+          <lb/>cillerias y a todos los Corregidores Assisten-<lb break="no"/>te, Gouernadores, Alcaldes mayores y ordinarios, y <lb/>otros juezes y justicias qualesquier de todas las ciu-<lb break="no"/>dades, villas, y lugares destos nuestros Reynos y se-<lb break="no"/>ñorios, assi a los que agora son, como a los que se-<lb break="no"/>ran de aqui adelante, os guarden y cumplan esta nues-<lb break="no"/>tra cedula y merced que ansi os hazemos, y contra <lb/>el tenor y forma della, y de lo en ella contenido, no <lb/>vayan ni passen ni consientan yr ni passar por algu-<lb break="no"/>na manera. So pena de la nuestra merced, y de diez <lb/>mil marauedis para la nuestra camara. Fecha en Ma-<lb break="no"/>drid a vltimo dia del mes de Henero, de mil y qui-<lb break="no"/>nientos y nouenta y vn años. <lb/>VO EL REY. <lb/>Por mandado del Rey nuestro señor. <lb/>Iuan Vazques.</p>
+      </div>
+      <div type="Aprobacion">
+        <p>
+          <lb/>POr mandado de los señores del Consejo Real he visto este libro, in-<lb break="no"/>titulado Lusiadas del Camoes, traduzido por Enrique Garces: y <lb/>no ay en el cosa que sea contra la Fe ni las buenas costumbres, sino <lb/>mucha erudicion y variedad de cosas vtilissimas, en muy buen estilo <lb/>muy elegante y proprio traduzidas de la lẽngua Portuguesa en la nue-<lb break="no"/>stra Castellana: Y ansi es mi parecer que V. Alteza podra hazer a su <lb/>autor la merced que pide. Dada en este Conuento de nuestra Señora <lb/>del Carmen desta villa de Madrid en veynte dias del mes de Octu-<lb break="no"/>bre de 1590 años. <lb/>Fray Pedro <lb/>de Padilla. <lb/>A PHI-</p>
+      </div>
+      <pb facs="p010.jpg"/>
+      <div type="dedication">
+        <head>
+          <lb/>A PHILIPPO SEGVNDO DESTE <lb/>Nombre. Monarcha primero de las Españas, è <lb/>Indias, Oriental, y Occidental.</head>
+        <lg type="sonnet">
+          <lg type="cuarteto">
+            <l>
+              <lb/>EL Soberano autor de lo criado</l>
+            <l>
+              <lb/>En vuestro pecho vna alma ha infundido</l>
+            <l>
+              <lb/>Qual el latuuo de antes escogido</l>
+            <l>
+              <lb/>Por quien su querer fuesse executado:</l>
+          </lg>
+          <lg type="cuarteto">
+            <l>
+              <lb/>Ansi Señor andays siempre ocupado</l>
+            <l>
+              <lb/>En amparar la Fe que la han corrido</l>
+            <l>
+              <lb/>De mil partes, y vos la haueys tenido</l>
+            <l>
+              <lb/>En pie, sin della vn point hauer faltado:</l>
+          </lg>
+          <lg type="terceto">
+            <l>
+              <lb/>El mundo claro vè lo que se os deue,</l>
+            <l>
+              <lb/>Mas tambien vê que no puede pagaros</l>
+            <l>
+              <lb/>Ny con se os dar, o mas si mas pudiesse:</l>
+          </lg>
+          <lg type="terceto">
+            <l>
+              <lb/>Ansi sale detino el que se atreue</l>
+            <l>
+              <lb/>Querer de vos tratar por mas honraros,</l>
+            <l>
+              <lb/>Si no es que altar, o encienço os offresciesse.</l>
+          </lg>
+        </lg>
+        <div type="poem">
+          <head>
+            <lb/>Al mismo.</head>
+          <lg type="sonnet">
+            <l>
+              <lb/>HAuiendo la experiencia bien mostrado</l>
+            <l>
+              <lb/>Y la que con mil lenguas lo pregona</l>
+            <l>
+              <lb/>El augmento que a tu Real corona</l>
+            <l>
+              <lb/>Es por industria mia acumulado:</l>
+            <l>
+              <lb/>Viendo</l>
+          </lg>
+          <pb facs="p011.jpg"/>
+          <lg type="cuarteto">
+            <l>
+              <lb/>Viendo tambien el robo denodado</l>
+            <l>
+              <lb/>De la que a cosa biua no perdona</l>
+            <l>
+              <lb/>Y que los dias passan ya de nona</l>
+            <l>
+              <lb/>En ambos, sin me ver remunerado.</l>
+          </lg>
+          <lg type="terceto">
+            <l>
+              <lb/>No scè como poder auenturarme</l>
+            <l>
+              <lb/>En otras muchas cosas que he traydo</l>
+            <l>
+              <lb/>Sin que se aya acudido a lo primero</l>
+          </lg>
+          <lg type="terceto">
+            <l>
+              <lb/>Mas ya veo que quieres alentarme</l>
+            <l>
+              <lb/>Haziendo me merced de lo pedido</l>
+            <l>
+              <lb/>Que es facil y sin daño de tercero.</l>
+          </lg>
+        </div>
+        <div type="poem">
+          <head>
+            <lb/>Soneto De Diego de Aguilar.</head>
+          <lg type="sonnet">
+            <lg type="cuarteto">
+              <l>
+                <lb/>GArça en el alto Olympo remontada,</l>
+              <l>
+                <lb/>Cuyo nido de lauro se guarnesce</l>
+              <l>
+                <lb/>A quien su dulce lyra Apollo offresce</l>
+              <l>
+                <lb/>Por verla, y con razon mas celebrada:</l>
+            </lg>
+            <lg type="cuarteto">
+              <l>
+                <lb/>Honor, y lustre de la patria amada</l>
+              <l>
+                <lb/>Por quien tanto el de Lusos engrandesce</l>
+              <l>
+                <lb/>Que del claro Meletes escuresce</l>
+              <l>
+                <lb/>La dichosa corriente de susada.</l>
+            </lg>
+            <lg type="terceto">
+              <l>
+                <lb/>çi mi rustica tuba no os offende</l>
+              <l>
+                <lb/>Rara serà de oy mas pues que celebra</l>
+              <l>
+                <lb/>De vuestra Musa el admirable Canto:</l>
+            </lg>
+            <lg type="terceto">
+              <l>
+                <lb/>Y do el famoso Mincio el braço tiende</l>
+              <l>
+                <lb/>Hasta donde el Caistro el hilo quiebra</l>
+              <l>
+                <lb/>Vuestro nombre pondra terror y espanto.</l>
+            </lg>
+          </lg>
+          <fw type="catchwords">
+            <lb/>Respuesta</fw>
+        </div>
+        <pb facs="p012.jpg"/>
+        <div type="poem">
+          <head>
+            <lb/>Respuesta.</head>
+          <lg type="sonnet">
+            <lg type="cuarteto">
+              <l>
+                <lb/>A Garça tan sin orden desmandada</l>
+              <l>
+                <lb/>Faltar no puede lo que bien meresce,</l>
+              <l>
+                <lb/>Mas l'Aguila Real que os ennoblesce</l>
+              <l>
+                <lb/>Acude a serle guia en tal jornada:</l>
+            </lg>
+            <lg type="cuarteto">
+              <l>
+                <lb/>Y aun por mas regalarle de passada</l>
+              <l>
+                <lb/>Le muestra las dos lyras con que cresce</l>
+              <l>
+                <lb/>De Smyrna, y Mantua el nombre, y l'enriquesce</l>
+              <l>
+                <lb/>De la quen Phrygia fue mal prouocada.</l>
+            </lg>
+            <lg type="terceto">
+              <l>
+                <lb/>Y pues a sombra della el aire hiende</l>
+              <l>
+                <lb/>Colgada de vna corta y debil hebra</l>
+              <l>
+                <lb/>Procurad que la aliente tanto, o quanto:</l>
+            </lg>
+            <lg type="terceto">
+              <l>
+                <lb/>Mirad que si vna vez el hilo quiebra,</l>
+              <l>
+                <lb/>No ay ñudo, o empalmadura que lo emmiende</l>
+              <l>
+                <lb/>No buelua el alto buelo en triste llanto.</l>
+            </lg>
+          </lg>
+        </div>
+        <p>
+          <lb/>FIN.</p>
+        <fw type="catchwords">
+          <lb/>LOS LV-</fw>
+      </div>
+    </front>
     <body>
       <div type="canto" n="1">
         <head>CANTO PRIMERO.</head>

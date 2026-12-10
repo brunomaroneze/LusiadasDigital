@@ -1,0 +1,373 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Los Lusiadas (espanhol, 1580)</title>
+        <author>Luís de Camões</author>
+        <respStmt>
+          <resp>tradução</resp>
+          <persName>Benito Caldera</persName>
+        </respStmt>
+        <respStmt>
+          <resp>transcrição</resp>
+          <name>Equipe Lusíadas Digital (Transkribus e transcrição manual)</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>Lusíadas Digital. Transcrição em andamento: Canto I, estrofes 1-26 (Transkribus, ainda não totalmente revisada) e 54-56 (manual).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title>Los Lusiadas de Luys de Camoes, traduzidos por Benito Caldera</title>
+          <pubPlace>Alcalá de Henares</pubPlace>
+          <publisher>Juan Gracián</publisher>
+          <date>1580</date>
+          <idno type="archive.org">loslusiadasdeluy00came</idno>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <p>Cada estrofe (lg) traz em @n o número da estrofe do original português. Cada pb traz em @facs a folha do item do Internet Archive ("n42").</p>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="es">espanhol</language>
+      </langUsage>
+      <textClass>
+        <keywords scheme="#forma">
+          <term>verso</term>
+        </keywords>
+      </textClass>
+    </profileDesc>
+    <revisionDesc status="draft">
+      <change>Estrofes I.54-56 da transcrição em LusiadasTextos/lusiadasespanhol.xml (branch LusiadasEspanhol1580).</change>
+      <change>Canto I, título, argumento e estrofes 1-26 do Transkribus (espanhol1580.txt), incorporados por transkribus_para_tei.py; texto sem revisão.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text xml:lang="es">
+    <body>
+      <div type="canto" n="1">
+        <pb facs="n24"/>
+        <head>CANTO PRI<lb break="no"/>MERO DE LOS LVSIADAS DE<lb/>Luys d Camoes, traduzidos por Benito Caldera.</head>
+        <argument>
+          <p>¶ Enel primero canto se trata el consejo que hizieron los<lb/>Dioses sobre las cosas del Oriēte. Los Portugueses na<lb break="no"/>uegando aportan a Moçambique dõde se les siguen va<lb break="no"/>rios acaescimientos y peligros, de los quales los libra<lb/>Venus que los fauoresce.</p>
+        </argument>
+        <lg type="estrofe" n="1">
+          <l>LAS armas, los varones señalados</l>
+          <l>que dela Occidental y Lusitana</l>
+          <l>playa, por mares antes no sulcados</l>
+          <l>passaron mas alla de Trapobana.</l>
+          <l>En peligros y guerras esforçados</l>
+          <l>mas delo que promete fuerça humana</l>
+          <l>y entre gente remota edificaron</l>
+          <l>nueuo reyno, que tanto sublimaron.</l>
+        </lg>
+        <lg type="estrofe" n="2">
+          <l>Y tambien las memorias gloriosas</l>
+          <l>delos Reyes que fueron dilatando</l>
+          <l>la fe con el Imperio, las viciosas</l>
+          <l>tierras de Africa y Asia conquistando</l>
+          <l>Y aquellos que por obras valerosas</l>
+          <l>se fueron dela muerte libertando</l>
+          <l>cantando esparzire por toda parte</l>
+          <l>si a tanto bastan el ingenio y arte.</l>
+        </lg>
+        <fw type="sig">B</fw>
+        <fw type="catch">Cessen</fw>
+        <pb facs="n25"/>
+        <fw type="header">CANTO PRIMERO.</fw>
+        <lg type="estrofe" n="3">
+          <l>Cessen del sabio Griego y del Troyano</l>
+          <l>las peregrinaciones que hizieron,</l>
+          <l>callese de Alexandro y de Trajano</l>
+          <l>por vitorias la fama que adquirieron,</l>
+          <l>Que canto el pecho illustre Lusitano</l>
+          <l>aquien Neptuno y Marte obedecieron</l>
+          <l>cesse quanto la antigua musa canta</l>
+          <l>que otro valor mas alto se leuanta.</l>
+        </lg>
+        <lg type="estrofe" n="4">
+          <l>Y vos Nimphas del Tajo, pues criado</l>
+          <l>en mi teneys vn nueuo ingenio ardiente</l>
+          <l>si siempre en verso humilde celebrado</l>
+          <l>fue de mi vuestro rio alegremente,</l>
+          <l>Dadme agora vn sublime y leuantado</l>
+          <l>son, y una vena fertil y corriente</l>
+          <l>porque de vuestras aguas Phebo ordene</l>
+          <l>que no embidien jamas las de Hippocrene.</l>
+        </lg>
+        <lg type="estrofe" n="5">
+          <l>Dadme vna fuerça grande y generosa</l>
+          <l>y no de agreste auena, o flauta ruda</l>
+          <l>mas de trompa sonora y belicosa</l>
+          <l>que al pecho enciende y la color demuda,</l>
+          <l>Dadme ygual canto a gente tan famosa</l>
+          <l>gente vuestra, que a Marte tanto ayuda</l>
+          <l>que buele por el mundo y que se estime</l>
+          <l>si en verso cabe vn precio tan sublime.</l>
+        </lg>
+        <pb facs="n26"/>
+        <fw type="header">CANTO PRIMERO.</fw>
+        <lg type="estrofe" n="6">
+          <l>Y vos seguridad y confiança</l>
+          <l>del libre antiguo nombre Lusitano</l>
+          <l>y no menos certissima esperança</l>
+          <l>de acrecentav el termino Christiano</l>
+          <l>Marauilla fatal, de quanto alcança,</l>
+          <l>la edad presente, y miedo del pagano</l>
+          <l>dado al mundo por Dios porque le mande</l>
+          <l>y para dar a Dios del parte grande.</l>
+        </lg>
+        <lg type="estrofe" n="7">
+          <l>Vos tierno y nueuo ramo floreciente</l>
+          <l>de vnaplanta de Christo mas amada</l>
+          <l>que ninguna nacida en Occidente</l>
+          <l>Cesarea o christianissimallamada,</l>
+          <l>Miraldo en vuestro escudo, que presente</l>
+          <l>os muestra la victoria ya passada</l>
+          <l>donde por armas dio a la gente vuestra,</l>
+          <l>las que el tomo enla Cruz por culpa nuestra.</l>
+        </lg>
+        <lg type="estrofe" n="8">
+          <l>Vos cuyo imperio ô rey tanspoderoso,</l>
+          <l>el Sol luego en naciendo veprimero</l>
+          <l>vele en medio el camino alegre hermoso,</l>
+          <l>y quando baxa dexalo postrero,</l>
+          <l>Vos aquien esperamos victorioso</l>
+          <l>ver del torpe Ismaelitay Turco fiero,</l>
+          <l>Oriental, ydel Gentil que tanto oo</l>
+          <l>ha, que beue del liquor delrio santo.</l>
+        </lg>
+        <fw type="sig">B 2</fw>
+        <pb facs="n27"/>
+        <fw type="header">CANTO PRIMERO.</fw>
+        <lg type="estrofe" n="9">
+          <l>inclinareys la Magestad si quiera</l>
+          <l>algun tanto, que en el rostro os contemplo,</l>
+          <l>queya se muestra qual sera en la entera</l>
+          <l>edad, que yreys al alto eterno templo.</l>
+          <l>La benigna real vista seuera</l>
+          <l>baxad al suelo, y ved vn nueuo exemplo</l>
+          <l>de amor, de patrios hechos valerosos</l>
+          <l>diuulgados en versos numerosos.</l>
+        </lg>
+        <lg type="estrofe" n="10">
+          <l>Esamor de la patria, no monido</l>
+          <l>de premio vil, mas alto y casieterno;</l>
+          <l>que no es vil premio hazerme conocido,</l>
+          <l>porel orbe desde el nido paterno</l>
+          <l>oyd, vereys el nombre engrandescido</l>
+          <l>de aquellos, de quien vos soys el gouierno</l>
+          <l>y juzgareys quales mas excelento</l>
+          <l>siser del mundo Rey, si de tal gente..</l>
+        </lg>
+        <lg type="estrofe" n="11">
+          <l>Vereys no con palabras lisongeras</l>
+          <l>fantasticas, fingidas, mentirosas</l>
+          <l>sbarlos vuestros, qual las estrangeras</l>
+          <l>musas de en grandecerse desseosas,</l>
+          <l>Son tan grandes las vuestras verdaderas</l>
+          <l>que exceden las hazañas fabulosas</l>
+          <l>Rugeroy Rodamonte, aunque mas fuera</l>
+          <l>y Odando, aunque verdad del se dixera.</l>
+        </lg>
+        <fw type="catch">Por</fw>
+        <pb facs="n28"/>
+        <fw type="header">CANTO PRIMERO.</fw>
+        <lg type="estrofe" n="12">
+          <l>Por estos os dare aquel Nuño fiero,</l>
+          <l>que al Rey y al reyno hizo tal seruicio,</l>
+          <l>vnEgas, y vn don Fuas, por quiẽ de Homero</l>
+          <l>bien con razon la cithara cudicio:</l>
+          <l>Pues por los doze pares dar os quiero</l>
+          <l>los doze de Inglaterra, y su Magricio:</l>
+          <l>tambien os doy a l nuestro illustre Gama,</l>
+          <l>que toma para si de Eneas la fama.</l>
+        </lg>
+        <lg type="estrofe" n="13">
+          <l>Pues si del Frances Carlo, y del Romano</l>
+          <l>Cesar, quereys señor ygual memoria,</l>
+          <l>ved el primero Alfonso, cuva mano</l>
+          <l>escura haze la estrangera gloria:</l>
+          <l>Y aquel que asseguro del Castellano</l>
+          <l>su reyno con tan prospera victoria,</l>
+          <l>y otro Iuan de valor claro y distinto,</l>
+          <l>y el quarto Alfonso, y el tercero y quinto.</l>
+        </lg>
+        <lg type="estrofe" n="14">
+          <l>Ni dexaran mis versos oluidados</l>
+          <l>los que en los reynos de la hermosa Aurora</l>
+          <l>fueron en armas tanto señalados</l>
+          <l>(vuestra seña contino vencedora)</l>
+          <l>Pacheco y los Almeydas respetados,</l>
+          <l>y temidos, porquien el Tajo llora,</l>
+          <l>Alburquerque terrible, y Castro fuerte</l>
+          <l>y otros en quien poder no tuuo muerte.</l>
+        </lg>
+        <fw type="sig">A3</fw>
+        <pb facs="n29"/>
+        <fw type="header">CANTO PRIMERO.</fw>
+        <lg type="estrofe" n="15">
+          <l>Mientras digo esto, y que de vos no puedo</l>
+          <l>sublime Rey, que no me atreuo a tanto,</l>
+          <l>tomadla rienda a vuestro reyno, ledo</l>
+          <l>dareys materia a nunca oydo canto.</l>
+          <l>Sientan el peso ya (que al mundo miedo</l>
+          <l>y juntamente cause graue espanto)</l>
+          <l>de exercitos, y singulares hechos</l>
+          <l>de Oriente elmar, y de Africa los techos.</l>
+        </lg>
+        <lg type="estrofe" n="16">
+          <l>En vos los ojos tiene el Moro frio,</l>
+          <l>y en vos ha su ruyna figurado:</l>
+          <l>el Gentil con tangrande poderio</l>
+          <l>alyugo muestra el cuello ya inclinado:</l>
+          <l>Thetis todo el Ceruleo señorio</l>
+          <l>para vos tiene en dote aparejado</l>
+          <l>que afficionada al rostro hermoso y tierno</l>
+          <l>quiere compraros para dulce yerno,</l>
+        </lg>
+        <lg type="estrofe" n="17">
+          <l>Miranse envos desde la granmorada</l>
+          <l>delos abuelos dos las tan famosas</l>
+          <l>almas, vna enla pazsanta, y dorada</l>
+          <l>otra pormilbatallas sanguinosas.</l>
+          <l>Vesperan que sera envos renouada</l>
+          <l>su memoria y sus obras valerosas,</l>
+          <l>y enel templo de eternidad suprema</l>
+          <l>silla os guardan, con ceptro y con diadema.</l>
+        </lg>
+        <pb facs="n30"/>
+        <fw type="header">CANTO PRIMERO.</fw>
+        <lg type="estrofe" n="18">
+          <l>Mas enquanto este tiempo passa lento</l>
+          <l>de gouernar a quantos lo dessean,</l>
+          <l>dadvos fauor al nucuo atreuimiento</l>
+          <l>para questos mis versos vuestros sean</l>
+          <l>Yvereys yr cortando al mary el viento</l>
+          <l>a vuestros Argo natas, porque vean</l>
+          <l>que son vistos de vos en mar ayrado,</l>
+          <l>y a costumbrãos ya a ser inuocado.</l>
+        </lg>
+        <lg type="estrofe" n="19">
+          <l>Va enel largo Oceano nauegauan,</l>
+          <l>Las inquietas ondas apartando,</l>
+          <l>los vientos blandamente respirauan,</l>
+          <l>las blancas velas concauas hinchando,</l>
+          <l>De espuma cana llenos se mostrauan</l>
+          <l>los mares, do las proas van cortando</l>
+          <l>las maritimas aguas consagradas</l>
+          <l>del ganado del Dios Protheo cortadas.</l>
+        </lg>
+        <lg type="estrofe" n="20">
+          <l>Quando enel claro assiento luminoso,</l>
+          <l>Do esta el gouierno dela humana gente,</l>
+          <l>se juntan a consejo gloriosoi</l>
+          <l>los dioses sobre cosas del Oriente.</l>
+          <l>Pisando el christalino cielo hermoso</l>
+          <l>vanpor lavia lactea juntamente</l>
+          <l>conuocados de parte del tonante</l>
+          <l>por el hieto gentil del vicjo Atlante.</l>
+        </lg>
+        <fw type="sig">B4</fw>
+        <pb facs="n31"/>
+        <fw type="header">CANTO PRIMERO.</fw>
+        <lg type="estrofe" n="21">
+          <l>Dexaron porvnrato el regimiento,</l>
+          <l>que del poder mas alto le fue dado</l>
+          <l>alto poder, que conel pensamiento</l>
+          <l>gouierna cielo y tierra y mar ayrado:</l>
+          <l>Alli se hallaronjuntos a vnmomento,</l>
+          <l>los que al arcturo habitan congelado,</l>
+          <l>y los que al Austro y a las partes donde</l>
+          <l>la Aurora sale, el claro Sol se esconde.</l>
+        </lg>
+        <lg type="estrofe" n="22">
+          <l>Estaua elpadre alli sublimey digno</l>
+          <l>Temi do por los rayos de Vulcano</l>
+          <l>en assiento de estrellas cristalino o 2ol</l>
+          <l>conrostro alto, seuero y soberano: de</l>
+          <l>De la cara salia ayre diuino</l>
+          <l>que diuino tornara vn cuerpo humano,</l>
+          <l>con coronay con ceptro rutilante</l>
+          <l>de otra piedra mas clara que diamante,</l>
+        </lg>
+        <lg type="estrofe" n="23">
+          <l>En luzientes assientos a dornados</l>
+          <l>de oro, y de perlas mas abaxo estauan</l>
+          <l>los otros dioses todos assentados,</l>
+          <l>como la ordenyrazonmandauan:</l>
+          <l>Preceden los antiguos mas honrados,</l>
+          <l>los menores mas baxo se sentauan-</l>
+          <l>quando lupiter alto ansi diziendo</l>
+          <l>començo convn tono graue horrendo</l>
+        </lg>
+        <pb facs="n32"/>
+        <fw type="header">CANTO PRIMERO.</fw>
+        <lg type="estrofe" n="24">
+          <l>Eternos moradores del luziente</l>
+          <l>estellifero polo, y claro assiento,</l>
+          <l>si del valor de aquella fuerte gente</l>
+          <l>de Luso, no perdeys el pensamiento,</l>
+          <l>Deueys tener sabido claramente,</l>
+          <l>como fue delos hados cierto intento.</l>
+          <l>que por ella se oluiden los humanos</l>
+          <l>de Assyrios, Persas, Griegos, y Romanos.</l>
+        </lg>
+        <lg type="estrofe" n="25">
+          <l>Va le fue (bien lo vistes) concedido,</l>
+          <l>conpoder tansenzillo, aunque assaz bueno</l>
+          <l>tomaral Moro fuerte y guarnocido</l>
+          <l>mucha tiẽrra, que riega el Tajo ameno.</l>
+          <l>Pues contra el Castellano tantemido  H</l>
+          <l>siempre alcanço fauores delsereno</l>
+          <l>cielo, de suerte que confama y gloria</l>
+          <l>los trofeos siguieron la vitorias s so ti:</l>
+        </lg>
+        <lg type="estrofe" n="26">
+          <l>Dexo Dioses atras la fam a antigua.</l>
+          <l>Que de gentes de Romulo alcançaron,</l>
+          <l>quando con Viriato, en la enemipa s</l>
+          <l>guerra Romana tanto se ensalçaron.</l>
+          <l>La memoria tambien; que los obliga</l>
+          <l>a gran renombre, quando leuantaron</l>
+          <l>vno por capitan, que peregrino</l>
+          <l>fingio en la cierua espiritu diuîno.l</l>
+        </lg>
+        <fw type="catch">QKs</fw>
+        <pb n="" facs="n42"/>
+        <lg type="estrofe" n="54">
+          <l>Esta pequeña Isla que habitamos</l>
+          <l>es en toda esta tierra cierta escala</l>
+          <l>de aquellos que las ondas nauegamos</l>
+          <l>de Quiloa, de Mombaça, y de Sofala,</l>
+          <l>Por ser tannecessaria procuramos</l>
+          <l>de habitalla, tambien por noser mala</l>
+          <l>y porque todo en fin os notifique</l>
+          <l>es la pequeña Ifla Moçambique.</l>
+        </lg>
+        <lg type="estrofe" n="55">
+          <l>Mas puesya de tan lexos nauegando</l>
+          <l>buscays el Indo y Daspe y tierra, ardiente</l>
+          <l>piloto aqui tendreys del qual vsando</l>
+          <l>corrays por estas ondas sabiamente:</l>
+          <l>Tambien sera acertado, que tomando</l>
+          <l>aqui refresco alguno, que el Regente</l>
+          <l>que esta tierra gouiernay manda, os vea</l>
+          <l>y delo necessario que os prouea.</l>
+        </lg>
+        <lg type="estrofe" n="56">
+          <l>Como esto dixo el Moro se tornaua</l>
+          <l>a sus bateles con su compañia</l>
+          <l>del capitan ygente se apartaua</l>
+          <l>con muestras de devida cortesia,</l>
+          <l>Apollo ya en las ondas encerraua</l>
+          <l>con carro de christal el claro dia</l>
+          <l>dando cargo a la hermana que alumbrasse</l>
+          <l>el ancho mundo enquanto el reposasse.</l>
+        </lg>
+      </div>
+    </body>
+  </text>
+</TEI>

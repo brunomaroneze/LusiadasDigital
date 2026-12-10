@@ -1,0 +1,703 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Los Lusiadas (espanhol, 1591)</title>
+        <author>Luís de Camões</author>
+        <respStmt>
+          <resp>tradução</resp>
+          <persName>Henrique Garcés</persName>
+        </respStmt>
+        <respStmt>
+          <resp>transcrição</resp>
+          <name>Equipe Lusíadas Digital (branch AmandaNogSan-patch-1)</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>Lusíadas Digital. Transcrição manual, em andamento: elementos pré-textuais e Canto I, estrofes 1-41.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title>Los Lusiadas de Luys de Camoes, traduzidos de Portugues en Castellano por Henrique Garces</title>
+          <pubPlace>Madrid</pubPlace>
+          <publisher>Guillermo Drouy</publisher>
+          <date>1591</date>
+          <ref target="https://literaturabrasileira.ufsc.br/documentos?id=244863">Fac-símile em PDF (Biblioteca Digital de Literatura de Países Lusófonos, UFSC; exemplar da Biblioteca Nacional de Portugal)</ref>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <p>Cada estrofe (lg) traz em @n o número da estrofe do original português. Cada pb traz em @facs a imagem da página do PDF, extraída por pdf_para_imagens.py para media/traducoes/espanhol1591/ (pNNN.jpg = página NNN do PDF).</p>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="es">espanhol</language>
+      </langUsage>
+      <textClass>
+        <keywords scheme="#forma">
+          <term>verso</term>
+        </keywords>
+      </textClass>
+    </profileDesc>
+    <revisionDesc status="draft">
+      <change>Estrofes da transcrição da branch AmandaNogSan-patch-1; páginas do PDF localizadas pelo OCR embutido e conferidas pela regra de 3 estrofes por página.</change>
+      <change>Elementos pré-textuais (front) da branch AmandaNogSan-patch-1; páginas do PDF atribuídas em sequência a partir da folha de rosto (p. 5 do PDF).</change>
+    </revisionDesc>
+  </teiHeader>
+  <text xml:lang="es">
+    <front>
+      <pb facs="p005.jpg"/>
+      <titlePage>
+        <docTitle>
+          <titlePart>LOS LVSIADAS</titlePart>
+        </docTitle>
+        <docAuthor>DE LVYS DE CAMOES,</docAuthor>
+        <docImprint>
+          <lb/>Traduzidos de Portugues en Castellano <lb/>por <name>Henrique Garces</name>.
+        </docImprint>
+        <titlePart type="dedicatoria">DIRIGIDOS A <name>PHILIPPO</name>
+          <lb/>Monarcha primero de las Españas, <lb/>y de las Indias.</titlePart>
+        <docImprint>EN <pubPlace>MADRID</pubPlace>. <lb/>Impresso con licencia en casa de <name>Guillermo Drouy</name>
+          <lb/>impressor de libros. Año <date>1591</date>.</docImprint>
+      </titlePage>
+      <pb facs="p006.jpg"/>
+      <div type="taxation">
+        <p>
+                                YO <name>Miguel Ondarça Çauala</name> escriuano de Camara de su <lb/>Magestad delos
+                                q̄ en su Consejo residen, doy fe q̄ auiẽdo <lb/>se visto por los señores del vn libro
+                                intitulado <title>Los Lusiadas</title> de <lb/>
+          <name>Luys Camoes</name>, traduzido de
+                                Portugues en Castellano por En<lb break="no"/>rique Garces, que con su licencia hizo imprimir, tassaron
+                                a tres <lb/>marauedis cada pliego de los del dicho libro en papel. Y man-<lb break="no"/>daron 
+                                q̄ antes que se venda se imprima en la primera oja de <lb/>cada vno dellos este 
+                                testimonio y tassa. Y para que dello cõste <lb/>de mandamiento de los dichos señores 
+                                del Consejo de su Ma-<lb break="no"/>gestcd y de pedimiento del dicho <name>Enrique Garces</name> 
+                                di la pre-<lb break="no"/>sente fee. Que es fecha en <placeName>Madrid</placeName> a <date>cinco
+                                de Septiembre, de <lb/>mil y quinientos y nouenta y vn años</date>. <lb/>
+          <name>Miguel de
+                                Ondarça <lb/>Çauala</name>.
+                            </p>
+      </div>
+      <pb facs="p007.jpg"/>
+      <div type="CedulaReal">
+        <head>EL REY.</head>
+        <p>POR quanto por parte de vos Henrique <lb/>Garces, vezino de Lima en el Peru nos, <lb/>fue fecha relacion que vos auiades tradu-<lb break="no"/>zido de lengua Portuguesa en lengua Cas-<lb break="no"/>tesllana los Lusiades del Camoẽs, que eran muy vti-<lb break="no"/>les y prouechosos. Y nos suplicastes os mādassemos <lb/>dar licencia para le imprimir, y priuilegio por veyn-<lb break="no"/>te años, atento que era muy conueniente y necessa-<lb break="no"/>ria, y os hauia costado mucho trabaso: o que sobre <lb/>ello proueyessemos como la nuestra merced fuesse. <lb/>Lo qual visto por los del nuestro Consejo, como por <lb/>su mandado se hizieron las diligencias que la prema-<lb break="no"/>tica por nos fecha sobre la impression de los libros<lb/>dispone, fue acordado que deuiamos mandar dar es-<lb break="no"/>ta nuestra cedula para vos en la dicha razon: y nos <lb/>tuuimos lo por bien. Por la qual os damos licencia y <lb/>facultad, para que por tiempo de diez años prime-<lb break="no"/>ros siguientes, que corren y se cuentan desde el dia <lb/>de la data desta nuestra cedula podays imprimir el <lb/>dicho libro de los Lusiades de Camoẽs que de suso <lb/>se haze mencion por el original que en el nuestro <lb/>Consejo se vio, rubricado y firmado al cabo de Mi-<lb break="no"/>guel de Ondarça Cauala nuestro escriuano de cama-<lb break="no"/>ra de los que residon en el nuestro Consejo, con que <lb/>antes que se venda le traygays ante ellos, juntamen-<lb break="no"/>te con el dicho original, para que se vea si la dicha im-<lb break="no"/>presión esta conforme a el, y si no lo estuviere se corrija, y <lb/>se tasen los pliegos de el dicho libro, y se ponga en <lb/>la primera oja de cada vno dellos este testimonio y <lb/>tassa, y que no se pueda vender ni dar a persona al-<lb break="no"/>guna, hasta que primero se vea si la dicha im-<lb break="no"/>
+          <pb facs="p008.jpg"/>
+          <lb/>pression esta conforme a el, o traygays fe en publi-<lb break="no"/>ca forma en como por corrector nombrado por nue-<lb break="no"/>stro mãdado se vio y corrigio la dicha impressiō por <lb/>el original: Y mandamos al impressor q̃ imprimiere <lb/>el dicho libro no imprima el principio y primer <lb/>pliego, ni entregue mas de vn solo libro con el ori-<lb break="no"/>ginal al autor o persona a cuya costa le imprimiere, <lb/>ni otra alguna para efecto de la correccion y tassa, <lb/>hasta que primero el dicho libro estè corrigido y tas-<lb break="no"/>sado por los del nuestro Consejo. Y estando ansi y <lb/>no de otra manera pueda imprimir el dicho princi-<lb break="no"/>pio y primer pliego: en el qual siguidamente ponga <lb/>esta nuestra licencia, y priuilegio, y la aprobacion, <lb/>tassa, y erratas, so pena de caer è incurrir en las penas <lb/>contenidas en la dicha prematica y leyes de nuestros <lb/>Reynos. Y manda nos que durante el dicho tiem-<lb break="no"/>po persona alguna sin vuestra licencia no lo pueda <lb/>imprimir ni vender, so pena que el que lo imprimie-<lb break="no"/>re aya perdido y pierda todos y qualesquier libros, <lb/>moldes, y aparejos que de los dichos libros tuuiere, <lb/>y mas incurrã en pena de cinquenta mil marauedis <lb/>por cada vez q̄ lo cõtrario hiziere: la qual dicha pena <lb/>sea la tercia parte para la persona q̄ lo sentenciare, y <lb/>la otra tercia parte para la persona q̄ denunciare, y la <lb/>otra tercia parte para la nr̄a camara. Y mãdamos alos <lb/>del nuestro Cōsejo, Presidēte, y Oydores de las nr̄as <lb/>audiēcias, Alcaldes, Alguaziles dela nr̄a casa y corte, <lb/>y chan-<lb break="no"/>
+          <pb facs="p009.jpg"/>
+          <lb/>cillerias y a todos los Corregidores Assisten-<lb break="no"/>te, Gouernadores, Alcaldes mayores y ordinarios, y <lb/>otros juezes y justicias qualesquier de todas las ciu-<lb break="no"/>dades, villas, y lugares destos nuestros Reynos y se-<lb break="no"/>ñorios, assi a los que agora son, como a los que se-<lb break="no"/>ran de aqui adelante, os guarden y cumplan esta nues-<lb break="no"/>tra cedula y merced que ansi os hazemos, y contra <lb/>el tenor y forma della, y de lo en ella contenido, no <lb/>vayan ni passen ni consientan yr ni passar por algu-<lb break="no"/>na manera. So pena de la nuestra merced, y de diez <lb/>mil marauedis para la nuestra camara. Fecha en Ma-<lb break="no"/>drid a vltimo dia del mes de Henero, de mil y qui-<lb break="no"/>nientos y nouenta y vn años. <lb/>VO EL REY. <lb/>Por mandado del Rey nuestro señor. <lb/>Iuan Vazques.</p>
+      </div>
+      <div type="Aprobacion">
+        <p>
+          <lb/>POr mandado de los señores del Consejo Real he visto este libro, in-<lb break="no"/>titulado Lusiadas del Camoes, traduzido por Enrique Garces: y <lb/>no ay en el cosa que sea contra la Fe ni las buenas costumbres, sino <lb/>mucha erudicion y variedad de cosas vtilissimas, en muy buen estilo <lb/>muy elegante y proprio traduzidas de la lẽngua Portuguesa en la nue-<lb break="no"/>stra Castellana: Y ansi es mi parecer que V. Alteza podra hazer a su <lb/>autor la merced que pide. Dada en este Conuento de nuestra Señora <lb/>del Carmen desta villa de Madrid en veynte dias del mes de Octu-<lb break="no"/>bre de 1590 años. <lb/>Fray Pedro <lb/>de Padilla. <lb/>A PHI-</p>
+      </div>
+      <pb facs="p010.jpg"/>
+      <div type="dedication">
+        <head>
+          <lb/>A PHILIPPO SEGVNDO DESTE <lb/>Nombre. Monarcha primero de las Españas, è <lb/>Indias, Oriental, y Occidental.</head>
+        <lg type="sonnet">
+          <lg type="cuarteto">
+            <l>
+              <lb/>EL Soberano autor de lo criado</l>
+            <l>
+              <lb/>En vuestro pecho vna alma ha infundido</l>
+            <l>
+              <lb/>Qual el latuuo de antes escogido</l>
+            <l>
+              <lb/>Por quien su querer fuesse executado:</l>
+          </lg>
+          <lg type="cuarteto">
+            <l>
+              <lb/>Ansi Señor andays siempre ocupado</l>
+            <l>
+              <lb/>En amparar la Fe que la han corrido</l>
+            <l>
+              <lb/>De mil partes, y vos la haueys tenido</l>
+            <l>
+              <lb/>En pie, sin della vn point hauer faltado:</l>
+          </lg>
+          <lg type="terceto">
+            <l>
+              <lb/>El mundo claro vè lo que se os deue,</l>
+            <l>
+              <lb/>Mas tambien vê que no puede pagaros</l>
+            <l>
+              <lb/>Ny con se os dar, o mas si mas pudiesse:</l>
+          </lg>
+          <lg type="terceto">
+            <l>
+              <lb/>Ansi sale detino el que se atreue</l>
+            <l>
+              <lb/>Querer de vos tratar por mas honraros,</l>
+            <l>
+              <lb/>Si no es que altar, o encienço os offresciesse.</l>
+          </lg>
+        </lg>
+        <div type="poem">
+          <head>
+            <lb/>Al mismo.</head>
+          <lg type="sonnet">
+            <l>
+              <lb/>HAuiendo la experiencia bien mostrado</l>
+            <l>
+              <lb/>Y la que con mil lenguas lo pregona</l>
+            <l>
+              <lb/>El augmento que a tu Real corona</l>
+            <l>
+              <lb/>Es por industria mia acumulado:</l>
+            <l>
+              <lb/>Viendo</l>
+          </lg>
+          <pb facs="p011.jpg"/>
+          <lg type="cuarteto">
+            <l>
+              <lb/>Viendo tambien el robo denodado</l>
+            <l>
+              <lb/>De la que a cosa biua no perdona</l>
+            <l>
+              <lb/>Y que los dias passan ya de nona</l>
+            <l>
+              <lb/>En ambos, sin me ver remunerado.</l>
+          </lg>
+          <lg type="terceto">
+            <l>
+              <lb/>No scè como poder auenturarme</l>
+            <l>
+              <lb/>En otras muchas cosas que he traydo</l>
+            <l>
+              <lb/>Sin que se aya acudido a lo primero</l>
+          </lg>
+          <lg type="terceto">
+            <l>
+              <lb/>Mas ya veo que quieres alentarme</l>
+            <l>
+              <lb/>Haziendo me merced de lo pedido</l>
+            <l>
+              <lb/>Que es facil y sin daño de tercero.</l>
+          </lg>
+        </div>
+        <div type="poem">
+          <head>
+            <lb/>Soneto De Diego de Aguilar.</head>
+          <lg type="sonnet">
+            <lg type="cuarteto">
+              <l>
+                <lb/>GArça en el alto Olympo remontada,</l>
+              <l>
+                <lb/>Cuyo nido de lauro se guarnesce</l>
+              <l>
+                <lb/>A quien su dulce lyra Apollo offresce</l>
+              <l>
+                <lb/>Por verla, y con razon mas celebrada:</l>
+            </lg>
+            <lg type="cuarteto">
+              <l>
+                <lb/>Honor, y lustre de la patria amada</l>
+              <l>
+                <lb/>Por quien tanto el de Lusos engrandesce</l>
+              <l>
+                <lb/>Que del claro Meletes escuresce</l>
+              <l>
+                <lb/>La dichosa corriente de susada.</l>
+            </lg>
+            <lg type="terceto">
+              <l>
+                <lb/>çi mi rustica tuba no os offende</l>
+              <l>
+                <lb/>Rara serà de oy mas pues que celebra</l>
+              <l>
+                <lb/>De vuestra Musa el admirable Canto:</l>
+            </lg>
+            <lg type="terceto">
+              <l>
+                <lb/>Y do el famoso Mincio el braço tiende</l>
+              <l>
+                <lb/>Hasta donde el Caistro el hilo quiebra</l>
+              <l>
+                <lb/>Vuestro nombre pondra terror y espanto.</l>
+            </lg>
+          </lg>
+          <fw type="catch">
+            <lb/>Respuesta</fw>
+        </div>
+        <pb facs="p012.jpg"/>
+        <div type="poem">
+          <head>
+            <lb/>Respuesta.</head>
+          <lg type="sonnet">
+            <lg type="cuarteto">
+              <l>
+                <lb/>A Garça tan sin orden desmandada</l>
+              <l>
+                <lb/>Faltar no puede lo que bien meresce,</l>
+              <l>
+                <lb/>Mas l'Aguila Real que os ennoblesce</l>
+              <l>
+                <lb/>Acude a serle guia en tal jornada:</l>
+            </lg>
+            <lg type="cuarteto">
+              <l>
+                <lb/>Y aun por mas regalarle de passada</l>
+              <l>
+                <lb/>Le muestra las dos lyras con que cresce</l>
+              <l>
+                <lb/>De Smyrna, y Mantua el nombre, y l'enriquesce</l>
+              <l>
+                <lb/>De la quen Phrygia fue mal prouocada.</l>
+            </lg>
+            <lg type="terceto">
+              <l>
+                <lb/>Y pues a sombra della el aire hiende</l>
+              <l>
+                <lb/>Colgada de vna corta y debil hebra</l>
+              <l>
+                <lb/>Procurad que la aliente tanto, o quanto:</l>
+            </lg>
+            <lg type="terceto">
+              <l>
+                <lb/>Mirad que si vna vez el hilo quiebra,</l>
+              <l>
+                <lb/>No ay ñudo, o empalmadura que lo emmiende</l>
+              <l>
+                <lb/>No buelua el alto buelo en triste llanto.</l>
+            </lg>
+          </lg>
+        </div>
+        <trailer>
+          <lb/>FIN.</trailer>
+        <fw type="catch">
+          <lb/>LOS LV-</fw>
+      </div>
+    </front>
+    <body>
+      <div type="canto" n="1">
+        <head>CANTO PRIMERO.</head>
+        <pb facs="p013.jpg"/>
+        <lg type="estrofe" n="1">
+          <l>LAS Armas y varones señalados</l>
+          <l>de l'Occidental playa Lusitana,</l>
+          <l>que por los mares nunca nauegados</l>
+          <l>pasaron mas allà de Taprobana:</l>
+          <l>En peligros y guerras esforçados</l>
+          <l>mas q̃ prometer puede fuerça huma-(na,</l>
+          <l>determino esparzir en toda parte</l>
+          <l>si a tanto me ayudare ingenio y arte.</l>
+        </lg>
+        <lg type="estrofe" n="2">
+          <l>Y abueltas las memorias gloriosas</l>
+          <l>de aquellos Reyes que yuan dilatando</l>
+          <l>imperio y Fè, y las tierras populosas</l>
+          <l>de l'Africa, y de l'Asia deuastando:</l>
+          <l>Y aquellos que por obras valerosas</l>
+          <l>se van de oluido eterno libertando,</l>
+          <l>y entre remotas gentes conquistaron</l>
+          <l>insignes Reynos que los sublimaron.</l>
+        </lg>
+        <pb facs="p014.jpg"/>
+        <lg type="estrofe" n="3">
+          <l>Cessen del sabio Griego, y del Troyano</l>
+          <l>las peregrinaciones que hizieron,</l>
+          <l>calle del Macedoniò, y de Traiano</l>
+          <l>la fama las victorias que tuuieron:</l>
+          <l>Quel pecho illustre canto Lusitano</l>
+          <l>a quien Neptuno, y Marte se rindieron,</l>
+          <l>cesse quanto la musa antigua canta</l>
+          <l>que otro valor mas alto se leuanta.</l>
+        </lg>
+        <lg type="estrofe" n="4">
+          <l>Y vos Tagides mias que criado</l>
+          <l>vn nueuo ingenio en mi teneis ardiente,</l>
+          <l>pues vuestro Rio fue por mi cantado,</l>
+          <l>aunquen humilde verso alegremente:</l>
+          <l>Dad me vn son alto agora è sublimado</l>
+          <l>y vn estylo grandiloco y corriente,</l>
+          <l>de suerte quen dulçura Phebo ordene</l>
+          <l>que no tengais embidia a Hippocrene.</l>
+        </lg>
+        <lg type="estrofe" n="5">
+          <l>Dad me vna furia grande y sonorosa</l>
+          <l>no de çampoña aggreste, o flauta ruda:</l>
+          <l>mas de tuba canora bellicosa,</l>
+          <l>que aqui enciende el color, ally le muda,</l>
+          <l>Ygual canto me dad a la famosa</l>
+          <l>gente vuestra que a Marte tanto ayuda,</l>
+          <l>para que suene en todo el vniuerso</l>
+          <l>si tan alta materia cabe en verso,</l>
+        </lg>
+        <pb facs="p015.jpg"/>
+        <lg type="estrofe" n="6">
+          <l>Y vos o bien nascida confiança</l>
+          <l>de la libertad alta Lusitana,</l>
+          <l>y no menos certissima sperança</l>
+          <l>de augmento de la chica grey Christiana:</l>
+          <l>Terror nueuo, y fatal contra la lança</l>
+          <l>ligera, de la gente Mauritana:</l>
+          <l>dado de Dios acâ para que mande</l>
+          <l>al mundo, y del le atraya parte grande.</l>
+        </lg>
+        <lg type="estrofe" n="7">
+          <l>Vos tierno y nueuo ramo floresciente</l>
+          <l>de vna planta de Christo mas amada,</l>
+          <l>que otra alguna de todo el occidente</l>
+          <l>Cesarea o Christianissima llamada:</l>
+          <l>Lo qual prucua el escudo que presente</l>
+          <l>os muestra la victoria tan mentada,</l>
+          <l>en la qual por blason os ha dexado</l>
+          <l>las armas quen la Cruz hauia tomado.</l>
+        </lg>
+        <lg type="estrofe" n="8">
+          <l>Vos poderoso Rey cuyo alto imperio</l>
+          <l>el gran planeta ve luego en saliendo,</l>
+          <l>y del medio tambien del hemispherio,</l>
+          <l>y al cabo quando ya se va escondiendo:</l>
+          <l>Vos a quien para affrenta è vituperio</l>
+          <l>del Esmaelita estamos atendiendo,</l>
+          <l>y para yugo y freno de la gente</l>
+          <l>que goza del Iordan y su corriente.</l>
+        </lg>
+        <pb facs="p016.jpg"/>
+        <lg type="estrofe" n="9">
+          <l>Algun tanto inclinad del rostro tierno</l>
+          <l>la magestad que desde aqui contemplo,</l>
+          <l>que ya clara se vè (si bien discierno)</l>
+          <l>la que terneis en el Sydereo templo:</l>
+          <l>Dexad vn rato el peso del gouierno</l>
+          <l>y podreis aqui ver vn nueuo exemplo</l>
+          <l>de amor y d'hechos patrios valerosos</l>
+          <l>en versos decantado numerosos.</l>
+        </lg>
+        <lg type="estrofe" n="10">
+          <l>De la patria el amor vereis mouido</l>
+          <l>no de vil premio, mas de quasi eterno,</l>
+          <l>que no es vil premio ser yo conoscido</l>
+          <l>por trompeta del nido mio paterno:</l>
+          <l>Oyd vereis el nombre engrandescido</l>
+          <l>de aquellos de quien sois señor superno,</l>
+          <l>y juzgareis qual es mas excelente</l>
+          <l>o ser del mundo Rey, o de tal gente.</l>
+        </lg>
+        <lg type="estrofe" n="11">
+          <l>Oyd y entendereis que no de hazañas</l>
+          <l>fantasticas, fingidas mentirosas,</l>
+          <l>loan los vuestros, como las estrañas</l>
+          <l>musas, dengrandescerse desseosas:</l>
+          <l>Las vuestras verdaderas son tamañas</l>
+          <l>que exceden las soñadas fabulosas,</l>
+          <l>del brauo Rhodomonte, y de Rugiero,</l>
+          <l>y de Orlando aunque fuera verdadero.</l>
+        </lg>
+        <pb facs="p017.jpg"/>
+        <lg type="estrofe" n="12">
+          <l>Que por estos darè a vn Nuño fiero</l>
+          <l>que al Rey, y al reyno ha hecho gran seruicio,</l>
+          <l>y un Egas, y un don Fuas que de Homero</l>
+          <l>solo por el la citara cobdicio:</l>
+          <l>Pues por los doze pares dar os quiero</l>
+          <l>los doze de Inglaterra con Magricio,</l>
+          <l>y a bueltas podéis ver tambien vn Gama,</l>
+          <l>que al pio Eneas priua de su fama.</l>
+        </lg>
+        <lg type="estrofe" n="13">
+          <l>Y si de Carlos Magno verpresente,</l>
+          <l>o del Cesar quereis igual memoria,</l>
+          <l>al primo Alfonso os doy, cuya excelente</l>
+          <l>lança, ha dexado atras toda otra gloria:</l>
+          <l>Y aquel que assegurò su amada gente,</l>
+          <l>con la sublime y prospera victoria:</l>
+          <l>y al outro Iuan que fue tras el primero,</l>
+          <l>y al quinto, y quarto Alfonsos, y al tercero.</l>
+        </lg>
+        <lg type="estrofe" n="14">
+          <l>Ny justo es que se queden en oluido</l>
+          <l>aquellos que en los Reynos de l'Aurora,</l>
+          <l>sus nombres con las armas han subido</l>
+          <l>vuestra vandera haziendo vencedora:</l>
+          <l>Vn Pacheco fortissimo y temido</l>
+          <l>y los Almeidas, que oy el Tajo llora,</l>
+          <l>y vn terrible Albuquerque, y Castro el fuerte</l>
+          <l>en quien poco poder tuuo la muerte.</l>
+        </lg>
+        <pb facs="p018.jpg"/>
+        <lg type="estrofe" n="15">
+          <l>Y mientras destos canto (que no oso</l>
+          <l>de vos sublime Rey, ny valgo tanto)</l>
+          <l>tomad la rienda al Reyno venturoso</l>
+          <l>dareis materia a nunca oydo canto:</l>
+          <l>Comiencen a sentir el bellicoso</l>
+          <l>peso (que al mundo todo cause espanto)</l>
+          <l>de exercitos y hazañas singulares</l>
+          <l>las Orientales tierras, y sus mares.</l>
+        </lg>
+        <lg type="estrofe" n="16">
+          <l>En vos los ojos tiene el moro frio</l>
+          <l>en quien su sin ya vee figurado:</l>
+          <l>el barbaro idolatra pierde el brío</l>
+          <l>mostrando al yugo el cuello ya inclinado:</l>
+          <l>Thetis todo el ceruleo señorio</l>
+          <l>os tiene para dote aparejado</l>
+          <l>que enamorada desse rostro tierno</l>
+          <l>os dessea y pretende para yerno.</l>
+        </lg>
+        <lg type="estrofe" n="17">
+          <l>En vos al biuo veo retratadas</l>
+          <l>é infusas, las dos almas venturosas,</l>
+          <l>de dos abuelos vuestros, celebradas</l>
+          <l>en paz vna, otra en guerras sanguinosas:</l>
+          <l>Que ver por vos esperan renouadas</l>
+          <l>sus obras y memorias hazañolas,</l>
+          <l>y aun veo deser aca junto a su lado</l>
+          <l>el buen lugar que os han aparejado.</l>
+        </lg>
+        <pb facs="p019.jpg"/>
+        <lg type="estrofe" n="18">
+          <l>Mas mientras passa aqueste tiempo lento</l>
+          <l>de los pueblos regir, que lo dessean,</l>
+          <l>fauoresced al nueuo atreuimiento</l>
+          <l>de suerte que estos versos vuestros lean:</l>
+          <l>Vereis hender la mar con ardimiento</l>
+          <l>los nueuos Argonautas como crean</l>
+          <l>que de vos vistos son nel mar ayrado</l>
+          <l>y acostumbraos ya ser inuocado.</l>
+        </lg>
+        <lg type="estrofe" n="19">
+          <l>Ya por el gran Oceano nauegauan</l>
+          <l>las inquietas ondas apartando,</l>
+          <l>los vientos blandamente respirauan</l>
+          <l>las velas de las naos todas hinchando:</l>
+          <l>Ya las mares despuma blanqueauan</l>
+          <l>ya las proas en fin iuan cortando</l>
+          <l>las cristalinas aguas consagradas</l>
+          <l>de Proteo y de sus Phocas habitadas.</l>
+        </lg>
+        <lg type="estrofe" n="20">
+          <l>Quando allá nelolympo luminoso,</l>
+          <l>do se consulta de la humana gente,</l>
+          <l>se juntan a concilio glorioso</l>
+          <l>los dioses sobre cosas del Oriente:</l>
+          <l>Pisando el cielo diaphano y hermoso</l>
+          <l>vienen por la via lactea junctamente</l>
+          <l>conuocados de parte del tonante</l>
+          <l>por el nieto gentil del viejo Atlante.</l>
+        </lg>
+        <pb facs="p020.jpg"/>
+        <lg type="estrofe" n="21">
+          <l>De sus orbes dexando el regimiento</l>
+          <l>que del poder supremo les fue dado,</l>
+          <l>poder que solo con el pensamiento</l>
+          <l>rige y sostiene todo lo criado:</l>
+          <l>Ally juntos se hallaron al momento</l>
+          <l>los del Austro, y los del Arcturo elado,</l>
+          <l>y los que aquellas partes pueblan, donde</l>
+          <l>la rosea Aurora nasce, y el sol se asconde,</l>
+        </lg>
+        <lg type="estrofe" n="22">
+          <l>De los dioses el padre muy clemente</l>
+          <l>desarmado del rayo de Vulcano,</l>
+          <l>en assiento destrellas refulgente,</l>
+          <l>estaua con vn ayre soberano:</l>
+          <l>Vn no scè que en el rostro tan decente</l>
+          <l>que no puede explicar lo ingenio humano,</l>
+          <l>con sceptro, y con corona rutilante</l>
+          <l>de otra mas clara piedra que diamante.</l>
+        </lg>
+        <lg type="estrofe" n="23">
+          <l>En lucidos assientos variados</l>
+          <l>con oro y perlas, mas abaxo estauan</l>
+          <l>los otros dioses todos assentados</l>
+          <l>segun sus dignidades demandauan:</l>
+          <l>Preceden los antiguos mas honrados,</l>
+          <l>tras ellos los menores se aconchauan,</l>
+          <l>los rostros hazia Iupiter boluiendo,</l>
+          <l>y el comiença en boz graue ansi diziendo.</l>
+        </lg>
+        <pb facs="p021.jpg"/>
+        <lg type="estrofe" n="24">
+          <l>Eternos moradores del assiento</l>
+          <l>stellifero que aqui sois ayuntados,</l>
+          <l>si recorreis en vuestro pensamiento</l>
+          <l>los antiguos decretos de los Hados:</l>
+          <l>Hallareis que tuuieron siempre intento</l>
+          <l>de a los de Luso hazer tan sublimados,</l>
+          <l>que con sus hechos nueuos, mas que humanos</l>
+          <l>se oluiden Persas, Griegos, y Romanos:</l>
+        </lg>
+        <lg type="estrofe" n="25">
+          <l>Y a les fue (bien lo vistes) concedido</l>
+          <l>con tan senzillas fuerças poner freno</l>
+          <l>al fuerte Mauro assàs apercebido</l>
+          <l>è priuarle del rico Tajo ameno:</l>
+          <l>Y aun contra su vezino tan temido</l>
+          <l>se le ha mostrado el hado muy sereno</l>
+          <l>ansi que siempre con famosa gloria</l>
+          <l>diez mil tropheos colgaron de victoria.</l>
+        </lg>
+        <lg type="estrofe" n="26">
+          <l>Y para que del todo no prosiga</l>
+          <l>dexo de referir lo que alcançaron</l>
+          <l>debaxo de Viriato, en la enemiga</l>
+          <l>con Roma donde tanto se estremarom</l>
+          <l>Y lo otro, que no menos los obliga</l>
+          <l>a grande nombre, quando leuantaron</l>
+          <l>a uno por capitan, que de ladino</l>
+          <l>fingiò en la cierua spiritu diuino.</l>
+        </lg>
+        <pb facs="p022.jpg"/>
+        <lg type="estrofe" n="27">
+          <l>Agora tambien veis que acometiendo</l>
+          <l>el mar incierto como cosa leue,</l>
+          <l>por vias nunca vsadas, no temiendo</l>
+          <l>de los vientos la fuerça, a mas se atreue:</l>
+          <l>Que mucho antes de agora visto hauiendo</l>
+          <l>donde es el dia mas largo, yadó es mas breue,</l>
+          <l>proponen descubrir con gran porfia</l>
+          <l>las cunas mismas donde nasce el dia.</l>
+        </lg>
+        <lg type="estrofe" n="28">
+          <l>Prometido les es del hado eterno,</l>
+          <l>cuya alta ley no puede ser quebrada,</l>
+          <l>que tengan largos tiempos el gouierno</l>
+          <l>del mar que ve del sol la roxa entrada:</l>
+          <l>Passado han en la mar el duro hiuierno,</l>
+          <l>la gente va perdida y fatigada,</l>
+          <l>ansi paresce justo que les sean</l>
+          <l>mostradas ya las tierras que dessean.</l>
+        </lg>
+        <lg type="estrofe" n="29">
+          <l>Y pues tantos peligros son passados</l>
+          <l>por ellos, de que todos sois testigos,</l>
+          <l>tantos cielos è climas destemplados,</l>
+          <l>tanto furor de vientos enemigos:</l>
+          <l>Determino que sean hospedados</l>
+          <l>en l'Africana costa como amigos,</l>
+          <l>luego en reparando ally la flota</l>
+          <l>continuen y prosigan su derrota.</l>
+        </lg>
+        <pb facs="p023.jpg"/>
+        <lg type="estrofe" n="30">
+          <l>Ansi dezia quando respondiendo</l>
+          <l>los dioses cada qual dellos seguia</l>
+          <l>sus proprios paresceres refiriendo</l>
+          <l>con toda reuerencia y cortesia:</l>
+          <l>Solo Baccho se oppone, conosciendo</l>
+          <l>el daño manifiesto que corria</l>
+          <l>de se oluidar sus hechos en Oriente</l>
+          <l>passando allâ la Lusitana gente.</l>
+        </lg>
+        <lg type="estrofe" n="31">
+          <l>Oydo hauia a los Hados que saldria</l>
+          <l>vna gente fortissima de España</l>
+          <l>por la mar alta, y que conquistaria</l>
+          <l>en l'India, todo quanto Doris baña:</l>
+          <l>Y con nuevas hazañas venceria</l>
+          <l>l'antigua fama, o suya, o fuesse estraña:</l>
+          <l>siente en estremo verse sin la gloria</l>
+          <l>de que aun celebran Nysios la memoria.</l>
+        </lg>
+        <lg type="estrofe" n="32">
+          <l>Y ve que hauia del Indo ya triumfado,</l>
+          <l>sin que fortuna alguna, o nueuo caso</l>
+          <l>le pudiesse impedir ser decantado</l>
+          <l>de quantos beuen agua del Parnaso:</l>
+          <l>Agora teme no sea sepultado</l>
+          <l>su tan celebre nombre en negro vaso:</l>
+          <l>del agua del oluido, si allá llegan</l>
+          <l>los fuertes Portugueses que nauegan.</l>
+        </lg>
+        <pb facs="p024.jpg"/>
+        <lg type="estrofe" n="33">
+          <l>Por la contraria parte se mouia</l>
+          <l>inclina da a la gente Lusitana</l>
+          <l>la linda Venus, porque en ella via</l>
+          <l>correspondencia en todo a la Romana:</l>
+          <l>Y mucho mas en ver como tenia</l>
+          <l>a raya la enemiga Tingitana:</l>
+          <l>y aun la lengua le ayuda que imagina</l>
+          <l>oyendo hablarla que oyè la Latina.</l>
+        </lg>
+        <lg type="estrofe" n="34">
+          <l>Esto es lo que ha mouido a Cytherea,</l>
+          <l>y lo que de los hados claro entiende,</l>
+          <l>que celebre ha de ser como dessea</l>
+          <l>en todo lo de aquende, y lo de allende:</l>
+          <l>Ansi Baccho temiendo cosa fea,</l>
+          <l>y Venus por las honras que pretende,</l>
+          <l>debaten, y en porfia permanescen</l>
+          <l>a entrambos sus amigos fauorescen.</l>
+        </lg>
+        <lg type="estrofe" n="35">
+          <l>Qual Boreas fiero, o Austro en espessura</l>
+          <l>de Syluestre arboleda bastescida,</l>
+          <l>que rompiendo los ramos de la escura</l>
+          <l>Selua, con su braueza desmedida:</l>
+          <l>Resuena la montaña, el sol murmura,</l>
+          <l>y tanto mas quanto ella es mas subida:</l>
+          <l>vn tal murmurio andaua alborotado</l>
+          <l>entre los mismos dioses levantado.</l>
+        </lg>
+        <pb facs="p025.jpg"/>
+        <lg type="estrofe" n="36">
+          <l>Marte que de la diosa sustentaua</l>
+          <l>entre todos la parte con porfía,</l>
+          <l>o porque amor antiguo le obligaua,</l>
+          <l>o viendo la justicia que tenia:</l>
+          <l>Con furia del escaño adonde estaua</l>
+          <l>se alçò, y el fuerte escudo que traia</l>
+          <l>al cuello, a las espaldas lo ha echado</l>
+          <l>con vn semblante fiero y denodado.</l>
+        </lg>
+        <lg type="estrofe" n="37">
+          <l>Y la visera alçando de diamante</l>
+          <l>del yelmo, que era tal por ser mas duro,</l>
+          <l>se hizo quatro passos adelante</l>
+          <l>como quien iua armado y bien seguro:</l>
+          <l>Y vn golpe dyo tan grande y resonante</l>
+          <l>con el cuento en el suelo (cristal puro)</l>
+          <l>que temblò todo el cielo, y del espanto</l>
+          <l>perdio Phebo el color por algun tanto.</l>
+        </lg>
+        <lg type="estrofe" n="38">
+          <l>Y dixo: Summo padre a cuyo imperio</l>
+          <l>todo aquello obedesce que criaste,</l>
+          <l>si esta gente que busca otro hemispherio</l>
+          <l>(cuyas hazañas y hechos tanto amaste:)</l>
+          <l>Pretendes no padezcan vituperio</l>
+          <l>(como entiendo que ha mucho lo ordenaste)</l>
+          <l>no deues escuchar con tan buen pecho</l>
+          <l>a quien no mira mas que a su prouecho.</l>
+        </lg>
+        <pb facs="p026.jpg"/>
+        <lg type="estrofe" n="39">
+          <l>Que si aqui la razon no se mostrasse</l>
+          <l>sometida al temor demasiado,</l>
+          <l>razon era que Baccho no negasse</l>
+          <l>fauor a los de Luso su priuado:</l>
+          <l>Però esta su porfia agora passe</l>
+          <l>quen fin ella es de estomago dañado</l>
+          <l>y parte no ha de ser embidia agena</l>
+          <l>para impedir, lo quel gran hado ordena.</l>
+        </lg>
+        <lg type="estrofe" n="40">
+          <l>Y tu padre de immensa fortaleza</l>
+          <l>de lo que hazer en esto has acordado,</l>
+          <l>no has de boluer atras, ques gran flaqueza</l>
+          <l>dexar de proseguir lo començado:</l>
+          <l>Y pues Mercurio excede en ligereza</l>
+          <l>al viento, sea luego despachado</l>
+          <l>a mostrarles la tierra a dò se informen,</l>
+          <l>y del passado daño se reformen.</l>
+        </lg>
+        <lg type="estrofe" n="41">
+          <l>El padre ethereo como muy piadoso</l>
+          <l>la cabeça inclinó, claro mostrando</l>
+          <l>quel parescer de Marte bellicoso</l>
+          <l>era el mejor, en todo lo approuando:</l>
+          <l>Y dissuelto el concilio glorioso</l>
+          <l>la buelta a sus moradas iuandando,</l>
+          <l>teniendo al despedir sus cumplimientos,</l>
+          <l>y al cabo todos fueron muy contentos.</l>
+        </lg>
+      </div>
+    </body>
+  </text>
+</TEI>

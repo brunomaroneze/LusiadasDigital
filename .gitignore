@@ -37,3 +37,11 @@ media/
 
 # OCR do Dicionário de Peixoto e Pinto (24 MB; extrair_verbetes.py baixa do Internet Archive)
 LusiadasTextos/dicionario/fonte/*_hocr.html
+
+
+loslusiadasespanol1591.pdf
+
+# Traduções: PDFs dos fac-símiles e caches do OCR (grandes; os scripts de
+# LusiadasTextos/traducoes/ baixam ou geram de novo)
+LusiadasTextos/traducoes/*.pdf
+LusiadasTextos/traducoes/fonte/

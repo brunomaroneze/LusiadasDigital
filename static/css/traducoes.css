@@ -1,0 +1,636 @@
+/* Traduções (/traducoes/ e /traducoes/<slug>/<canto>/).
+   A página de leitura usa o layout e a tipografia da tela de leitura
+   (style.css): menu de cantos | tradução + original | fac-símile.
+   Aqui só entram a barra de escolha, os pares de estrofes, o original em
+   tamanho menor e o painel do fac-símile. */
+
+/* =====================================================
+   LISTA DE TRADUÇÕES (/traducoes/)
+   ===================================================== */
+
+.pagina-traducoes {
+  font-family: var(--fonte-corpo);
+  color: var(--cor-tinta);
+  background: #fff;
+}
+
+.container-traducoes {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--espaco-lg) 1.5rem var(--espaco-xl);
+}
+
+.grupo-lingua + .grupo-lingua {
+  margin-top: var(--espaco-lg);
+}
+
+.grupo-lingua__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.375rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  padding-bottom: var(--espaco-xs);
+  margin-bottom: var(--espaco-sm);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.lista-traducoes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--espaco-sm);
+}
+
+.cartao-traducao {
+  display: block;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cartao-traducao:hover {
+  border-color: var(--cor-acento-ui);
+  background: var(--cor-realce);
+}
+
+.cartao-traducao__titulo {
+  display: block;
+  font-family: var(--fonte-leitura);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--cor-acento-ui);
+  margin-bottom: 0.25rem;
+}
+
+.cartao-traducao__dados,
+.cartao-traducao__situacao {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--cor-tinta-suave);
+}
+
+.cartao-traducao__situacao {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--cor-accent);
+}
+
+.nota-traducoes,
+.sem-traducoes {
+  margin-top: var(--espaco-lg);
+  font-size: 0.875rem;
+  color: var(--cor-tinta-suave);
+}
+
+.nota-traducoes a {
+  color: var(--cor-acento-ui);
+}
+
+/* =====================================================
+   LEITURA DE UMA TRADUÇÃO
+   ===================================================== */
+
+/* menu | texto (tradução + original) | fac-símile.
+   .layout.layout-traducoes: style.css vem depois deste arquivo e define
+   .lusiadas .layout; a especificidade maior garante estas colunas. */
+.lusiadas .layout.layout-traducoes {
+  grid-template-columns: 60px minmax(0, 2.3fr) minmax(260px, 1fr);
+  column-gap: clamp(24px, 3vw, 56px);
+  padding-left: clamp(20px, 4vw, 64px);
+  padding-right: clamp(20px, 4vw, 64px);
+  max-width: 1720px;
+}
+
+.lusiadas .layout.layout-traducoes .barra-traducao {
+  grid-column: 2 / span 2;
+  grid-row: 1;
+}
+
+.lusiadas .texto-traducao {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  min-width: 0;
+}
+
+.lusiadas .coluna-facsimile {
+  grid-column: 3;
+  grid-row: 2 / span 2;
+  align-self: stretch;
+  min-width: 0;
+}
+
+/* menu lateral: canto atual e cantos ainda sem texto */
+/* sem "Elementos pré-textuais", o primeiro item é o canto I, sem o
+   separador que style.css põe depois daquele item */
+.lusiadas .layout.layout-traducoes .menu-cantos li:first-child:not(:has(.item-pretextuais)) {
+  margin-bottom: 18px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.lusiadas .menu-cantos a[aria-current="page"] {
+  color: var(--cor-acento-ui);
+  font-weight: 700;
+}
+
+.lusiadas .menu-cantos a.item-pretextuais[aria-current="page"] {
+  color: var(--cor-acento-ui);
+  font-weight: 700;
+}
+
+.lusiadas .menu-cantos a.canto-vazio {
+  opacity: 0.4;
+}
+
+/* ---------- Barra de escolha da tradução ---------- */
+.lusiadas .barra-traducao {
+  min-width: 0; /* o título longo da tradução no select não alarga a coluna */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: var(--espaco-lg);
+  padding-bottom: var(--espaco-sm);
+  border-bottom: 1px solid #ddd;
+  font-family: var(--fonte-corpo);
+}
+
+.lusiadas .barra-traducao__rotulo {
+  font-size: 11.5px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--cor-tinta-suave);
+}
+
+.lusiadas .barra-traducao__select {
+  flex: 0 1 34rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 12px;
+  font-family: var(--fonte-corpo);
+  font-size: 0.9375rem;
+  color: var(--cor-tinta);
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.lusiadas .barra-traducao__select:focus-visible {
+  outline: 2px solid var(--cor-acento-ui);
+  outline-offset: 2px;
+}
+
+.lusiadas .barra-traducao__todas {
+  font-size: 0.875rem;
+  color: var(--cor-acento-ui);
+  text-decoration: none;
+}
+
+.lusiadas .barra-traducao__todas:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Cabeçalho do canto ---------- */
+.lusiadas .cabecalho-traducao {
+  text-align: center;
+  margin-bottom: var(--espaco-lg);
+}
+
+.lusiadas .cabecalho-traducao__obra {
+  font-family: var(--fonte-corpo);
+  font-size: 0.9375rem;
+  color: var(--cor-tinta-suave);
+  margin-bottom: var(--espaco-sm);
+}
+
+.lusiadas .cabecalho-traducao h1 {
+  margin-bottom: 0.25rem;
+}
+
+.lusiadas .cabecalho-traducao__titulo {
+  font-family: var(--fonte-titulo);
+  letter-spacing: 1px;
+  color: var(--cor-tinta-suave);
+}
+
+.lusiadas .aviso-revisao {
+  display: inline-block;
+  margin-top: var(--espaco-sm);
+  padding: 6px 12px;
+  font-family: var(--fonte-corpo);
+  font-size: 0.8125rem;
+  color: #7a3e06;
+  background: #fdf3e4;
+  border: 1px solid #f0d7b0;
+  border-radius: 4px;
+}
+
+.lusiadas .contagem-estrofes {
+  margin-top: var(--espaco-xs);
+  font-family: var(--fonte-corpo);
+  font-size: 0.8125rem;
+  color: var(--cor-tinta-suave);
+}
+
+.lusiadas .argumento {
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--cor-tinta-suave);
+  max-width: 46rem;
+  margin: 0 auto var(--espaco-lg);
+}
+
+/* ---------- Pares: tradução | original ---------- */
+/* o original tem largura para um verso inteiro em uma linha */
+.lusiadas .cabecalho-colunas,
+.lusiadas .par {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15.5rem, 18rem);
+  column-gap: clamp(20px, 3vw, 48px);
+}
+
+.lusiadas .cabecalho-colunas {
+  font-family: var(--fonte-corpo);
+  font-size: 11.5px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--cor-tinta-suave);
+  padding-bottom: 8px;
+  margin-bottom: var(--espaco-md);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.lusiadas .cabecalho-colunas span:first-child {
+  padding-left: var(--margem-verso);
+}
+
+.lusiadas .par {
+  padding: 10px 0;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  scroll-margin-top: 96px;
+  transition: background-color 0.2s ease;
+}
+
+/* o par sob o mouse fica realçado: a tradução e o original juntos */
+.lusiadas .par:hover,
+.lusiadas .par:target {
+  background-color: var(--cor-realce);
+  box-shadow: 0 0 0 6px var(--cor-realce);
+}
+
+/* a tradução usa a numeração de estrofe de style.css (.estrofe[data-estrofe]) */
+.lusiadas .par__traducao {
+  margin-bottom: 0;
+  font-size: calc(15.5px * var(--escala-fonte, 1));
+  line-height: 1.85;
+}
+
+.lusiadas .par__traducao .prosa {
+  margin: 0 0 0 var(--margem-verso);
+}
+
+/* o original, menor e mais claro: acompanha, não compete */
+.lusiadas .par__original {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--cor-tinta-suave);
+  padding-left: clamp(12px, 1.5vw, 20px);
+  border-left: 1px solid var(--cor-borda);
+}
+
+.lusiadas .par__original .verso {
+  margin: 0;
+}
+
+.lusiadas .par__original .verso:nth-child(5n)::before {
+  content: none;
+}
+
+.lusiadas .original-estrofe + .original-estrofe {
+  margin-top: 0.9em;
+}
+
+.lusiadas .original-estrofe__numero {
+  font-family: var(--fonte-corpo);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cor-acento-ui);
+}
+
+.lusiadas .sem-original {
+  font-style: italic;
+}
+
+/* quebra de página no meio do texto: botão discreto que mostra a página */
+.lusiadas .quebra-pagina {
+  display: inline-block;
+  margin: 0 0.25em;
+  padding: 0 5px;
+  font-family: var(--fonte-corpo);
+  font-size: 10.5px;
+  line-height: 1.6;
+  vertical-align: 0.15em;
+  color: var(--cor-acento-ui);
+  background: #fff;
+  border: 1px solid #c9d7dc;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.lusiadas .quebra-pagina:hover {
+  background: var(--cor-acento-ui);
+  border-color: var(--cor-acento-ui);
+  color: #fff;
+}
+
+/* ---------- Elementos pré-textuais da tradução ----------
+   Mesmas classes de pretextual.css (geradas por ler_pretextuais), num
+   tratamento próprio desta página: o texto na coluna, o fac-símile ao lado. */
+.lusiadas .par--pretextual {
+  display: block;
+  padding: 0;
+  margin-bottom: var(--espaco-lg);
+}
+
+.lusiadas .par--pretextual:hover {
+  background: none;
+  box-shadow: none;
+}
+
+.lusiadas .par--pretextual .folha-rosto {
+  text-align: center;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 8px;
+  padding: 2.5rem 1.5rem;
+  line-height: 1.7;
+}
+
+.lusiadas .par--pretextual .doc-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.75rem;
+}
+
+.lusiadas .par--pretextual .doc-autor {
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+
+.lusiadas .par--pretextual .doc-impressao,
+.lusiadas .par--pretextual .folha-rosto .documento-pretextual {
+  font-size: 0.9375rem;
+  color: var(--cor-tinta-suave);
+  /* dentro da folha de rosto, uma "div" é só parte do texto da capa */
+  border: 0;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  background: none;
+}
+
+.lusiadas .par--pretextual .documento-pretextual {
+  font-size: calc(15px * var(--escala-fonte, 1));
+  line-height: 1.85;
+}
+
+.lusiadas .par--pretextual .documento-pretextual p + p {
+  margin-top: 0.75em;
+}
+
+.lusiadas .par--pretextual .documento-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-align: center;
+  margin: 1.5rem 0 1rem;
+}
+
+.lusiadas .par--pretextual .estrofe-pretextual {
+  margin: 0 0 1em 2rem;
+}
+
+.lusiadas .par--pretextual .estrofe-pretextual .verso {
+  margin: 0;
+}
+
+.lusiadas .par--pretextual .estrofe-pretextual .verso::before {
+  content: none;
+}
+
+.lusiadas .par--pretextual .nome-proprio {
+  font-variant: small-caps;
+}
+
+.lusiadas .canto-sem-texto {
+  font-family: var(--fonte-corpo);
+  color: var(--cor-tinta-suave);
+  text-align: center;
+  padding: var(--espaco-xl) 0;
+}
+
+/* ---------- Fac-símile ---------- */
+.lusiadas .facsimile {
+  position: sticky;
+  top: calc(72px + var(--espaco-sm));
+}
+
+.lusiadas .facsimile > summary {
+  display: none; /* só aparece em telas estreitas */
+}
+
+.lusiadas .facsimile__figura {
+  margin: 0;
+}
+
+.lusiadas .facsimile__moldura {
+  background: #f4f1ea;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 6px;
+  overflow: hidden;
+  /* altura fixa: a página não "pula" ao trocar de imagem */
+  height: calc(100vh - 72px - 2 * var(--espaco-sm) - 52px);
+  max-height: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lusiadas .facsimile__img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: opacity 0.2s ease;
+}
+
+.lusiadas .facsimile__img.carregando {
+  opacity: 0.35;
+}
+
+.lusiadas .facsimile__legenda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-family: var(--fonte-corpo);
+  font-size: 0.8125rem;
+  color: var(--cor-tinta-suave);
+}
+
+.lusiadas .facsimile__pagina {
+  min-width: 4.5em;
+  text-align: center;
+}
+
+.lusiadas .facsimile__virar {
+  width: 32px;
+  height: 32px;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: var(--cor-tinta);
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lusiadas .facsimile__virar:hover:not(:disabled) {
+  border-color: var(--cor-tinta);
+}
+
+.lusiadas .facsimile__virar:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.lusiadas .facsimile__link {
+  margin-left: auto;
+  color: var(--cor-acento-ui);
+  text-decoration: none;
+}
+
+.lusiadas .facsimile__link:hover {
+  text-decoration: underline;
+}
+
+.lusiadas .facsimile-indisponivel {
+  font-family: var(--fonte-corpo);
+  font-size: 0.875rem;
+  color: var(--cor-tinta-suave);
+}
+
+/* ---------- Canto anterior / seguinte ---------- */
+.lusiadas .anterior-seguinte {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--espaco-xl);
+  padding-top: var(--espaco-md);
+  border-top: 1px solid var(--cor-borda);
+  font-family: var(--fonte-corpo);
+}
+
+.lusiadas .anterior-seguinte a {
+  color: var(--cor-acento-ui);
+  text-decoration: none;
+}
+
+.lusiadas .anterior-seguinte a:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   TELAS MÉDIAS E ESTREITAS
+   ===================================================== */
+
+@media (max-width: 1200px) {
+  /* o fac-símile fica mais estreito antes de sair do lado do texto */
+  .lusiadas .layout.layout-traducoes {
+    grid-template-columns: 60px minmax(0, 2.6fr) minmax(220px, 1fr);
+  }
+
+  .lusiadas .cabecalho-colunas,
+  .lusiadas .par {
+    grid-template-columns: minmax(0, 1fr) minmax(13.5rem, 16rem);
+  }
+
+  .lusiadas .par__original {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* uma coluna só (repete a regra de style.css, que a de cima sobrepõe) */
+  .lusiadas .layout.layout-traducoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lusiadas .layout.layout-traducoes .barra-traducao,
+  .lusiadas .texto-traducao,
+  .lusiadas .coluna-facsimile {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  /* o fac-símile vira um painel recolhível, logo acima do texto */
+  .lusiadas .coluna-facsimile {
+    order: -1;
+    margin-bottom: var(--espaco-md);
+  }
+
+  .lusiadas .layout.layout-traducoes .menu-cantos { order: -3; }
+  .lusiadas .layout.layout-traducoes .barra-traducao { order: -2; }
+
+  .lusiadas .facsimile {
+    position: sticky;
+    top: 72px;
+    z-index: var(--z-sobreposto);
+    background: #fff;
+  }
+
+  .lusiadas .facsimile > summary {
+    display: list-item;
+    padding: 8px 0;
+    font-family: var(--fonte-corpo);
+    font-size: 0.875rem;
+    color: var(--cor-acento-ui);
+    cursor: pointer;
+  }
+
+  .lusiadas .facsimile__moldura {
+    height: 55vh;
+  }
+
+  /* original embaixo da tradução */
+  .lusiadas .par,
+  .lusiadas .cabecalho-colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lusiadas .cabecalho-colunas {
+    display: none;
+  }
+
+  .lusiadas .par__original {
+    margin: 10px 0 0 var(--margem-verso);
+    padding: 8px 0 0;
+    border-left: 0;
+    border-top: 1px dashed var(--cor-borda-forte);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lusiadas .par,
+  .lusiadas .facsimile__img,
+  .cartao-traducao {
+    transition: none;
+  }
+}

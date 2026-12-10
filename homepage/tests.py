@@ -490,3 +490,183 @@ class TextoInterativoTests(TestCase):
         self.assertContains(r, 'id="indice-interativo"')
         canto_iv = r.content.decode().count('<div class="estrofe" id="estrofe-')
         self.assertEqual(indice[3]["estrofes"], canto_iv)
+
+
+# ---------------------------------------------------------------------------
+# Traduções (/traducoes/)
+# ---------------------------------------------------------------------------
+from pathlib import Path
+from unittest import mock
+
+from .utils import traducoes as trad
+
+TEI_TRADUCAO = """<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader><fileDesc>
+    <titleStmt><title>Teste</title>
+      <respStmt><resp>tradução</resp><persName>Fulano</persName></respStmt></titleStmt>
+    <publicationStmt><p/></publicationStmt>
+    <sourceDesc><bibl><title>Les Lusiades</title><pubPlace>Paris</pubPlace><date>1841</date>
+      <idno type="archive.org">item</idno></bibl></sourceDesc>
+  </fileDesc>
+  <profileDesc><langUsage><language ident="fr">francês</language></langUsage></profileDesc>
+  <revisionDesc status="ocr"/></teiHeader>
+  <text xml:lang="fr">
+  <front>
+    <pb n="" facs="n8"/>
+    <titlePage><docTitle>LES LUSIADES</docTitle><docImprint>Paris,<lb/><name>Gosselin</name></docImprint></titlePage>
+    <pb n="" facs="n9"/>
+    <div type="dedication"><head>Au roi</head><p>Ma-<lb break="no"/>jesté <pb facs="n9b"/>fin.</p>
+      <lg><l>Vers de dédicace</l></lg><fw type="catch">CHANT</fw></div>
+  </front>
+  <body>
+    <div type="canto" n="1">
+      <pb n="1" facs="n10"/>
+      <head>CHANT PRE<lb break="no"/>MIER DES<lb/>LUSIADES</head>
+      <argument><p>Argu-<lb break="no"/>ment<lb/>du chant.</p></argument>
+      <p n="1">Je chante <pb n="2" facs="n11"/> les combats.</p>
+      <p n="2">Je chante la mémoire, l'uni<pb n="3" facs="n12" break="no"/>vers.</p>
+      <lg n="3-4"><l>Vers un</l><pb n="4" facs="n13"/><l>Vers deux</l></lg>
+      <p n="x">sem número: ignorado</p>
+    </div>
+  </body></text>
+</TEI>"""
+
+
+class TraducoesTests(TestCase):
+    def setUp(self):
+        self.pasta = tempfile.TemporaryDirectory()
+        Path(self.pasta.name, "teste1841.xml").write_text(TEI_TRADUCAO, encoding="utf-8")
+        Path(self.pasta.name, "quebrado.xml").write_text("<TEI>", encoding="utf-8")
+        patch = mock.patch.object(trad, "pasta", return_value=Path(self.pasta.name))
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.addCleanup(self.pasta.cleanup)
+
+    def test_intervalo_de_estrofes(self):
+        self.assertEqual(trad.estrofes_do_bloco("5"), [5])
+        self.assertEqual(trad.estrofes_do_bloco("5-7"), [5, 6, 7])
+        self.assertEqual(trad.estrofes_do_bloco("7-5"), [])
+        self.assertEqual(trad.estrofes_do_bloco("x"), [])
+
+    def test_urls_do_facsimile(self):
+        self.assertEqual(trad.url_imagem("item", "n80"),
+                         "https://archive.org/download/item/page/n80_w1000.jpg")
+        self.assertTrue(trad.url_imagem("", "p017.jpg", "espanhol1591")
+                        .endswith("traducoes/espanhol1591/p017.jpg"))
+        self.assertEqual(trad.url_imagem("", "../segredo.jpg", "x"), "")
+        self.assertEqual(trad.url_imagem("", "n80"), "")
+
+    def test_lista_ignora_xml_quebrado(self):
+        lista = trad.listar_traducoes()
+        self.assertEqual([t["slug"] for t in lista], ["teste1841"])
+        self.assertEqual(lista[0]["lingua"], "francês")
+        self.assertEqual(lista[0]["tradutores"], ["Fulano"])
+        self.assertEqual(lista[0]["cantos"], {1: 4})
+
+    def test_blocos_paginas_e_pareamento(self):
+        meta, cantos = trad.ler_traducao("teste1841")
+        blocos = cantos[1]["blocos"]
+        self.assertEqual([b["estrofes"] for b in blocos], [[1], [2], [3, 4]])
+        # cada bloco começa na página corrente: a 1ª antes do head, depois as do meio
+        self.assertEqual([b["facs"] for b in blocos], ["n10", "n11", "n12"])
+        self.assertEqual(blocos[2]["rotulo"], "3–4")
+        self.assertIn('class="quebra-pagina" data-facs="n11"', blocos[0]["html"])
+        self.assertIn('uni<button', blocos[1]["html"])       # break="no": sem espaço
+        # as páginas do front vêm antes das do canto ("n9b" não é folha válida: fica fora)
+        self.assertEqual([p["facs"] for p in meta["paginas"]],
+                         ["n8", "n9", "n10", "n11", "n12", "n13"])
+        self.assertEqual(cantos[1]["titulo"], "CHANT PREMIER DES LUSIADES")
+        self.assertEqual(cantos[1]["argumento"], "Argument du chant.")
+        pares = trad.pares_do_canto(cantos, 1)
+        self.assertEqual(pares[2]["portugues"][0][0], 3)
+        self.assertTrue(pares[0]["portugues"][0][1][0].startswith("As armas"))
+
+    def test_pagina_da_traducao(self):
+        r = self.client.get(reverse("traducao", args=["teste1841", 1]))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'class="par"', count=3)
+        self.assertContains(r, "Transcrição automática")
+        self.assertContains(r, 'id="paginas-facsimile"')
+        self.assertContains(r, 'lang="fr"')
+
+    def test_canto_sem_texto_e_inexistentes(self):
+        r = self.client.get(reverse("traducao", args=["teste1841", 2]))
+        self.assertContains(r, "ainda não foi transcrito")
+        self.assertEqual(self.client.get("/traducoes/teste1841/11/").status_code, 404)
+        self.assertEqual(self.client.get("/traducoes/nada/").status_code, 404)
+
+    def test_indice_e_escolha_sem_javascript(self):
+        r = self.client.get(reverse("traducoes"))
+        self.assertContains(r, reverse("traducao_inicio", args=["teste1841"]))
+        r = self.client.get(reverse("traducoes") + "?t=teste1841")
+        self.assertRedirects(r, reverse("traducao_inicio", args=["teste1841"]))
+
+    def test_links_no_menu_e_na_pagina_inicial(self):
+        self.assertContains(self.client.get(reverse("homepage")), reverse("traducoes"))
+        self.assertContains(self.client.get(reverse("sobre")), reverse("traducoes"))
+
+    def test_elementos_pretextuais(self):
+        meta, _ = trad.ler_traducao("teste1841")
+        secoes = meta["pretextuais"]
+        self.assertEqual([s["facs"] for s in secoes], ["n8", "n9"])
+        self.assertIn('class="folha-rosto"', secoes[0]["html"])
+        self.assertIn("Paris,<br>", secoes[0]["html"])            # na folha de rosto, lb quebra a linha
+        self.assertIn("Majesté", secoes[1]["html"])               # lb break="no" junta e tira o hífen
+        self.assertIn('class="estrofe-pretextual"', secoes[1]["html"])
+        self.assertNotIn("CHANT", secoes[1]["html"])              # fw (reclamo) não aparece
+
+    def test_pagina_dos_pretextuais_e_link_no_menu(self):
+        url = reverse("traducao_pretextuais", args=["teste1841"])
+        r = self.client.get(url)
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "par--pretextual", count=2)
+        self.assertContains(r, 'data-canto="pretextuais"')
+        r = self.client.get(reverse("traducao", args=["teste1841", 1]))
+        self.assertContains(r, f'href="{url}" class="item-pretextuais"')
+        self.assertContains(r, "← Elementos pré-textuais")
+
+    def test_traducao_sem_front_nao_tem_pretextuais(self):
+        Path(self.pasta.name, "semfront.xml").write_text(
+            TEI_TRADUCAO.replace(TEI_TRADUCAO[TEI_TRADUCAO.index("<front>"):TEI_TRADUCAO.index("</front>") + 8], ""),
+            encoding="utf-8")
+        self.assertEqual(self.client.get("/traducoes/semfront/pretextuais/").status_code, 404)
+        self.assertNotContains(self.client.get("/traducoes/semfront/1/"), "item-pretextuais")
+
+
+class TranskribusTests(TestCase):
+    """LusiadasTextos/traducoes/transkribus_para_tei.py"""
+
+    def setUp(self):
+        import importlib.util
+        caminho = Path(__file__).resolve().parents[1] / "LusiadasTextos" / "traducoes" / "transkribus_para_tei.py"
+        spec = importlib.util.spec_from_file_location("transkribus_para_tei", caminho)
+        self.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.mod)
+
+    def test_pagina_comum(self):
+        pagina = ["CANTO PRIMERO."] + [f"verso de prueba {i}" for i in range(24)] + ["B 2"]
+        dados = self.mod.analisar(pagina, False, 2)
+        self.assertEqual(dados["cabecalho"], "CANTO PRIMERO.")
+        self.assertEqual(len(dados["versos"]), 24)
+        self.assertEqual(dados["fw"], ["B 2"])
+        self.assertEqual(dados["aviso"], "")
+
+    def test_pagina_de_abertura(self):
+        pagina = (["CANTO PRI", "MERO DE LOS LVSIADAS", "ARGVMENTO.", "¶ Enel primero canto",
+                   "se trata el consejo."] + [f"verso de prueba {i}" for i in range(16)] + ["B", "Cessen"])
+        dados = self.mod.analisar(pagina, True, 2)
+        self.assertEqual(dados["titulo"], ["CANTO PRI", "MERO DE LOS LVSIADAS"])
+        self.assertEqual(len(dados["argumento"]), 2)
+        self.assertEqual(len(dados["versos"]), 16)
+        self.assertEqual(dados["fw"], ["B", "Cessen"])
+
+    def test_verso_a_mais_gera_aviso(self):
+        pagina = ["CANTO PRIMERO."] + [f"verso de prueba {i}" for i in range(25)]
+        self.assertIn("25 versos", self.mod.analisar(pagina, False, 2)["aviso"])
+
+    def test_verso_curto_no_fim_nao_vira_reclamo(self):
+        pagina = ["CANTO PRIMERO."] + [f"verso de prueba {i}" for i in range(23)] + ["y Odando."]
+        dados = self.mod.analisar(pagina, False, 2)
+        self.assertEqual(len(dados["versos"]), 24)
+        self.assertEqual(dados["fw"], [])

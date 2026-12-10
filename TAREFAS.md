@@ -183,3 +183,61 @@ apoio ao vínculo, e o verbete é o que vale para o leitor.
   `python manage.py carregar_dicionario`.
 - Próximas filas possíveis no site: palavras sem verbete (item 4) e texto
   dos verbetes (item 2).
+
+## Traduções
+
+A página `/traducoes/` está na versão 0.3.0. A situação de cada tradução e o
+formato TEI estão em `LusiadasTextos/traducoes/README.md`.
+
+### Textos
+
+- **Incluir outras traduções:** a italiana (1772), a francesa (1844) e outras
+  ainda a encontrar. A latina (1622) já foi avaliada e precisa de nova
+  transcrição. A francesa de 1844 está em domínio público, mas falta
+  confirmar o tradutor.
+- **Caldera (1580):** transcrever os cantos I.27 em diante e os elementos
+  pré-textuais, e revisar os ruídos do Transkribus já marcados no README das
+  traduções.
+- **Garcés (1591):** transcrever os cantos I.42 em diante (cerca de 380
+  páginas).
+- **Francesa (1841):** recuperar as 46 estrofes que o OCR não numerou e
+  revisar o texto.
+
+### Revisão e treino do Transkribus
+
+- **Criar um app de revisão das traduções**, acoplado às outras revisões do
+  site (`revisao/`).
+- **Amostra para treino:** revisar cerca de 30 páginas de cada obra,
+  treinar um modelo do Transkribus com elas e refazer a transcrição das
+  demais páginas.
+- **Atenção ao formato do treino:** o Transkribus treina com o texto ligado
+  às linhas da imagem (PAGE XML), não com o TEI. A revisão das páginas de
+  treino precisa ser feita no próprio Transkribus, ou o app precisa guardar
+  as coordenadas das linhas e exportar em PAGE XML. Antes de treinar, vale
+  testar os modelos públicos do Transkribus para impressos espanhóis do
+  século XVI.
+
+### Alinhamento entre original e tradução
+
+- **Interface de alinhamento:** o sistema de revisão deve permitir associar
+  cada verso original ao trecho correspondente da tradução.
+- **Identificadores dos versos portugueses:** dar `xml:id` a cada `<l>` de
+  `LusiadasModernizado.xml` (por exemplo, `c1.e1.v1`). Antes, conferir se os
+  scripts que regeneram o arquivo (`vincular.py`, `lematizar.py`,
+  `etiquetador.py`, importação) preservam esses atributos.
+- **Marcação nas traduções:** usar `@corresp` em `<l>` ou `<seg>` apontando
+  para os versos portugueses. O `@n` por estrofe continua como alinhamento
+  grosseiro.
+- **Leitura:** fazer o clique-e-rolagem nas duas colunas, como no
+  Intertextual Dante.
+
+### Publicação
+
+- **Imagens do Garcés no servidor:** as 392 páginas
+  (`media/traducoes/espanhol1591/`, 92 MB) não estão no git e precisam ser
+  copiadas para o servidor. Basta rodar de novo `pdf_para_imagens.py` com o
+  PDF.
+- **Direitos de reprodução das imagens:** os textos de 1580 e 1591 estão em
+  domínio público, mas falta conferir os termos de uso das digitalizações
+  (UFSC e Cervantes Virtual) antes de servir as imagens. As do Internet
+  Archive são linkadas, não copiadas.

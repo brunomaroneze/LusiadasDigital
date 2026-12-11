@@ -11,6 +11,12 @@ Em cada canto, a tradução é dividida em blocos (lg ou p) que apontam, por
 que não seguem a divisão em estrofes). Cada bloco vem acompanhado das estrofes
 correspondentes da edição modernizada (LusiadasModernizado.xml) e da folha do
 fac-símile em que começa (pb/@facs, uma folha do item do Internet Archive).
+
+Alinhamento fino (opcional): um <l> ou <seg> da tradução pode apontar, por
+@corresp, para os versos portugueses que traduz
+(corresp="../LusiadasModernizado.xml#l1.1.2"). Na página, os versos e trechos
+alinhados levam data-corresp com esses identificadores, e os versos
+portugueses levam data-verso; traducoes.js liga uns aos outros.
 """
 import os
 import re
@@ -23,6 +29,10 @@ from lxml import etree
 
 TEI = "{http://www.tei-c.org/ns/1.0}"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
+XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+
+# alvo de @corresp: um verso de LusiadasModernizado.xml (l{canto}.{estrofe}.{verso})
+ALVO_PORTUGUES = re.compile(r"(?:^|/)LusiadasModernizado\.xml#(l\d+\.\d+\.\d+)$")
 
 # status do revisionDesc -> aviso mostrado ao leitor
 SITUACOES = {
@@ -180,6 +190,22 @@ class _Paginas:
                 f'{escape(rotulo)}</button>')
 
 
+def _alvos(el):
+    """Versos portugueses para os quais o elemento aponta, por @corresp:
+    "l1.1.2 l1.1.3", ou "" se não houver."""
+    alvos = []
+    for ponteiro in (el.get("corresp") or "").split():
+        m = ALVO_PORTUGUES.search(ponteiro)
+        if m:
+            alvos.append(m.group(1))
+    return " ".join(alvos)
+
+
+def _atributo_alvos(el):
+    alvos = _alvos(el)
+    return f' data-corresp="{escape(alvos)}"' if alvos else ""
+
+
 def _inline_html(el, paginas):
     """Conteúdo de um p ou l: texto, com as quebras de página como botões."""
     partes = [escape(el.text or "")]
@@ -195,6 +221,9 @@ def _inline_html(el, paginas):
             partes.append(" ")
         elif filho.tag in (f"{TEI}note", f"{TEI}fw"):
             pass
+        elif filho.tag == f"{TEI}seg" and _alvos(filho):
+            partes.append(f'<span class="trecho-alinhado"{_atributo_alvos(filho)}>'
+                          f'{_inline_html(filho, paginas)}</span>')
         else:
             partes.append(_inline_html(filho, paginas))
         partes.append(escape(filho.tail or ""))
@@ -206,11 +235,12 @@ def _bloco_html(bloco, paginas):
         versos = []
         for filho in bloco:
             if filho.tag == f"{TEI}l":
-                versos.append(f'<div class="verso">{_inline_html(filho, paginas)}</div>')
+                versos.append(f'<div class="verso"{_atributo_alvos(filho)}>'
+                              f'{_inline_html(filho, paginas)}</div>')
             elif filho.tag == f"{TEI}pb":
                 versos.append(paginas.marcador(filho))
         return "".join(versos)
-    return f'<p class="prosa">{_inline_html(bloco, paginas)}</p>'
+    return f'<p class="prosa"{_atributo_alvos(bloco)}>{_inline_html(bloco, paginas)}</p>'
 
 
 # ---------------------------------------------------------------------------
@@ -327,7 +357,8 @@ def ler_cantos(raiz, paginas):
                 rotulo = (str(estrofes[0]) if len(estrofes) == 1
                           else f"{estrofes[0]}–{estrofes[-1]}")
                 blocos.append({"estrofes": estrofes, "rotulo": rotulo, "html": html,
-                               "facs": facs, "pagina": pagina})
+                               "facs": facs, "pagina": pagina,
+                               "alinhado": "data-corresp=" in html})
         cantos[numero] = {"titulo": _texto_lb(div.find(f"{TEI}head")),
                           "argumento": argumento, "blocos": blocos}
     return cantos
@@ -386,14 +417,19 @@ def _carregar_portugues(caminho, mtime):
     for div in _parse(caminho).iterfind(f"{TEI}text/{TEI}body/{TEI}div[@type='canto']"):
         estrofes = {}
         for lg in div.iterfind(f"{TEI}lg"):
-            if (lg.get("n") or "").isdigit():
-                estrofes[int(lg.get("n"))] = [_texto(l) for l in lg.iterfind(f"{TEI}l")]
+            if not (lg.get("n") or "").isdigit():
+                continue
+            versos = []
+            for k, l in enumerate(lg.iterfind(f"{TEI}l"), start=1):
+                ident = l.get(XML_ID) or f"l{div.get('n')}.{lg.get('n')}.{k}"
+                versos.append({"id": ident, "texto": _texto(l)})
+            estrofes[int(lg.get("n"))] = versos
         cantos[int(div.get("n"))] = estrofes
     return cantos
 
 
 def estrofes_portuguesas(canto):
-    """número da estrofe -> lista de versos, na edição modernizada."""
+    """número da estrofe -> [{"id": "l1.1.2", "texto"}], na edição modernizada."""
     caminho = os.path.join(settings.BASE_DIR, "LusiadasTextos", "LusiadasModernizado.xml")
     return _carregar_portugues(caminho, os.path.getmtime(caminho)).get(canto, {})
 

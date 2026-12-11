@@ -496,6 +496,8 @@ class TextoInterativoTests(TestCase):
 # Traduções (/traducoes/)
 # ---------------------------------------------------------------------------
 from pathlib import Path
+import sys
+from contextlib import redirect_stdout
 from unittest import mock
 
 from .utils import traducoes as trad
@@ -524,9 +526,9 @@ TEI_TRADUCAO = """<?xml version="1.0" encoding="UTF-8"?>
       <pb n="1" facs="n10"/>
       <head>CHANT PRE<lb break="no"/>MIER DES<lb/>LUSIADES</head>
       <argument><p>Argu-<lb break="no"/>ment<lb/>du chant.</p></argument>
-      <p n="1">Je chante <pb n="2" facs="n11"/> les combats.</p>
+      <p n="1"><seg corresp="../LusiadasModernizado.xml#l1.1.1">Je chante</seg> <pb n="2" facs="n11"/> les combats.</p>
       <p n="2">Je chante la mémoire, l'uni<pb n="3" facs="n12" break="no"/>vers.</p>
-      <lg n="3-4"><l>Vers un</l><pb n="4" facs="n13"/><l>Vers deux</l></lg>
+      <lg n="3-4"><l corresp="../LusiadasModernizado.xml#l1.3.1 ../LusiadasModernizado.xml#l1.3.2">Vers un</l><pb n="4" facs="n13"/><l corresp="outro.xml#l1.4.1">Vers deux</l></lg>
       <p n="x">sem número: ignorado</p>
     </div>
   </body></text>
@@ -580,7 +582,8 @@ class TraducoesTests(TestCase):
         self.assertEqual(cantos[1]["argumento"], "Argument du chant.")
         pares = trad.pares_do_canto(cantos, 1)
         self.assertEqual(pares[2]["portugues"][0][0], 3)
-        self.assertTrue(pares[0]["portugues"][0][1][0].startswith("As armas"))
+        self.assertTrue(pares[0]["portugues"][0][1][0]["texto"].startswith("As armas"))
+        self.assertEqual(pares[0]["portugues"][0][1][0]["id"], "l1.1.1")
 
     def test_pagina_da_traducao(self):
         r = self.client.get(reverse("traducao", args=["teste1841", 1]))
@@ -589,6 +592,26 @@ class TraducoesTests(TestCase):
         self.assertContains(r, "Transcrição automática")
         self.assertContains(r, 'id="paginas-facsimile"')
         self.assertContains(r, 'lang="fr"')
+
+    def test_alinhamento_verso_a_verso(self):
+        _, cantos = trad.ler_traducao("teste1841")
+        blocos = cantos[1]["blocos"]
+        self.assertIn('<span class="trecho-alinhado" data-corresp="l1.1.1">Je chante</span>',
+                      blocos[0]["html"])
+        self.assertIn('<div class="verso" data-corresp="l1.3.1 l1.3.2">Vers un</div>', blocos[2]["html"])
+        # ponteiro para outro arquivo: ignorado
+        self.assertIn('<div class="verso">Vers deux</div>', blocos[2]["html"])
+        self.assertEqual([b["alinhado"] for b in blocos], [True, False, True])
+        r = self.client.get(reverse("traducao", args=["teste1841", 1]))
+        self.assertContains(r, 'class="dica-alinhamento"')
+        self.assertContains(r, 'data-verso="l1.3.2"')
+
+    def test_sem_alinhamento_nao_mostra_dica(self):
+        Path(self.pasta.name, "teste1841.xml").write_text(
+            re.sub(r' corresp="[^"]*"', "", TEI_TRADUCAO), encoding="utf-8")
+        r = self.client.get(reverse("traducao", args=["teste1841", 1]))
+        self.assertNotContains(r, 'class="dica-alinhamento"')
+        self.assertNotContains(r, "data-corresp")
 
     def test_canto_sem_texto_e_inexistentes(self):
         r = self.client.get(reverse("traducao", args=["teste1841", 2]))
@@ -670,3 +693,69 @@ class TranskribusTests(TestCase):
         dados = self.mod.analisar(pagina, False, 2)
         self.assertEqual(len(dados["versos"]), 24)
         self.assertEqual(dados["fw"], [])
+
+
+class AlinharTests(TestCase):
+    """LusiadasTextos/traducoes/alinhar.py"""
+
+    ORIGINAL = """<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/><text><body>
+<div type="canto" n="1">
+  <lg type="estrofe" n="1"><l>a</l>
+    <l>b</l></lg>
+  <lg type="estrofe" n="2"><l>c</l><l>d</l></lg>
+</div></body></text></TEI>
+"""
+    TRADUCAO = """<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader/><text>
+<front><lg><l>dedicatoria</l></lg></front><body>
+<div type="canto" n="1">
+  <lg n="1"><l>A</l><lb/><l rend="x">B</l></lg>
+  <lg n="2"><l>C</l></lg>
+  <lg n="3-4"><l>E</l></lg>
+</div></body></text></TEI>
+"""
+
+    def setUp(self):
+        import importlib.util
+        caminho = Path(__file__).resolve().parents[1] / "LusiadasTextos" / "traducoes" / "alinhar.py"
+        spec = importlib.util.spec_from_file_location("alinhar", caminho)
+        self.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.mod)
+        self.pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(self.pasta.cleanup)
+        base = Path(self.pasta.name)
+        (base / "traducoes").mkdir()
+        self.original = base / "LusiadasModernizado.xml"
+        self.original.write_bytes(self.ORIGINAL.replace("\n", "\r\n").encode("utf-8"))
+        self.traducao = base / "traducoes" / "teste.xml"
+        self.traducao.write_bytes(self.TRADUCAO.encode("utf-8"))
+        for nome, valor in (("ORIGINAL", self.original), ("AQUI", base / "traducoes")):
+            p = mock.patch.object(self.mod, nome, valor)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def rodar(self, *argumentos):
+        saida = StringIO()
+        with mock.patch.object(sys, "argv", ["alinhar.py", *argumentos]), redirect_stdout(saida):
+            self.mod.main()
+        return saida.getvalue()
+
+    def test_ids_no_original_sem_mudar_o_resto(self):
+        self.assertIn("4 xml:id novos", self.rodar("ids"))
+        texto = self.original.read_bytes().decode("utf-8")
+        self.assertIn('<l xml:id="l1.1.1">a</l>\r\n    <l xml:id="l1.1.2">b</l>', texto)
+        self.assertIn('<l xml:id="l1.2.2">d</l>', texto)
+        self.assertIn("já têm xml:id", self.rodar("ids"))
+
+    def test_alinha_oitavas_e_respeita_o_que_ja_existe(self):
+        saida = self.rodar("versos", "teste")
+        texto = self.traducao.read_text(encoding="utf-8")
+        self.assertIn('<l corresp="../LusiadasModernizado.xml#l1.1.1">A</l><lb/>'
+                      '<l rend="x" corresp="../LusiadasModernizado.xml#l1.1.2">B</l>', texto)
+        self.assertIn("<l>dedicatoria</l>", texto)       # o front fica de fora
+        self.assertIn("1 estrofes alinhadas", saida)
+        self.assertIn("1.2: 1 versos na tradução, 2 no original", saida)
+        self.assertIn("1.3-4: estrofes agrupadas", saida)
+        # alinhamento revisado à mão não é sobrescrito
+        self.traducao.write_text(texto.replace("#l1.1.2", "#l1.1.1"), encoding="utf-8")
+        self.assertIn("1 já estavam alinhadas", self.rodar("versos", "teste"))
+        self.assertEqual(self.traducao.read_text(encoding="utf-8").count("#l1.1.1"), 2)

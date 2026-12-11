@@ -43,6 +43,7 @@
     <revisionDesc status="draft">
       <change>Estrofes da transcrição da branch AmandaNogSan-patch-1; páginas do PDF localizadas pelo OCR embutido e conferidas pela regra de 3 estrofes por página.</change>
       <change>Elementos pré-textuais (front) da branch AmandaNogSan-patch-1; páginas do PDF atribuídas em sequência a partir da folha de rosto (p. 5 do PDF).</change>
+      <change>Alinhamento verso a verso com LusiadasModernizado.xml (estrofes I.1-41): @corresp em cada l, gerado por alinhar.py (verso n da oitava = verso n do original); não revisado.</change>
     </revisionDesc>
   </teiHeader>
   <text xml:lang="es">
@@ -275,427 +276,427 @@
         <head>CANTO PRIMERO.</head>
         <pb facs="p013.jpg"/>
         <lg type="estrofe" n="1">
-          <l>LAS Armas y varones señalados</l>
-          <l>de l'Occidental playa Lusitana,</l>
-          <l>que por los mares nunca nauegados</l>
-          <l>pasaron mas allà de Taprobana:</l>
-          <l>En peligros y guerras esforçados</l>
-          <l>mas q̃ prometer puede fuerça huma-(na,</l>
-          <l>determino esparzir en toda parte</l>
-          <l>si a tanto me ayudare ingenio y arte.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.1.1">LAS Armas y varones señalados</l>
+          <l corresp="../LusiadasModernizado.xml#l1.1.2">de l'Occidental playa Lusitana,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.1.3">que por los mares nunca nauegados</l>
+          <l corresp="../LusiadasModernizado.xml#l1.1.4">passaron mas allà de Taprobana:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.1.5">En peligros y guerras esforçados</l>
+          <l corresp="../LusiadasModernizado.xml#l1.1.6">mas q̃ prometer puede fuerça huma-(na,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.2.7">determino esparzir en toda parte</l>
+          <l corresp="../LusiadasModernizado.xml#l1.2.8">si a tanto me ayudare ingenio y arte.</l>
         </lg>
         <lg type="estrofe" n="2">
-          <l>Y abueltas las memorias gloriosas</l>
-          <l>de aquellos Reyes que yuan dilatando</l>
-          <l>imperio y Fè, y las tierras populosas</l>
-          <l>de l'Africa, y de l'Asia deuastando:</l>
-          <l>Y aquellos que por obras valerosas</l>
-          <l>se van de oluido eterno libertando,</l>
-          <l>y entre remotas gentes conquistaron</l>
-          <l>insignes Reynos que los sublimaron.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.2.1">Y abueltas las memorias gloriosas</l>
+          <l corresp="../LusiadasModernizado.xml#l1.2.2">de aquellos Reyes que yuan dilatando</l>
+          <l corresp="../LusiadasModernizado.xml#l1.2.3">imperio y Fè, y las tierras populosas</l>
+          <l corresp="../LusiadasModernizado.xml#l1.2.4">de l'Africa, y de l'Asia deuastando:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.2.5">Y aquellos que por obras valerosas</l>
+          <l corresp="../LusiadasModernizado.xml#l1.2.6">se van de oluido eterno libertando,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.1.7">y entre remotas gentes conquistaron</l>
+          <l corresp="../LusiadasModernizado.xml#l1.1.8">insignes Reynos que los sublimaron.</l>
         </lg>
         <pb facs="p014.jpg"/>
         <lg type="estrofe" n="3">
-          <l>Cessen del sabio Griego, y del Troyano</l>
-          <l>las peregrinaciones que hizieron,</l>
-          <l>calle del Macedoniò, y de Traiano</l>
-          <l>la fama las victorias que tuuieron:</l>
-          <l>Quel pecho illustre canto Lusitano</l>
-          <l>a quien Neptuno, y Marte se rindieron,</l>
-          <l>cesse quanto la musa antigua canta</l>
-          <l>que otro valor mas alto se leuanta.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.3.1">Cessen del sabio Griego, y del Troyano</l>
+          <l corresp="../LusiadasModernizado.xml#l1.3.2">las peregrinaciones que hizieron,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.3.3">calle del Macedoniò, y de Traiano</l>
+          <l corresp="../LusiadasModernizado.xml#l1.3.4">la fama las victorias que tuuieron:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.3.5">Quel pecho illustre canto Lusitano</l>
+          <l corresp="../LusiadasModernizado.xml#l1.3.6">a quien Neptuno, y Marte se rindieron,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.3.7">cesse quanto la musa antigua canta</l>
+          <l corresp="../LusiadasModernizado.xml#l1.3.8">que otro valor mas alto se leuanta.</l>
         </lg>
         <lg type="estrofe" n="4">
-          <l>Y vos Tagides mias que criado</l>
-          <l>vn nueuo ingenio en mi teneis ardiente,</l>
-          <l>pues vuestro Rio fue por mi cantado,</l>
-          <l>aunquen humilde verso alegremente:</l>
-          <l>Dad me vn son alto agora è sublimado</l>
-          <l>y vn estylo grandiloco y corriente,</l>
-          <l>de suerte quen dulçura Phebo ordene</l>
-          <l>que no tengais embidia a Hippocrene.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.4.1">Y vos Tagides mias que criado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.4.2">vn nueuo ingenio en mi teneis ardiente,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.4.3">pues vuestro Rio fue por mi cantado,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.4.4">aunquen humilde verso alegremente:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.4.5">Dad me vn son alto agora è sublimado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.4.6">y vn estylo grandiloco y corriente,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.4.7">de suerte quen dulçura Phebo ordene</l>
+          <l corresp="../LusiadasModernizado.xml#l1.4.8">que no tengais embidia a Hippocrene.</l>
         </lg>
         <lg type="estrofe" n="5">
-          <l>Dad me vna furia grande y sonorosa</l>
-          <l>no de çampoña aggreste, o flauta ruda:</l>
-          <l>mas de tuba canora bellicosa,</l>
-          <l>que aqui enciende el color, ally le muda,</l>
-          <l>Ygual canto me dad a la famosa</l>
-          <l>gente vuestra que a Marte tanto ayuda,</l>
-          <l>para que suene en todo el vniuerso</l>
-          <l>si tan alta materia cabe en verso,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.5.1">Dad me vna furia grande y sonorosa</l>
+          <l corresp="../LusiadasModernizado.xml#l1.5.2">no de çampoña aggreste, o flauta ruda:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.5.3">mas de tuba canora bellicosa,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.5.4">que aqui enciende el color, ally le muda,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.5.5">Ygual canto me dad a la famosa</l>
+          <l corresp="../LusiadasModernizado.xml#l1.5.6">gente vuestra que a Marte tanto ayuda,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.5.7">para que suene en todo el vniuerso</l>
+          <l corresp="../LusiadasModernizado.xml#l1.5.8">si tan alta materia cabe en verso,</l>
         </lg>
         <pb facs="p015.jpg"/>
         <lg type="estrofe" n="6">
-          <l>Y vos o bien nascida confiança</l>
-          <l>de la libertad alta Lusitana,</l>
-          <l>y no menos certissima sperança</l>
-          <l>de augmento de la chica grey Christiana:</l>
-          <l>Terror nueuo, y fatal contra la lança</l>
-          <l>ligera, de la gente Mauritana:</l>
-          <l>dado de Dios acâ para que mande</l>
-          <l>al mundo, y del le atraya parte grande.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.6.1">Y vos o bien nascida confiança</l>
+          <l corresp="../LusiadasModernizado.xml#l1.6.2">de la libertad alta Lusitana,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.6.3">y no menos certissima sperança</l>
+          <l corresp="../LusiadasModernizado.xml#l1.6.4">de augmento de la chica grey Christiana:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.6.5">Terror nueuo, y fatal contra la lança</l>
+          <l corresp="../LusiadasModernizado.xml#l1.6.6">ligera, de la gente Mauritana:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.6.7">dado de Dios acâ para que mande</l>
+          <l corresp="../LusiadasModernizado.xml#l1.6.8">al mundo, y del le atraya parte grande.</l>
         </lg>
         <lg type="estrofe" n="7">
-          <l>Vos tierno y nueuo ramo floresciente</l>
-          <l>de vna planta de Christo mas amada,</l>
-          <l>que otra alguna de todo el occidente</l>
-          <l>Cesarea o Christianissima llamada:</l>
-          <l>Lo qual prucua el escudo que presente</l>
-          <l>os muestra la victoria tan mentada,</l>
-          <l>en la qual por blason os ha dexado</l>
-          <l>las armas quen la Cruz hauia tomado.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.7.1">Vos tierno y nueuo ramo floresciente</l>
+          <l corresp="../LusiadasModernizado.xml#l1.7.2">de vna planta de Christo mas amada,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.7.3">que otra alguna de todo el occidente</l>
+          <l corresp="../LusiadasModernizado.xml#l1.7.4">Cesarea o Christianissima llamada:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.7.5">Lo qual prucua el escudo que presente</l>
+          <l corresp="../LusiadasModernizado.xml#l1.7.6">os muestra la victoria tan mentada,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.7.7">en la qual por blason os ha dexado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.7.8">las armas quen la Cruz hauia tomado.</l>
         </lg>
         <lg type="estrofe" n="8">
-          <l>Vos poderoso Rey cuyo alto imperio</l>
-          <l>el gran planeta ve luego en saliendo,</l>
-          <l>y del medio tambien del hemispherio,</l>
-          <l>y al cabo quando ya se va escondiendo:</l>
-          <l>Vos a quien para affrenta è vituperio</l>
-          <l>del Esmaelita estamos atendiendo,</l>
-          <l>y para yugo y freno de la gente</l>
-          <l>que goza del Iordan y su corriente.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.8.1">Vos poderoso Rey cuyo alto imperio</l>
+          <l corresp="../LusiadasModernizado.xml#l1.8.2">el gran planeta ve luego en saliendo,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.8.3">y del medio tambien del hemispherio,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.8.4">y al cabo quando ya se va escondiendo:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.8.5">Vos a quien para affrenta è vituperio</l>
+          <l corresp="../LusiadasModernizado.xml#l1.8.6">del Esmaelita estamos atendiendo,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.8.7">y para yugo y freno de la gente</l>
+          <l corresp="../LusiadasModernizado.xml#l1.8.8">que goza del Iordan y su corriente.</l>
         </lg>
         <pb facs="p016.jpg"/>
         <lg type="estrofe" n="9">
-          <l>Algun tanto inclinad del rostro tierno</l>
-          <l>la magestad que desde aqui contemplo,</l>
-          <l>que ya clara se vè (si bien discierno)</l>
-          <l>la que terneis en el Sydereo templo:</l>
-          <l>Dexad vn rato el peso del gouierno</l>
-          <l>y podreis aqui ver vn nueuo exemplo</l>
-          <l>de amor y d'hechos patrios valerosos</l>
-          <l>en versos decantado numerosos.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.9.1">Algun tanto inclinad del rostro tierno</l>
+          <l corresp="../LusiadasModernizado.xml#l1.9.2">la magestad que desde aqui contemplo,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.9.3">que ya clara se vè (si bien discierno)</l>
+          <l corresp="../LusiadasModernizado.xml#l1.9.4">la que terneis en el Sydereo templo:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.9.5">Dexad vn rato el peso del gouierno</l>
+          <l corresp="../LusiadasModernizado.xml#l1.9.6">y podreis aqui ver vn nueuo exemplo</l>
+          <l corresp="../LusiadasModernizado.xml#l1.9.7">de amor y d'hechos patrios valerosos</l>
+          <l corresp="../LusiadasModernizado.xml#l1.9.8">en versos decantado numerosos.</l>
         </lg>
         <lg type="estrofe" n="10">
-          <l>De la patria el amor vereis mouido</l>
-          <l>no de vil premio, mas de quasi eterno,</l>
-          <l>que no es vil premio ser yo conoscido</l>
-          <l>por trompeta del nido mio paterno:</l>
-          <l>Oyd vereis el nombre engrandescido</l>
-          <l>de aquellos de quien sois señor superno,</l>
-          <l>y juzgareis qual es mas excelente</l>
-          <l>o ser del mundo Rey, o de tal gente.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.10.1">De la patria el amor vereis mouido</l>
+          <l corresp="../LusiadasModernizado.xml#l1.10.2">no de vil premio, mas de quasi eterno,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.10.3">que no es vil premio ser yo conoscido</l>
+          <l corresp="../LusiadasModernizado.xml#l1.10.4">por trompeta del nido mio paterno:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.10.5">Oyd vereis el nombre engrandescido</l>
+          <l corresp="../LusiadasModernizado.xml#l1.10.6">de aquellos de quien sois señor superno,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.10.7">y juzgareis qual es mas excelente</l>
+          <l corresp="../LusiadasModernizado.xml#l1.10.8">o ser del mundo Rey, o de tal gente.</l>
         </lg>
         <lg type="estrofe" n="11">
-          <l>Oyd y entendereis que no de hazañas</l>
-          <l>fantasticas, fingidas mentirosas,</l>
-          <l>loan los vuestros, como las estrañas</l>
-          <l>musas, dengrandescerse desseosas:</l>
-          <l>Las vuestras verdaderas son tamañas</l>
-          <l>que exceden las soñadas fabulosas,</l>
-          <l>del brauo Rhodomonte, y de Rugiero,</l>
-          <l>y de Orlando aunque fuera verdadero.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.11.1">Oyd y entendereis que no de hazañas</l>
+          <l corresp="../LusiadasModernizado.xml#l1.11.2">fantasticas, fingidas mentirosas,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.11.3">loan los vuestros, como las estrañas</l>
+          <l corresp="../LusiadasModernizado.xml#l1.11.4">musas, dengrandescerse desseosas:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.11.5">Las vuestras verdaderas son tamañas</l>
+          <l corresp="../LusiadasModernizado.xml#l1.11.6">que exceden las soñadas fabulosas,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.11.7">del brauo Rhodomonte, y de Rugiero,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.11.8">y de Orlando aunque fuera verdadero.</l>
         </lg>
         <pb facs="p017.jpg"/>
         <lg type="estrofe" n="12">
-          <l>Que por estos darè a vn Nuño fiero</l>
-          <l>que al Rey, y al reyno ha hecho gran seruicio,</l>
-          <l>y un Egas, y un don Fuas que de Homero</l>
-          <l>solo por el la citara cobdicio:</l>
-          <l>Pues por los doze pares dar os quiero</l>
-          <l>los doze de Inglaterra con Magricio,</l>
-          <l>y a bueltas podéis ver tambien vn Gama,</l>
-          <l>que al pio Eneas priua de su fama.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.12.1">Que por estos darè a vn Nuño fiero</l>
+          <l corresp="../LusiadasModernizado.xml#l1.12.2">que al Rey, y al reyno ha hecho gran seruicio,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.12.3">y un Egas, y un don Fuas que de Homero</l>
+          <l corresp="../LusiadasModernizado.xml#l1.12.4">solo por el la citara cobdicio:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.12.5">Pues por los doze pares dar os quiero</l>
+          <l corresp="../LusiadasModernizado.xml#l1.12.6">los doze de Inglaterra con Magricio,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.12.7">y a bueltas podéis ver tambien vn Gama,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.12.8">que al pio Eneas priua de su fama.</l>
         </lg>
         <lg type="estrofe" n="13">
-          <l>Y si de Carlos Magno verpresente,</l>
-          <l>o del Cesar quereis igual memoria,</l>
-          <l>al primo Alfonso os doy, cuya excelente</l>
-          <l>lança, ha dexado atras toda otra gloria:</l>
-          <l>Y aquel que assegurò su amada gente,</l>
-          <l>con la sublime y prospera victoria:</l>
-          <l>y al outro Iuan que fue tras el primero,</l>
-          <l>y al quinto, y quarto Alfonsos, y al tercero.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.13.1">Y si de Carlos Magno verpresente,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.13.2">o del Cesar quereis igual memoria,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.13.3">al primo Alfonso os doy, cuya excelente</l>
+          <l corresp="../LusiadasModernizado.xml#l1.13.4">lança, ha dexado atras toda otra gloria:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.13.5">Y aquel que assegurò su amada gente,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.13.6">con la sublime y prospera victoria:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.13.7">y al outro Iuan que fue tras el primero,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.13.8">y al quinto, y quarto Alfonsos, y al tercero.</l>
         </lg>
         <lg type="estrofe" n="14">
-          <l>Ny justo es que se queden en oluido</l>
-          <l>aquellos que en los Reynos de l'Aurora,</l>
-          <l>sus nombres con las armas han subido</l>
-          <l>vuestra vandera haziendo vencedora:</l>
-          <l>Vn Pacheco fortissimo y temido</l>
-          <l>y los Almeidas, que oy el Tajo llora,</l>
-          <l>y vn terrible Albuquerque, y Castro el fuerte</l>
-          <l>en quien poco poder tuuo la muerte.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.14.1">Ny justo es que se queden en oluido</l>
+          <l corresp="../LusiadasModernizado.xml#l1.14.2">aquellos que en los Reynos de l'Aurora,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.14.3">sus nombres con las armas han subido</l>
+          <l corresp="../LusiadasModernizado.xml#l1.14.4">vuestra vandera haziendo vencedora:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.14.5">Vn Pacheco fortissimo y temido</l>
+          <l corresp="../LusiadasModernizado.xml#l1.14.6">y los Almeidas, que oy el Tajo llora,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.14.7">y vn terrible Albuquerque, y Castro el fuerte</l>
+          <l corresp="../LusiadasModernizado.xml#l1.14.8">en quien poco poder tuuo la muerte.</l>
         </lg>
         <pb facs="p018.jpg"/>
         <lg type="estrofe" n="15">
-          <l>Y mientras destos canto (que no oso</l>
-          <l>de vos sublime Rey, ny valgo tanto)</l>
-          <l>tomad la rienda al Reyno venturoso</l>
-          <l>dareis materia a nunca oydo canto:</l>
-          <l>Comiencen a sentir el bellicoso</l>
-          <l>peso (que al mundo todo cause espanto)</l>
-          <l>de exercitos y hazañas singulares</l>
-          <l>las Orientales tierras, y sus mares.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.15.1">Y mientras destos canto (que no oso</l>
+          <l corresp="../LusiadasModernizado.xml#l1.15.2">de vos sublime Rey, ny valgo tanto)</l>
+          <l corresp="../LusiadasModernizado.xml#l1.15.3">tomad la rienda al Reyno venturoso</l>
+          <l corresp="../LusiadasModernizado.xml#l1.15.4">dareis materia a nunca oydo canto:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.15.5">Comiencen a sentir el bellicoso</l>
+          <l corresp="../LusiadasModernizado.xml#l1.15.6">peso (que al mundo todo cause espanto)</l>
+          <l corresp="../LusiadasModernizado.xml#l1.15.7">de exercitos y hazañas singulares</l>
+          <l corresp="../LusiadasModernizado.xml#l1.15.8">las Orientales tierras, y sus mares.</l>
         </lg>
         <lg type="estrofe" n="16">
-          <l>En vos los ojos tiene el moro frio</l>
-          <l>en quien su sin ya vee figurado:</l>
-          <l>el barbaro idolatra pierde el brío</l>
-          <l>mostrando al yugo el cuello ya inclinado:</l>
-          <l>Thetis todo el ceruleo señorio</l>
-          <l>os tiene para dote aparejado</l>
-          <l>que enamorada desse rostro tierno</l>
-          <l>os dessea y pretende para yerno.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.16.1">En vos los ojos tiene el moro frio</l>
+          <l corresp="../LusiadasModernizado.xml#l1.16.2">en quien su sin ya vee figurado:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.16.3">el barbaro idolatra pierde el brío</l>
+          <l corresp="../LusiadasModernizado.xml#l1.16.4">mostrando al yugo el cuello ya inclinado:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.16.5">Thetis todo el ceruleo señorio</l>
+          <l corresp="../LusiadasModernizado.xml#l1.16.6">os tiene para dote aparejado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.16.7">que enamorada desse rostro tierno</l>
+          <l corresp="../LusiadasModernizado.xml#l1.16.8">os dessea y pretende para yerno.</l>
         </lg>
         <lg type="estrofe" n="17">
-          <l>En vos al biuo veo retratadas</l>
-          <l>é infusas, las dos almas venturosas,</l>
-          <l>de dos abuelos vuestros, celebradas</l>
-          <l>en paz vna, otra en guerras sanguinosas:</l>
-          <l>Que ver por vos esperan renouadas</l>
-          <l>sus obras y memorias hazañolas,</l>
-          <l>y aun veo deser aca junto a su lado</l>
-          <l>el buen lugar que os han aparejado.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.17.1">En vos al biuo veo retratadas</l>
+          <l corresp="../LusiadasModernizado.xml#l1.17.2">é infusas, las dos almas venturosas,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.17.3">de dos abuelos vuestros, celebradas</l>
+          <l corresp="../LusiadasModernizado.xml#l1.17.4">en paz vna, otra en guerras sanguinosas:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.17.5">Que ver por vos esperan renouadas</l>
+          <l corresp="../LusiadasModernizado.xml#l1.17.6">sus obras y memorias hazañolas,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.17.7">y aun veo deser aca junto a su lado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.17.8">el buen lugar que os han aparejado.</l>
         </lg>
         <pb facs="p019.jpg"/>
         <lg type="estrofe" n="18">
-          <l>Mas mientras passa aqueste tiempo lento</l>
-          <l>de los pueblos regir, que lo dessean,</l>
-          <l>fauoresced al nueuo atreuimiento</l>
-          <l>de suerte que estos versos vuestros lean:</l>
-          <l>Vereis hender la mar con ardimiento</l>
-          <l>los nueuos Argonautas como crean</l>
-          <l>que de vos vistos son nel mar ayrado</l>
-          <l>y acostumbraos ya ser inuocado.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.18.1">Mas mientras passa aqueste tiempo lento</l>
+          <l corresp="../LusiadasModernizado.xml#l1.18.2">de los pueblos regir, que lo dessean,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.18.3">fauoresced al nueuo atreuimiento</l>
+          <l corresp="../LusiadasModernizado.xml#l1.18.4">de suerte que estos versos vuestros lean:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.18.5">Vereis hender la mar con ardimiento</l>
+          <l corresp="../LusiadasModernizado.xml#l1.18.6">los nueuos Argonautas como crean</l>
+          <l corresp="../LusiadasModernizado.xml#l1.18.7">que de vos vistos son nel mar ayrado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.18.8">y acostumbraos ya ser inuocado.</l>
         </lg>
         <lg type="estrofe" n="19">
-          <l>Ya por el gran Oceano nauegauan</l>
-          <l>las inquietas ondas apartando,</l>
-          <l>los vientos blandamente respirauan</l>
-          <l>las velas de las naos todas hinchando:</l>
-          <l>Ya las mares despuma blanqueauan</l>
-          <l>ya las proas en fin iuan cortando</l>
-          <l>las cristalinas aguas consagradas</l>
-          <l>de Proteo y de sus Phocas habitadas.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.19.1">Ya por el gran Oceano nauegauan</l>
+          <l corresp="../LusiadasModernizado.xml#l1.19.2">las inquietas ondas apartando,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.19.3">los vientos blandamente respirauan</l>
+          <l corresp="../LusiadasModernizado.xml#l1.19.4">las velas de las naos todas hinchando:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.19.5">Ya las mares despuma blanqueauan</l>
+          <l corresp="../LusiadasModernizado.xml#l1.19.6">ya las proas en fin iuan cortando</l>
+          <l corresp="../LusiadasModernizado.xml#l1.19.7">las cristalinas aguas consagradas</l>
+          <l corresp="../LusiadasModernizado.xml#l1.19.8">de Proteo y de sus Phocas habitadas.</l>
         </lg>
         <lg type="estrofe" n="20">
-          <l>Quando allá nelolympo luminoso,</l>
-          <l>do se consulta de la humana gente,</l>
-          <l>se juntan a concilio glorioso</l>
-          <l>los dioses sobre cosas del Oriente:</l>
-          <l>Pisando el cielo diaphano y hermoso</l>
-          <l>vienen por la via lactea junctamente</l>
-          <l>conuocados de parte del tonante</l>
-          <l>por el nieto gentil del viejo Atlante.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.20.1">Quando allá nelolympo luminoso,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.20.2">do se consulta de la humana gente,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.20.3">se juntan a concilio glorioso</l>
+          <l corresp="../LusiadasModernizado.xml#l1.20.4">los dioses sobre cosas del Oriente:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.20.5">Pisando el cielo diaphano y hermoso</l>
+          <l corresp="../LusiadasModernizado.xml#l1.20.6">vienen por la via lactea junctamente</l>
+          <l corresp="../LusiadasModernizado.xml#l1.20.7">conuocados de parte del tonante</l>
+          <l corresp="../LusiadasModernizado.xml#l1.20.8">por el nieto gentil del viejo Atlante.</l>
         </lg>
         <pb facs="p020.jpg"/>
         <lg type="estrofe" n="21">
-          <l>De sus orbes dexando el regimiento</l>
-          <l>que del poder supremo les fue dado,</l>
-          <l>poder que solo con el pensamiento</l>
-          <l>rige y sostiene todo lo criado:</l>
-          <l>Ally juntos se hallaron al momento</l>
-          <l>los del Austro, y los del Arcturo elado,</l>
-          <l>y los que aquellas partes pueblan, donde</l>
-          <l>la rosea Aurora nasce, y el sol se asconde,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.21.1">De sus orbes dexando el regimiento</l>
+          <l corresp="../LusiadasModernizado.xml#l1.21.2">que del poder supremo les fue dado,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.21.3">poder que solo con el pensamiento</l>
+          <l corresp="../LusiadasModernizado.xml#l1.21.4">rige y sostiene todo lo criado:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.21.5">Ally juntos se hallaron al momento</l>
+          <l corresp="../LusiadasModernizado.xml#l1.21.6">los del Austro, y los del Arcturo elado,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.21.7">y los que aquellas partes pueblan, donde</l>
+          <l corresp="../LusiadasModernizado.xml#l1.21.8">la rosea Aurora nasce, y el sol se asconde,</l>
         </lg>
         <lg type="estrofe" n="22">
-          <l>De los dioses el padre muy clemente</l>
-          <l>desarmado del rayo de Vulcano,</l>
-          <l>en assiento destrellas refulgente,</l>
-          <l>estaua con vn ayre soberano:</l>
-          <l>Vn no scè que en el rostro tan decente</l>
-          <l>que no puede explicar lo ingenio humano,</l>
-          <l>con sceptro, y con corona rutilante</l>
-          <l>de otra mas clara piedra que diamante.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.22.1">De los dioses el padre muy clemente</l>
+          <l corresp="../LusiadasModernizado.xml#l1.22.2">desarmado del rayo de Vulcano,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.22.3">en assiento destrellas refulgente,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.22.4">estaua con vn ayre soberano:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.22.5">Vn no scè que en el rostro tan decente</l>
+          <l corresp="../LusiadasModernizado.xml#l1.22.6">que no puede explicar lo ingenio humano,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.22.7">con sceptro, y con corona rutilante</l>
+          <l corresp="../LusiadasModernizado.xml#l1.22.8">de otra mas clara piedra que diamante.</l>
         </lg>
         <lg type="estrofe" n="23">
-          <l>En lucidos assientos variados</l>
-          <l>con oro y perlas, mas abaxo estauan</l>
-          <l>los otros dioses todos assentados</l>
-          <l>segun sus dignidades demandauan:</l>
-          <l>Preceden los antiguos mas honrados,</l>
-          <l>tras ellos los menores se aconchauan,</l>
-          <l>los rostros hazia Iupiter boluiendo,</l>
-          <l>y el comiença en boz graue ansi diziendo.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.23.1">En lucidos assientos variados</l>
+          <l corresp="../LusiadasModernizado.xml#l1.23.2">con oro y perlas, mas abaxo estauan</l>
+          <l corresp="../LusiadasModernizado.xml#l1.23.3">los otros dioses todos assentados</l>
+          <l corresp="../LusiadasModernizado.xml#l1.23.4">segun sus dignidades demandauan:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.23.5">Preceden los antiguos mas honrados,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.23.6">tras ellos los menores se aconchauan,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.23.7">los rostros hazia Iupiter boluiendo,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.23.8">y el comiença en boz graue ansi diziendo.</l>
         </lg>
         <pb facs="p021.jpg"/>
         <lg type="estrofe" n="24">
-          <l>Eternos moradores del assiento</l>
-          <l>stellifero que aqui sois ayuntados,</l>
-          <l>si recorreis en vuestro pensamiento</l>
-          <l>los antiguos decretos de los Hados:</l>
-          <l>Hallareis que tuuieron siempre intento</l>
-          <l>de a los de Luso hazer tan sublimados,</l>
-          <l>que con sus hechos nueuos, mas que humanos</l>
-          <l>se oluiden Persas, Griegos, y Romanos:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.24.1">Eternos moradores del assiento</l>
+          <l corresp="../LusiadasModernizado.xml#l1.24.2">stellifero que aqui sois ayuntados,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.24.3">si recorreis en vuestro pensamiento</l>
+          <l corresp="../LusiadasModernizado.xml#l1.24.4">los antiguos decretos de los Hados:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.24.5">Hallareis que tuuieron siempre intento</l>
+          <l corresp="../LusiadasModernizado.xml#l1.24.6">de a los de Luso hazer tan sublimados,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.24.7">que con sus hechos nueuos, mas que humanos</l>
+          <l corresp="../LusiadasModernizado.xml#l1.24.8">se oluiden Persas, Griegos, y Romanos:</l>
         </lg>
         <lg type="estrofe" n="25">
-          <l>Y a les fue (bien lo vistes) concedido</l>
-          <l>con tan senzillas fuerças poner freno</l>
-          <l>al fuerte Mauro assàs apercebido</l>
-          <l>è priuarle del rico Tajo ameno:</l>
-          <l>Y aun contra su vezino tan temido</l>
-          <l>se le ha mostrado el hado muy sereno</l>
-          <l>ansi que siempre con famosa gloria</l>
-          <l>diez mil tropheos colgaron de victoria.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.25.1">Y a les fue (bien lo vistes) concedido</l>
+          <l corresp="../LusiadasModernizado.xml#l1.25.2">con tan senzillas fuerças poner freno</l>
+          <l corresp="../LusiadasModernizado.xml#l1.25.3">al fuerte Mauro assàs apercebido</l>
+          <l corresp="../LusiadasModernizado.xml#l1.25.4">è priuarle del rico Tajo ameno:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.25.5">Y aun contra su vezino tan temido</l>
+          <l corresp="../LusiadasModernizado.xml#l1.25.6">se le ha mostrado el hado muy sereno</l>
+          <l corresp="../LusiadasModernizado.xml#l1.25.7">ansi que siempre con famosa gloria</l>
+          <l corresp="../LusiadasModernizado.xml#l1.25.8">diez mil tropheos colgaron de victoria.</l>
         </lg>
         <lg type="estrofe" n="26">
-          <l>Y para que del todo no prosiga</l>
-          <l>dexo de referir lo que alcançaron</l>
-          <l>debaxo de Viriato, en la enemiga</l>
-          <l>con Roma donde tanto se estremarom</l>
-          <l>Y lo otro, que no menos los obliga</l>
-          <l>a grande nombre, quando leuantaron</l>
-          <l>a uno por capitan, que de ladino</l>
-          <l>fingiò en la cierua spiritu diuino.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.26.1">Y para que del todo no prosiga</l>
+          <l corresp="../LusiadasModernizado.xml#l1.26.2">dexo de referir lo que alcançaron</l>
+          <l corresp="../LusiadasModernizado.xml#l1.26.3">debaxo de Viriato, en la enemiga</l>
+          <l corresp="../LusiadasModernizado.xml#l1.26.4">con Roma donde tanto se estremarom</l>
+          <l corresp="../LusiadasModernizado.xml#l1.26.5">Y lo otro, que no menos los obliga</l>
+          <l corresp="../LusiadasModernizado.xml#l1.26.6">a grande nombre, quando leuantaron</l>
+          <l corresp="../LusiadasModernizado.xml#l1.26.7">a uno por capitan, que de ladino</l>
+          <l corresp="../LusiadasModernizado.xml#l1.26.8">fingiò en la cierua spiritu diuino.</l>
         </lg>
         <pb facs="p022.jpg"/>
         <lg type="estrofe" n="27">
-          <l>Agora tambien veis que acometiendo</l>
-          <l>el mar incierto como cosa leue,</l>
-          <l>por vias nunca vsadas, no temiendo</l>
-          <l>de los vientos la fuerça, a mas se atreue:</l>
-          <l>Que mucho antes de agora visto hauiendo</l>
-          <l>donde es el dia mas largo, yadó es mas breue,</l>
-          <l>proponen descubrir con gran porfia</l>
-          <l>las cunas mismas donde nasce el dia.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.27.1">Agora tambien veis que acometiendo</l>
+          <l corresp="../LusiadasModernizado.xml#l1.27.2">el mar incierto como cosa leue,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.27.3">por vias nunca vsadas, no temiendo</l>
+          <l corresp="../LusiadasModernizado.xml#l1.27.4">de los vientos la fuerça, a mas se atreue:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.27.5">Que mucho antes de agora visto hauiendo</l>
+          <l corresp="../LusiadasModernizado.xml#l1.27.6">donde es el dia mas largo, yadó es mas breue,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.27.7">proponen descubrir con gran porfia</l>
+          <l corresp="../LusiadasModernizado.xml#l1.27.8">las cunas mismas donde nasce el dia.</l>
         </lg>
         <lg type="estrofe" n="28">
-          <l>Prometido les es del hado eterno,</l>
-          <l>cuya alta ley no puede ser quebrada,</l>
-          <l>que tengan largos tiempos el gouierno</l>
-          <l>del mar que ve del sol la roxa entrada:</l>
-          <l>Passado han en la mar el duro hiuierno,</l>
-          <l>la gente va perdida y fatigada,</l>
-          <l>ansi paresce justo que les sean</l>
-          <l>mostradas ya las tierras que dessean.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.28.1">Prometido les es del hado eterno,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.28.2">cuya alta ley no puede ser quebrada,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.28.3">que tengan largos tiempos el gouierno</l>
+          <l corresp="../LusiadasModernizado.xml#l1.28.4">del mar que ve del sol la roxa entrada:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.28.5">Passado han en la mar el duro hiuierno,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.28.6">la gente va perdida y fatigada,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.28.7">ansi paresce justo que les sean</l>
+          <l corresp="../LusiadasModernizado.xml#l1.28.8">mostradas ya las tierras que dessean.</l>
         </lg>
         <lg type="estrofe" n="29">
-          <l>Y pues tantos peligros son passados</l>
-          <l>por ellos, de que todos sois testigos,</l>
-          <l>tantos cielos è climas destemplados,</l>
-          <l>tanto furor de vientos enemigos:</l>
-          <l>Determino que sean hospedados</l>
-          <l>en l'Africana costa como amigos,</l>
-          <l>luego en reparando ally la flota</l>
-          <l>continuen y prosigan su derrota.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.29.1">Y pues tantos peligros son passados</l>
+          <l corresp="../LusiadasModernizado.xml#l1.29.2">por ellos, de que todos sois testigos,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.29.3">tantos cielos è climas destemplados,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.29.4">tanto furor de vientos enemigos:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.29.5">Determino que sean hospedados</l>
+          <l corresp="../LusiadasModernizado.xml#l1.29.6">en l'Africana costa como amigos,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.29.7">luego en reparando ally la flota</l>
+          <l corresp="../LusiadasModernizado.xml#l1.29.8">continuen y prosigan su derrota.</l>
         </lg>
         <pb facs="p023.jpg"/>
         <lg type="estrofe" n="30">
-          <l>Ansi dezia quando respondiendo</l>
-          <l>los dioses cada qual dellos seguia</l>
-          <l>sus proprios paresceres refiriendo</l>
-          <l>con toda reuerencia y cortesia:</l>
-          <l>Solo Baccho se oppone, conosciendo</l>
-          <l>el daño manifiesto que corria</l>
-          <l>de se oluidar sus hechos en Oriente</l>
-          <l>passando allâ la Lusitana gente.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.30.1">Ansi dezia quando respondiendo</l>
+          <l corresp="../LusiadasModernizado.xml#l1.30.2">los dioses cada qual dellos seguia</l>
+          <l corresp="../LusiadasModernizado.xml#l1.30.3">sus proprios paresceres refiriendo</l>
+          <l corresp="../LusiadasModernizado.xml#l1.30.4">con toda reuerencia y cortesia:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.30.5">Solo Baccho se oppone, conosciendo</l>
+          <l corresp="../LusiadasModernizado.xml#l1.30.6">el daño manifiesto que corria</l>
+          <l corresp="../LusiadasModernizado.xml#l1.30.7">de se oluidar sus hechos en Oriente</l>
+          <l corresp="../LusiadasModernizado.xml#l1.30.8">passando allâ la Lusitana gente.</l>
         </lg>
         <lg type="estrofe" n="31">
-          <l>Oydo hauia a los Hados que saldria</l>
-          <l>vna gente fortissima de España</l>
-          <l>por la mar alta, y que conquistaria</l>
-          <l>en l'India, todo quanto Doris baña:</l>
-          <l>Y con nuevas hazañas venceria</l>
-          <l>l'antigua fama, o suya, o fuesse estraña:</l>
-          <l>siente en estremo verse sin la gloria</l>
-          <l>de que aun celebran Nysios la memoria.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.31.1">Oydo hauia a los Hados que saldria</l>
+          <l corresp="../LusiadasModernizado.xml#l1.31.2">vna gente fortissima de España</l>
+          <l corresp="../LusiadasModernizado.xml#l1.31.3">por la mar alta, y que conquistaria</l>
+          <l corresp="../LusiadasModernizado.xml#l1.31.4">en l'India, todo quanto Doris baña:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.31.5">Y con nuevas hazañas venceria</l>
+          <l corresp="../LusiadasModernizado.xml#l1.31.6">l'antigua fama, o suya, o fuesse estraña:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.31.7">siente en estremo verse sin la gloria</l>
+          <l corresp="../LusiadasModernizado.xml#l1.31.8">de que aun celebran Nysios la memoria.</l>
         </lg>
         <lg type="estrofe" n="32">
-          <l>Y ve que hauia del Indo ya triumfado,</l>
-          <l>sin que fortuna alguna, o nueuo caso</l>
-          <l>le pudiesse impedir ser decantado</l>
-          <l>de quantos beuen agua del Parnaso:</l>
-          <l>Agora teme no sea sepultado</l>
-          <l>su tan celebre nombre en negro vaso:</l>
-          <l>del agua del oluido, si allá llegan</l>
-          <l>los fuertes Portugueses que nauegan.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.32.1">Y ve que hauia del Indo ya triumfado,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.32.2">sin que fortuna alguna, o nueuo caso</l>
+          <l corresp="../LusiadasModernizado.xml#l1.32.3">le pudiesse impedir ser decantado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.32.4">de quantos beuen agua del Parnaso:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.32.5">Agora teme no sea sepultado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.32.6">su tan celebre nombre en negro vaso:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.32.7">del agua del oluido, si allá llegan</l>
+          <l corresp="../LusiadasModernizado.xml#l1.32.8">los fuertes Portugueses que nauegan.</l>
         </lg>
         <pb facs="p024.jpg"/>
         <lg type="estrofe" n="33">
-          <l>Por la contraria parte se mouia</l>
-          <l>inclina da a la gente Lusitana</l>
-          <l>la linda Venus, porque en ella via</l>
-          <l>correspondencia en todo a la Romana:</l>
-          <l>Y mucho mas en ver como tenia</l>
-          <l>a raya la enemiga Tingitana:</l>
-          <l>y aun la lengua le ayuda que imagina</l>
-          <l>oyendo hablarla que oyè la Latina.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.33.1">Por la contraria parte se mouia</l>
+          <l corresp="../LusiadasModernizado.xml#l1.33.2">inclina da a la gente Lusitana</l>
+          <l corresp="../LusiadasModernizado.xml#l1.33.3">la linda Venus, porque en ella via</l>
+          <l corresp="../LusiadasModernizado.xml#l1.33.4">correspondencia en todo a la Romana:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.33.5">Y mucho mas en ver como tenia</l>
+          <l corresp="../LusiadasModernizado.xml#l1.33.6">a raya la enemiga Tingitana:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.33.7">y aun la lengua le ayuda que imagina</l>
+          <l corresp="../LusiadasModernizado.xml#l1.33.8">oyendo hablarla que oyè la Latina.</l>
         </lg>
         <lg type="estrofe" n="34">
-          <l>Esto es lo que ha mouido a Cytherea,</l>
-          <l>y lo que de los hados claro entiende,</l>
-          <l>que celebre ha de ser como dessea</l>
-          <l>en todo lo de aquende, y lo de allende:</l>
-          <l>Ansi Baccho temiendo cosa fea,</l>
-          <l>y Venus por las honras que pretende,</l>
-          <l>debaten, y en porfia permanescen</l>
-          <l>a entrambos sus amigos fauorescen.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.34.1">Esto es lo que ha mouido a Cytherea,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.34.2">y lo que de los hados claro entiende,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.34.3">que celebre ha de ser como dessea</l>
+          <l corresp="../LusiadasModernizado.xml#l1.34.4">en todo lo de aquende, y lo de allende:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.34.5">Ansi Baccho temiendo cosa fea,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.34.6">y Venus por las honras que pretende,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.34.7">debaten, y en porfia permanescen</l>
+          <l corresp="../LusiadasModernizado.xml#l1.34.8">a entrambos sus amigos fauorescen.</l>
         </lg>
         <lg type="estrofe" n="35">
-          <l>Qual Boreas fiero, o Austro en espessura</l>
-          <l>de Syluestre arboleda bastescida,</l>
-          <l>que rompiendo los ramos de la escura</l>
-          <l>Selua, con su braueza desmedida:</l>
-          <l>Resuena la montaña, el sol murmura,</l>
-          <l>y tanto mas quanto ella es mas subida:</l>
-          <l>vn tal murmurio andaua alborotado</l>
-          <l>entre los mismos dioses levantado.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.35.1">Qual Boreas fiero, o Austro en espessura</l>
+          <l corresp="../LusiadasModernizado.xml#l1.35.2">de Syluestre arboleda bastescida,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.35.3">que rompiendo los ramos de la escura</l>
+          <l corresp="../LusiadasModernizado.xml#l1.35.4">Selua, con su braueza desmedida:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.35.5">Resuena la montaña, el sol murmura,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.35.6">y tanto mas quanto ella es mas subida:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.35.7">vn tal murmurio andaua alborotado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.35.8">entre los mismos dioses levantado.</l>
         </lg>
         <pb facs="p025.jpg"/>
         <lg type="estrofe" n="36">
-          <l>Marte que de la diosa sustentaua</l>
-          <l>entre todos la parte con porfía,</l>
-          <l>o porque amor antiguo le obligaua,</l>
-          <l>o viendo la justicia que tenia:</l>
-          <l>Con furia del escaño adonde estaua</l>
-          <l>se alçò, y el fuerte escudo que traia</l>
-          <l>al cuello, a las espaldas lo ha echado</l>
-          <l>con vn semblante fiero y denodado.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.36.1">Marte que de la diosa sustentaua</l>
+          <l corresp="../LusiadasModernizado.xml#l1.36.2">entre todos la parte con porfía,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.36.3">o porque amor antiguo le obligaua,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.36.4">o viendo la justicia que tenia:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.36.5">Con furia del escaño adonde estaua</l>
+          <l corresp="../LusiadasModernizado.xml#l1.36.6">se alçò, y el fuerte escudo que traia</l>
+          <l corresp="../LusiadasModernizado.xml#l1.36.7">al cuello, a las espaldas lo ha echado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.36.8">con vn semblante fiero y denodado.</l>
         </lg>
         <lg type="estrofe" n="37">
-          <l>Y la visera alçando de diamante</l>
-          <l>del yelmo, que era tal por ser mas duro,</l>
-          <l>se hizo quatro passos adelante</l>
-          <l>como quien iua armado y bien seguro:</l>
-          <l>Y vn golpe dyo tan grande y resonante</l>
-          <l>con el cuento en el suelo (cristal puro)</l>
-          <l>que temblò todo el cielo, y del espanto</l>
-          <l>perdio Phebo el color por algun tanto.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.37.1">Y la visera alçando de diamante</l>
+          <l corresp="../LusiadasModernizado.xml#l1.37.2">del yelmo, que era tal por ser mas duro,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.37.3">se hizo quatro passos adelante</l>
+          <l corresp="../LusiadasModernizado.xml#l1.37.4">como quien iua armado y bien seguro:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.37.5">Y vn golpe dyo tan grande y resonante</l>
+          <l corresp="../LusiadasModernizado.xml#l1.37.6">con el cuento en el suelo (cristal puro)</l>
+          <l corresp="../LusiadasModernizado.xml#l1.37.7">que temblò todo el cielo, y del espanto</l>
+          <l corresp="../LusiadasModernizado.xml#l1.37.8">perdio Phebo el color por algun tanto.</l>
         </lg>
         <lg type="estrofe" n="38">
-          <l>Y dixo: Summo padre a cuyo imperio</l>
-          <l>todo aquello obedesce que criaste,</l>
-          <l>si esta gente que busca otro hemispherio</l>
-          <l>(cuyas hazañas y hechos tanto amaste:)</l>
-          <l>Pretendes no padezcan vituperio</l>
-          <l>(como entiendo que ha mucho lo ordenaste)</l>
-          <l>no deues escuchar con tan buen pecho</l>
-          <l>a quien no mira mas que a su prouecho.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.38.1">Y dixo: Summo padre a cuyo imperio</l>
+          <l corresp="../LusiadasModernizado.xml#l1.38.2">todo aquello obedesce que criaste,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.38.3">si esta gente que busca otro hemispherio</l>
+          <l corresp="../LusiadasModernizado.xml#l1.38.4">(cuyas hazañas y hechos tanto amaste:)</l>
+          <l corresp="../LusiadasModernizado.xml#l1.38.5">Pretendes no padezcan vituperio</l>
+          <l corresp="../LusiadasModernizado.xml#l1.38.6">(como entiendo que ha mucho lo ordenaste)</l>
+          <l corresp="../LusiadasModernizado.xml#l1.38.7">no deues escuchar con tan buen pecho</l>
+          <l corresp="../LusiadasModernizado.xml#l1.38.8">a quien no mira mas que a su prouecho.</l>
         </lg>
         <pb facs="p026.jpg"/>
         <lg type="estrofe" n="39">
-          <l>Que si aqui la razon no se mostrasse</l>
-          <l>sometida al temor demasiado,</l>
-          <l>razon era que Baccho no negasse</l>
-          <l>fauor a los de Luso su priuado:</l>
-          <l>Però esta su porfia agora passe</l>
-          <l>quen fin ella es de estomago dañado</l>
-          <l>y parte no ha de ser embidia agena</l>
-          <l>para impedir, lo quel gran hado ordena.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.39.1">Que si aqui la razon no se mostrasse</l>
+          <l corresp="../LusiadasModernizado.xml#l1.39.2">sometida al temor demasiado,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.39.3">razon era que Baccho no negasse</l>
+          <l corresp="../LusiadasModernizado.xml#l1.39.4">fauor a los de Luso su priuado:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.39.5">Però esta su porfia agora passe</l>
+          <l corresp="../LusiadasModernizado.xml#l1.39.6">quen fin ella es de estomago dañado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.39.7">y parte no ha de ser embidia agena</l>
+          <l corresp="../LusiadasModernizado.xml#l1.39.8">para impedir, lo quel gran hado ordena.</l>
         </lg>
         <lg type="estrofe" n="40">
-          <l>Y tu padre de immensa fortaleza</l>
-          <l>de lo que hazer en esto has acordado,</l>
-          <l>no has de boluer atras, ques gran flaqueza</l>
-          <l>dexar de proseguir lo començado:</l>
-          <l>Y pues Mercurio excede en ligereza</l>
-          <l>al viento, sea luego despachado</l>
-          <l>a mostrarles la tierra a dò se informen,</l>
-          <l>y del passado daño se reformen.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.40.1">Y tu padre de immensa fortaleza</l>
+          <l corresp="../LusiadasModernizado.xml#l1.40.2">de lo que hazer en esto has acordado,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.40.3">no has de boluer atras, ques gran flaqueza</l>
+          <l corresp="../LusiadasModernizado.xml#l1.40.4">dexar de proseguir lo començado:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.40.5">Y pues Mercurio excede en ligereza</l>
+          <l corresp="../LusiadasModernizado.xml#l1.40.6">al viento, sea luego despachado</l>
+          <l corresp="../LusiadasModernizado.xml#l1.40.7">a mostrarles la tierra a dò se informen,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.40.8">y del passado daño se reformen.</l>
         </lg>
         <lg type="estrofe" n="41">
-          <l>El padre ethereo como muy piadoso</l>
-          <l>la cabeça inclinó, claro mostrando</l>
-          <l>quel parescer de Marte bellicoso</l>
-          <l>era el mejor, en todo lo approuando:</l>
-          <l>Y dissuelto el concilio glorioso</l>
-          <l>la buelta a sus moradas iuandando,</l>
-          <l>teniendo al despedir sus cumplimientos,</l>
-          <l>y al cabo todos fueron muy contentos.</l>
+          <l corresp="../LusiadasModernizado.xml#l1.41.1">El padre ethereo como muy piadoso</l>
+          <l corresp="../LusiadasModernizado.xml#l1.41.2">la cabeça inclinó, claro mostrando</l>
+          <l corresp="../LusiadasModernizado.xml#l1.41.3">quel parescer de Marte bellicoso</l>
+          <l corresp="../LusiadasModernizado.xml#l1.41.4">era el mejor, en todo lo approuando:</l>
+          <l corresp="../LusiadasModernizado.xml#l1.41.5">Y dissuelto el concilio glorioso</l>
+          <l corresp="../LusiadasModernizado.xml#l1.41.6">la buelta a sus moradas iuandando,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.41.7">teniendo al despedir sus cumplimientos,</l>
+          <l corresp="../LusiadasModernizado.xml#l1.41.8">y al cabo todos fueron muy contentos.</l>
         </lg>
       </div>
     </body>

@@ -634,3 +634,34 @@
     transition: none;
   }
 }
+
+/* ---------- alinhamento verso a verso (traducoes.js) ---------- */
+.lusiadas .dica-alinhamento {
+  margin-top: var(--espaco-xs);
+  font-family: var(--fonte-corpo);
+  font-size: 0.8125rem;
+  color: var(--cor-tinta-suave);
+}
+
+/* versos e trechos que têm correspondente na outra coluna */
+.lusiadas .texto-traducao .alinhavel {
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.lusiadas .texto-traducao .alinhavel:hover {
+  text-decoration: underline dotted var(--cor-borda-forte);
+  text-underline-offset: 3px;
+}
+
+/* o verso clicado e os correspondentes: âmbar, para se distinguir do
+   realce azul do par sob o mouse */
+.lusiadas .texto-traducao .alinhado-destaque {
+  background: #fbe3bd;
+  box-shadow: 0 0 0 3px #fbe3bd;
+  color: var(--cor-tinta);
+}
+
+.lusiadas .texto-traducao .alinhado-origem {
+  box-shadow: 0 0 0 3px #fbe3bd, inset 0 -2px 0 var(--cor-accent);
+}

@@ -81,6 +81,26 @@ Fontes avaliadas, ainda sem arquivo:
   português. Pode ser uma estrofe (`"5"`) ou um intervalo (`"5-7"`), para
   traduções que não seguem a divisão em estrofes. Blocos sem `@n` válido não
   aparecem.
+- **Alinhamento verso a verso (opcional):** um `l` da tradução, ou um trecho
+  marcado com `seg`, aponta por `@corresp` para os versos portugueses que
+  traduz. Os versos de `LusiadasModernizado.xml` têm `xml:id` no padrão
+  `l{canto}.{estrofe}.{verso}`, o mesmo das palavras (`w1.1.2.3`):
+
+  ```xml
+  <lg n="1">
+    <l corresp="../LusiadasModernizado.xml#l1.1.1">LAS armas y varones señalados</l>
+    <!-- um verso da tradução para dois do original -->
+    <l corresp="../LusiadasModernizado.xml#l1.1.2 ../LusiadasModernizado.xml#l1.1.3">…</l>
+  </lg>
+  <!-- prosa: trechos dentro do parágrafo -->
+  <p n="2"><seg corresp="../LusiadasModernizado.xml#l1.2.1">…</seg> …</p>
+  ```
+
+  Vários versos da tradução podem apontar para o mesmo verso português. Na
+  página, clicar num verso destaca o grupo ligado nas duas colunas e rola até
+  o correspondente, se estiver fora da tela. Ponteiros para outros arquivos são
+  ignorados. O `@n` da estrofe continua valendo: o alinhamento fino é uma
+  camada a mais, e as estrofes sem `@corresp` aparecem como antes.
 - **Páginas:** `pb/@n` é a página impressa, e `pb/@facs` diz onde está a
   imagem. Pode ser uma folha do item do Internet Archive (`n75`, a folha 75,
   contada a partir de 0), uma URL completa ou um arquivo em
@@ -155,6 +175,28 @@ python -I LusiadasTextos/traducoes/transkribus_para_tei.py \
   feitas à mão. Assim, dá para colar mais páginas e rodar outra vez.
 - O relatório aponta as páginas cujo número de versos não é múltiplo de 8.
   Isso costuma indicar uma linha partida ou juntada pelo Transkribus.
+
+### `alinhar.py`: alinhamento verso a verso
+
+```sh
+python -I LusiadasTextos/traducoes/alinhar.py ids                  # xml:id nos versos do original
+python -I LusiadasTextos/traducoes/alinhar.py versos espanhol1591  # primeiro alinhamento de uma tradução
+```
+
+- `ids` dá `xml:id` aos versos de `LusiadasModernizado.xml`. Pode rodar de
+  novo: só acrescenta os que faltam e para se algum estiver fora de posição.
+  Os scripts que regravam o arquivo (`vincular.py`, `enviar_correcoes.py`,
+  `marcar_os_lusiadas10.py`) preservam os atributos de `l`; `lematizar.py` não
+  roda num arquivo já tokenizado.
+- `versos` serve para traduções em oitavas: o verso n de cada estrofe aponta
+  para o verso n da mesma estrofe do original. É um ponto de partida para a
+  revisão, não um alinhamento conferido: tradutores livres trocam a ordem
+  dos versos. Versos que já têm `@corresp` não são tocados, e por isso o
+  comando pode rodar de novo depois de novas estrofes transcritas. O
+  relatório lista as estrofes que não puderam ser alinhadas assim (número de
+  versos diferente do original, estrofes agrupadas).
+- Os dois comandos só inserem os atributos no texto do arquivo. O resto
+  (recuos, quebras de linha) não muda.
 
 ### `pdf_para_imagens.py`: fac-símile em PDF
 

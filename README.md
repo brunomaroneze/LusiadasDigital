@@ -103,6 +103,11 @@ Lusíadas* em domínio público: por enquanto, as espanholas de Benito Caldera
   correspondente da edição modernizada, em letra menor.
 - O fac-símile acompanha a rolagem. As quebras de página no texto ("p. 12")
   mostram a página correspondente, e as setas ‹ › folheiam o livro.
+- Nas traduções alinhadas verso a verso (por enquanto, as duas espanholas),
+  clicar num verso destaca o verso correspondente na outra coluna e rola a
+  página até ele, se estiver longe. O alinhamento usa `@corresp` nas
+  traduções e os `xml:id` dos versos de `LusiadasModernizado.xml`, gerados
+  por `alinhar.py`.
 - A caixa "Tradução", no alto, troca de tradução e mantém o canto.
 - O menu lateral lista os cantos (os ainda sem texto aparecem esmaecidos) e,
   quando a tradução os tem transcritos, os elementos pré-textuais da edição

@@ -52,6 +52,9 @@
       {% if pares %}
       <p class="contagem-estrofes">{{ estrofes_traduzidas }} de {{ estrofes_original }} estrofes do original com texto nesta tradução.</p>
       {% endif %}
+      {% if alinhado %}
+      <p class="dica-alinhamento">Clique num verso para destacar o correspondente na outra coluna.</p>
+      {% endif %}
     </header>
 
     {% if argumento %}
@@ -80,7 +83,7 @@
           {% for n, versos in par.portugues %}
             <div class="original-estrofe">
               {% if par.portugues|length > 1 %}<span class="original-estrofe__numero">{{ n }}</span>{% endif %}
-              {% for v in versos %}<div class="verso">{{ v }}</div>{% empty %}<div class="verso sem-original">Estrofe {{ n }} não encontrada no original.</div>{% endfor %}
+              {% for v in versos %}<div class="verso" data-verso="{{ v.id }}">{{ v.texto }}</div>{% empty %}<div class="verso sem-original">Estrofe {{ n }} não encontrada no original.</div>{% endfor %}
             </div>
           {% endfor %}
         </div>

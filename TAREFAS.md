@@ -228,6 +228,35 @@ formato TEI estão em `LusiadasTextos/traducoes/README.md`.
 - **Revisar o alinhamento automático** de Caldera (I.1-26, I.54-56) e Garcés
   (I.1-41), gerado por `alinhar.py`: verso n = verso n. Onde o tradutor
   mudou a ordem ou juntou versos, corrigir o `@corresp`.
+- **Detectar versos desalinhados por similaridade** (depois de concluída a
+  transcrição das duas traduções espanholas, para testar na obra inteira):
+  um script compara cada verso espanhol com os versos portugueses de uma
+  janela de ±2 estrofes e propõe outro alinhamento quando um deles é
+  claramente mais parecido que o da mesma posição.
+  - **Teste feito em 12/2026 (Garcés, I.1-41):** comparando só palavras
+    aparentadas, depois de normalizar a grafia (u/v, ç/z, acentos, "q̃"),
+    32 dos 328 versos tinham um candidato melhor. Cerca de metade eram
+    deslocamentos reais ("conosciendo" → "conhecendo", 30.5 → 30.6;
+    "fuerte escudo" → "forte escudo", 36.6 → 36.7). O resto eram falsos
+    alarmes causados por palavras comuns ("gente", "quando").
+  - **Pesos por raridade:** palavras raras ("Taprobana", "escudo") devem
+    contar muito, e palavras comuns quase nada.
+  - **Decisão por estrofe, não por verso:** escolher o melhor arranjo da
+    estrofe, com cada verso português usado uma vez e com trocas,
+    deslocamentos e "um verso para dois". Isso evita que dois versos
+    espanhóis apontem para o mesmo português, como aconteceu no teste
+    (30.1 e 30.3 → 30.2). Só propor mudança quando o ganho for claro.
+  - **Se ainda houver muitos falsos alarmes:** somar uma medida de sentido.
+    Pode ser um modelo multilíngue (LaBSE, via sentence-transformers), que
+    compara espanhol e português sem traduzir, ou tradução automática
+    offline (Argos Translate) seguida de comparação. Os dois são gratuitos e
+    rodam localmente, mas exigem baixar cerca de 1–2 GB e precisam da grafia
+    normalizada.
+  - **Saída para revisão humana:** uma planilha com o verso espanhol, o
+    alinhamento atual, o proposto e as notas. As propostas só vão para o XML
+    depois de conferidas.
+  - **Calibração:** alinhar à mão umas 5 estrofes de cada tradução para
+    medir quantas propostas acertam e ajustar o limiar.
 - **Alinhar as traduções em prosa e a latina** com `<seg>`. Não há
   alinhamento automático para elas.
 - **Acessibilidade:** hoje o destaque é só pelo mouse ou toque. Falta uma

@@ -221,15 +221,17 @@ formato TEI estão em `LusiadasTextos/traducoes/README.md`.
 
 - **Interface de alinhamento:** o sistema de revisão deve permitir associar
   cada verso original ao trecho correspondente da tradução.
-- **Identificadores dos versos portugueses:** dar `xml:id` a cada `<l>` de
-  `LusiadasModernizado.xml` (por exemplo, `c1.e1.v1`). Antes, conferir se os
-  scripts que regeneram o arquivo (`vincular.py`, `lematizar.py`,
-  `etiquetador.py`, importação) preservam esses atributos.
-- **Marcação nas traduções:** usar `@corresp` em `<l>` ou `<seg>` apontando
-  para os versos portugueses. O `@n` por estrofe continua como alinhamento
-  grosseiro.
-- **Leitura:** fazer o clique-e-rolagem nas duas colunas, como no
-  Intertextual Dante.
+- **Feito:** os versos de `LusiadasModernizado.xml` têm `xml:id`
+  (`l1.1.2`); as traduções apontam para eles com `@corresp` em `<l>` ou
+  `<seg>`; na página, clicar num verso destaca o correspondente na outra
+  coluna e rola até ele. O formato está no README das traduções.
+- **Revisar o alinhamento automático** de Caldera (I.1-26, I.54-56) e Garcés
+  (I.1-41), gerado por `alinhar.py`: verso n = verso n. Onde o tradutor
+  mudou a ordem ou juntou versos, corrigir o `@corresp`.
+- **Alinhar as traduções em prosa e a latina** com `<seg>`. Não há
+  alinhamento automático para elas.
+- **Acessibilidade:** hoje o destaque é só pelo mouse ou toque. Falta uma
+  forma de usar pelo teclado.
 
 ### Publicação
 

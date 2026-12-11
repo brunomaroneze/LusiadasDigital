@@ -11,6 +11,8 @@
  *     folhear à mão, a rolagem só volta a mudar a página quando a leitura
  *     passar para outra página.
  *  4. Em telas estreitas, o fac-símile começa recolhido.
+ *  5. Clicar num verso alinhado (@corresp) destaca o correspondente na
+ *     outra coluna e rola a página até ele, se estiver fora da tela.
  */
 (function () {
   "use strict";
@@ -30,6 +32,93 @@
       window.location.href = form.getAttribute("data-base") + encodeURIComponent(select.value) + "/" + canto + "/";
     });
     // sem JS, o formulário envia ?t=<slug> para /traducoes/, que redireciona
+  }
+
+  // ---------- 5. alinhamento verso a verso ----------
+  // Os versos e trechos da tradução com @corresp trazem data-corresp com os
+  // identificadores dos versos portugueses ("l1.1.2 l1.1.3"); os versos
+  // portugueses trazem data-verso. Clicar num lado destaca o grupo ligado
+  // (inclusive vários versos da tradução para um do original, e vice-versa)
+  // e rola a página até o correspondente, se ele estiver fora da tela.
+  var texto = document.querySelector(".texto-traducao");
+  var ligados = texto ? texto.querySelectorAll("[data-corresp]") : [];
+  if (ligados.length) {
+    var daTraducao = {};   // verso português -> elementos da tradução
+    var doOriginal = {};   // verso português -> elemento do original
+    Array.prototype.forEach.call(texto.querySelectorAll("[data-verso]"), function (el) {
+      doOriginal[el.getAttribute("data-verso")] = el;
+    });
+    Array.prototype.forEach.call(ligados, function (el) {
+      el.classList.add("alinhavel");
+      el.getAttribute("data-corresp").split(/\s+/).forEach(function (id) {
+        (daTraducao[id] = daTraducao[id] || []).push(el);
+        if (doOriginal[id]) doOriginal[id].classList.add("alinhavel");
+      });
+    });
+
+    var destacados = [];
+    var origemAtual = null;
+    var suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function limpar() {
+      destacados.forEach(function (el) { el.classList.remove("alinhado-destaque", "alinhado-origem"); });
+      destacados = [];
+      origemAtual = null;
+    }
+
+    // grupo ligado ao elemento clicado: os versos portugueses para que a
+    // tradução aponta e todos os trechos da tradução que apontam para eles
+    function grupo(origem) {
+      var portugueses = [], traducao = [];
+      var filaPt = [], filaTr = [];
+      if (origem.hasAttribute("data-corresp")) filaTr.push(origem);
+      else filaPt.push(origem.getAttribute("data-verso"));
+      while (filaPt.length || filaTr.length) {
+        if (filaPt.length) {
+          var id = filaPt.shift();
+          if (portugueses.indexOf(id) !== -1) continue;
+          portugueses.push(id);
+          (daTraducao[id] || []).forEach(function (el) { filaTr.push(el); });
+        } else {
+          var el = filaTr.shift();
+          if (traducao.indexOf(el) !== -1) continue;
+          traducao.push(el);
+          el.getAttribute("data-corresp").split(/\s+/).forEach(function (i) { filaPt.push(i); });
+        }
+      }
+      var original = portugueses.map(function (i) { return doOriginal[i]; }).filter(Boolean);
+      return { traducao: traducao, original: original };
+    }
+
+    function visivel(el) {
+      var r = el.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= window.innerHeight;
+    }
+
+    function destacar(origem) {
+      limpar();
+      var g = grupo(origem);
+      destacados = g.traducao.concat(g.original);
+      destacados.forEach(function (el) { el.classList.add("alinhado-destaque"); });
+      origem.classList.add("alinhado-origem");
+      origemAtual = origem;
+      // leva à tela o primeiro correspondente do outro lado
+      var outroLado = origem.hasAttribute("data-corresp") ? g.original : g.traducao;
+      if (outroLado[0] && !visivel(outroLado[0])) {
+        outroLado[0].scrollIntoView({ block: "center", behavior: suave ? "smooth" : "auto" });
+      }
+    }
+
+    texto.addEventListener("click", function (evento) {
+      if (window.getSelection().toString()) return;   // estava selecionando texto
+      if (evento.target.closest(".quebra-pagina")) return;
+      var el = evento.target.closest(".alinhavel");
+      if (!el) return;
+      if (el === origemAtual) limpar(); else destacar(el);
+    });
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape") limpar();
+    });
   }
 
   // ---------- 2-3. fac-símile ----------

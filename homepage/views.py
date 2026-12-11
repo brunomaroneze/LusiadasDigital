@@ -82,6 +82,8 @@ def traducao(request, slug, canto=None):
         "titulo_canto": dados["titulo"],
         "argumento": dados["argumento"],
         "pares": pares,
+        # há versos ligados aos do original (@corresp): mostra a dica do clique
+        "alinhado": any(p["bloco"]["alinhado"] for p in pares),
         "estrofes_traduzidas": meta["cantos"].get(canto, 0),
         "estrofes_original": total_pt,
         "folha_inicial": primeira,

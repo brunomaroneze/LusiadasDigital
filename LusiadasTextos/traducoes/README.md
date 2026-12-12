@@ -14,7 +14,7 @@ modernizada (`LusiadasModernizado.xml`), em letra menor.
 
 | Arquivo | Tradução | Fac-símile | Texto |
 |---|---|---|---|
-| `espanhol1580.xml` | Benito Caldera, Alcalá de Henares, 1580 (verso) | Internet Archive `loslusiadasdeluy00came` | Transkribus, sem revisão completa: I.1-26 (com título e argumento); manual: I.54-56 |
+| `espanhol1580.xml` | Benito Caldera, Alcalá de Henares, 1580 (verso) | Internet Archive `loslusiadasdeluy00came` | Transkribus, cantos I-X completos (títulos, argumentos, 1.102 estrofes), sem revisão; manual: I.54-56 |
 | `espanhol1591.xml` | Henrique Garcés, Madri, 1591 (verso) | PDF da BNP, via [BLPL/UFSC](https://literaturabrasileira.ufsc.br/documentos?id=244863) | manual: elementos pré-textuais e I.1-41 |
 | `frances1841.xml` | Ortaire Fournier e Desaules, Paris, 1841 (prosa) | Internet Archive `bub_gb_IbykLJCYNT0C` | OCR automático, não revisado: 1.056 de 1.102 estrofes |
 
@@ -149,7 +149,34 @@ começar, corrija o XML e deixe de rodar o perfil.
 
 ### `transkribus_para_tei.py`: páginas transcritas no Transkribus
 
-Para as traduções em verso (Caldera, Garcés, italiano). Exporte o texto do
+Para as traduções em verso (Caldera, Garcés, italiano).
+
+**Livro inteiro, em PAGE XML** (o caminho usado em Caldera): exporte o
+documento do Transkribus em PAGE XML, descompacte-o nesta pasta (a exportação
+de Caldera está em `lusiadas-espanhol-1580/`, fora do Git) e rode:
+
+```sh
+python -I LusiadasTextos/traducoes/transkribus_para_tei.py \
+    espanhol1580 LusiadasTextos/traducoes/lusiadas-espanhol-1580
+python -I LusiadasTextos/traducoes/alinhar.py versos espanhol1580
+```
+
+- A página n do Transkribus é a folha n + 1 do Internet Archive (`--desvio`
+  muda isso). O poema começa na primeira página com "ARGVMENTO"; cada
+  "CANTO …" seguido de "ARGVMENTO" abre um canto, mesmo no meio da página.
+- Linhas curtas no meio da página (os números de estrofe escritos à mão na
+  margem, borrões) são descartadas. No fim da página, viram assinatura ou
+  reclamo. "LAVS DEO." e o colofão viram `trailer`.
+- Numa página com um verso a mais, duas linhas curtas vizinhas que juntas
+  cabem num verso são juntadas (verso partido pelo Transkribus). O relatório
+  lista essas junções, as páginas cuja conta não fecha e os cantos com número
+  de estrofes diferente do original (em Caldera, todos batem).
+- Estrofes, títulos e argumentos que já estão no XML não são tocados. Assim,
+  as correções feitas à mão sobrevivem a uma nova exportação; para trocar uma
+  estrofe pelo texto novo do Transkribus, apague-a do XML antes de rodar.
+- O *s* longo (`ſ`, ou `$` em alguns modelos) vira `s`.
+
+**Trecho colado num .txt:** exporte o texto do
 Transkribus e cole-o num `.txt`, uma página do impresso por bloco, com uma
 linha em branco entre as páginas, como em `espanhol1580.txt`.
 

@@ -45,3 +45,5 @@ loslusiadasespanol1591.pdf
 # LusiadasTextos/traducoes/ baixam ou geram de novo)
 LusiadasTextos/traducoes/*.pdf
 LusiadasTextos/traducoes/fonte/
+# Exportações do Transkribus (PAGE XML); transkribus_para_tei.py gera o TEI a partir delas
+LusiadasTextos/traducoes/lusiadas-espanhol-1580/

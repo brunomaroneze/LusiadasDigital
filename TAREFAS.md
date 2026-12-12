@@ -195,9 +195,23 @@ formato TEI estão em `LusiadasTextos/traducoes/README.md`.
   ainda a encontrar. A latina (1622) já foi avaliada e precisa de nova
   transcrição. A francesa de 1844 está em domínio público, mas falta
   confirmar o tradutor.
-- **Caldera (1580):** transcrever os cantos I.27 em diante e os elementos
-  pré-textuais, e revisar os ruídos do Transkribus já marcados no README das
-  traduções.
+- **Caldera (1580):** os dez cantos já estão no TEI (Transkribus, PAGE XML,
+  1.102 estrofes, numeração conferida pela contagem de cada canto). Falta
+  revisar o texto, em especial:
+  - **lixo grudado nos versos:** anotações da margem que o Transkribus pôs na
+    mesma linha do verso ("mal tratada no Isio", "aquien temen tambleh los
+    elomentosti-"); não há como separá-las automaticamente;
+  - **verso juntado automaticamente** na p212 (n213, Canto V): "En sin, ya
+    capit" + "nsuérteno haauido". Conferir na imagem. (Na p083, n84, a junção
+    pegou lixo e já foi limpa à mão: conferir também.)
+  - **capitulares soltas:** a letra capitular inicial às vezes ficou de fora
+    ("Stas sentencias", V.1; "a Osabia", VI.1). Conferir o primeiro verso de
+    cada canto;
+  - **títulos correntes e reclamos:** os `fw` saíram como o Transkribus leu
+    ("CANRO TERCEPO."); alguns reclamos podem ter sido descartados como ruído;
+  - **elementos pré-textuais** (p007-p022: aprovação, privilégio, dedicatória,
+    prólogo de Laynez, sonetos): ainda fora do TEI, porque o reconhecimento é
+    bem pior. Montar o `<front>`, como em `espanhol1591.xml`.
 - **Garcés (1591):** transcrever os cantos I.42 em diante (cerca de 380
   páginas).
 - **Francesa (1841):** recuperar as 46 estrofes que o OCR não numerou e
@@ -225,9 +239,38 @@ formato TEI estão em `LusiadasTextos/traducoes/README.md`.
   (`l1.1.2`); as traduções apontam para eles com `@corresp` em `<l>` ou
   `<seg>`; na página, clicar num verso destaca o correspondente na outra
   coluna e rola até ele. O formato está no README das traduções.
-- **Revisar o alinhamento automático** de Caldera (I.1-26, I.54-56) e Garcés
+- **Revisar o alinhamento automático** de Caldera (todos os cantos) e Garcés
   (I.1-41), gerado por `alinhar.py`: verso n = verso n. Onde o tradutor
   mudou a ordem ou juntou versos, corrigir o `@corresp`.
+- **Detectar versos desalinhados por similaridade** (depois de concluída a
+  transcrição das duas traduções espanholas, para testar na obra inteira):
+  um script compara cada verso espanhol com os versos portugueses de uma
+  janela de ±2 estrofes e propõe outro alinhamento quando um deles é
+  claramente mais parecido que o da mesma posição.
+  - **Teste feito em 12/2026 (Garcés, I.1-41):** comparando só palavras
+    aparentadas, depois de normalizar a grafia (u/v, ç/z, acentos, "q̃"),
+    32 dos 328 versos tinham um candidato melhor. Cerca de metade eram
+    deslocamentos reais ("conosciendo" → "conhecendo", 30.5 → 30.6;
+    "fuerte escudo" → "forte escudo", 36.6 → 36.7). O resto eram falsos
+    alarmes causados por palavras comuns ("gente", "quando").
+  - **Pesos por raridade:** palavras raras ("Taprobana", "escudo") devem
+    contar muito, e palavras comuns quase nada.
+  - **Decisão por estrofe, não por verso:** escolher o melhor arranjo da
+    estrofe, com cada verso português usado uma vez e com trocas,
+    deslocamentos e "um verso para dois". Isso evita que dois versos
+    espanhóis apontem para o mesmo português, como aconteceu no teste
+    (30.1 e 30.3 → 30.2). Só propor mudança quando o ganho for claro.
+  - **Se ainda houver muitos falsos alarmes:** somar uma medida de sentido.
+    Pode ser um modelo multilíngue (LaBSE, via sentence-transformers), que
+    compara espanhol e português sem traduzir, ou tradução automática
+    offline (Argos Translate) seguida de comparação. Os dois são gratuitos e
+    rodam localmente, mas exigem baixar cerca de 1–2 GB e precisam da grafia
+    normalizada.
+  - **Saída para revisão humana:** uma planilha com o verso espanhol, o
+    alinhamento atual, o proposto e as notas. As propostas só vão para o XML
+    depois de conferidas.
+  - **Calibração:** alinhar à mão umas 5 estrofes de cada tradução para
+    medir quantas propostas acertam e ajustar o limiar.
 - **Alinhar as traduções em prosa e a latina** com `<seg>`. Não há
   alinhamento automático para elas.
 - **Acessibilidade:** hoje o destaque é só pelo mouse ou toque. Falta uma
